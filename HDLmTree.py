@@ -1572,7 +1572,7 @@ class HDLmTree(object):
     # or anything else 
     URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
           HDLmConfigInfo.getEntriesBridgeReadUrl() + "" +           \
-          HDLmConfigInfo.getEntriesBridgeTableSeparate() + ""
+          HDLmConfigInfo.getEntriesBridgeTableNameProd() + ""
     # The content type shows if we are handling modifications,
     # proxy definitions, or configurations. The value returned
     # below is a string, not a numeric value (such as enums
@@ -1734,6 +1734,76 @@ class HDLmTree(object):
     URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
                 HDLmConfigInfo.getEntriesBridgeUpdateUrl() + "" +   \
                 HDLmConfigInfo.getEntriesBridgeTableSeparate() + ""
+    if API == 'bucket':
+      URL += ''
+    userid = HDLmConfigInfo.getEntriesBridgeUserid()
+    password = HDLmConfigInfo.getEntriesBridgePassword() 
+    # Build the final insertion string 
+    inStr = '{ "data": [ { ' + newStr + ' } ] }'
+    # print(newStr) 
+    # The call below returns a Promise. The Promise is not used at
+    # this time. The data must be URI encoded before it is sent.
+    # This step is required to preserve characters such as the
+    # plus sign. Note that this code has been changed. The URI
+    # encoding is now done by the call below in some cases. 
+    requestAsyncTrue = True
+    HDLmUtility.runAJAX('URL', requestAsyncTrue, URL, userid, password, 'post', inStr)
+    return 
+  # This code updates one row (one node) in the server. The node could
+  # be a modification node or it could be some other type of node. For
+  # example, it could be a report node. Any column (including the info
+  # column) can be updated using this routine. This routine can be used
+  # to update one or more columns in the row. The caller must pass the
+  # ID value of the row to be updated. The caller must also pass one
+  # or more pairs of arguments. The first argument in each pair is the
+  # column name and the second argument in each pair is the value to
+  # be stored in the column.
+  @staticmethod
+  def passUpdateRowExtended(id, *args):
+    # Check the number of arguments passed by the caller
+    argLen = len(args)
+    # At least one argument must be passed by the caller. 
+    # Note that the caller may pass more than one argument
+    # Argument are passed in pairs. The first argument is 
+    # the column name and the second argument is the value
+    # to be stored in the column.
+    if argLen < 2:  
+      errorText = 'Less than two arguments passed by caller'
+      HDLmAssert(False, errorText)
+    if argLen % 2 != 0:
+      errorText = 'Odd number of arguments passed by caller'
+      HDLmAssert(False, errorText)
+    # Declare and define one or more variables  
+    newStr = ''
+    # Check the ID string 
+    if id != None and \
+       id != '':
+      if newStr != '':
+        newStr += ', '
+      newStr += '"id": ' + '"' + id + '"' 
+    # Process each of the arguments passed by the caller
+    for i in range(0, argLen, 2):
+      argName = args[i]
+      argValue = args[i + 1]
+      newStr += ', ' + '"' + argName + '": ' 
+      # Set the type of argument. Some values must be
+      # passed with double quotes. Other values must be
+      # passed without double quotes.
+      argValueType = HDLmUtility.getJsonType(argValue) 
+      # Check if double quotes need to be added to the value
+      # passed by the caller
+      if argValueType != 'string':
+        doubleQuotesStr = ''
+      else:
+        doubleQuotesStr = '"'
+      # Add the value passed by the caller with or without
+      # double quotes as needed
+      newStr += doubleQuotesStr + argValue + doubleQuotesStr
+     # We can now try to update one row 
+    API = HDLmConfigInfo.getEntriesBridgeApi()
+    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+                HDLmConfigInfo.getEntriesBridgeUpdateUrl() + "" +   \
+                HDLmConfigInfo.getEntriesBridgeTableNameProd() + ""
     if API == 'bucket':
       URL += ''
     userid = HDLmConfigInfo.getEntriesBridgeUserid()

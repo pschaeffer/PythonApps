@@ -51,6 +51,18 @@ class HDLmString(object):
   # equal. 
   def compareCaseInsensitive(firstStr, secondStr):
     return firstStr.casefold() == secondStr.casefold()
+  
+  # This routine takes an input string and converts it to 
+  # hexadecimal. The hexadecimal string is returned to the
+  # caller. Each byte of the input string is converted to
+  # two hexadecimal characters in the output string.
+  @staticmethod
+  def convertToHex(inStr):
+    # Convert the input string to a byte array using UTF-8
+    inStrBytes = inStr.encode('utf-8')  
+    inStrHex = inStrBytes.hex()
+    return inStrHex
+
   # Convert a list (vector) or tokens to a string. The string is returned
   # to the caller. The caller provides the list of tokens. Each token is 
   # added to the output string. 
@@ -185,7 +197,7 @@ class HDLmString(object):
       # of an identifier must be an alpha character. The other characters
       # can be alphanumeric. 
       if HDLmString.isAlpha(ch):
-        obj = Token(HDLmTokenTypes.identifier, pos, ch) 
+        obj = HDLmToken(HDLmTokenTypes.identifier, pos, ch) 
         pos += 1
         # Append all alphanumeric characters after the first one 
         while pos < inLen:
@@ -203,7 +215,7 @@ class HDLmString(object):
       # Instead, a decimal point after a series of digits will end up in a 
       # separate token. 
       if HDLmString.isDigit(ch):
-        obj = Token(HDLmTokenTypes.integer, pos, ch) 
+        obj = HDLmToken(HDLmTokenTypes.integer, pos, ch) 
         pos += 1
         # Append all numeric characters after the first one 
         while pos < inLen:
@@ -218,7 +230,7 @@ class HDLmString(object):
       # Check for an Operator character of some kind. A separate token
       # is created for each operator.  
       if HDLmString.isOperator(ch):
-        obj = Token(HDLmTokenTypes.operator, pos, ch) 
+        obj = HDLmToken(HDLmTokenTypes.operator, pos, ch) 
         pos += 1
         rv.append(obj)
         continue
@@ -231,7 +243,7 @@ class HDLmString(object):
         localQuoteChar = ch
         unmatchedQuotes = True
         quoteStringStartingPos = pos
-        obj = Token(HDLmTokenTypes.quoted, pos, '') 
+        obj = HDLmToken(HDLmTokenTypes.quoted, pos, '') 
         obj.back = []
         obj.quote = localQuoteChar
         obj.originalValue = localQuoteChar
@@ -296,7 +308,7 @@ class HDLmString(object):
       # used to check for white space characters only checks for traditional
       # white space characters at this time.  
       if HDLmString.isWhiteSpace(ch):
-        obj = Token(HDLmTokenTypes.space, pos, ch) 
+        obj = HDLmToken(HDLmTokenTypes.space, pos, ch) 
         pos += 1
         # Append all white space characters after the first one 
         while pos < inLen:
@@ -313,12 +325,12 @@ class HDLmString(object):
       # treated as unknown characters. A separate token is created for each 
       # unknown character. 
       if True:
-        obj = Token(HDLmTokenTypes.unknown, pos, ch) 
+        obj = HDLmToken(HDLmTokenTypes.unknown, pos, ch) 
         pos += 1
         rv.append(obj)
         continue
     # Add the sentinel entry at the end of the token object array 
-    obj = Token(HDLmTokenTypes.end, pos, '') 
+    obj = HDLmToken(HDLmTokenTypes.end, pos, '') 
     pos += 1
     rv.append(obj)
     return rv
@@ -426,7 +438,7 @@ class HDLmString(object):
     if inLen != 1:
       errorText = 'Input string (' + inChar + ') length (' + str(inLen) + ') passed to isOperator is not one'
       HDLmAssert(False, errorText)
-    haystack = '+-*/%=!><&|~^?:,().[]'
+    haystack = '+-*/%=!><&|~^?:,(){}.[]'
     return haystack.find(inChar) >= 0
   # The function below returns a boolean showing if a character
   # is a valid white space character or not. The caller actually

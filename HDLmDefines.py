@@ -14,6 +14,7 @@ class HDLmDefines(object):
   # places in the code. Note that the Java code has another copy of
   # these values. The JavaScript code also has a copy of these values.
   HDLmDefinesConstants = { 
+    "HDLMACCESSCOOKIE":                   "HDLmAccessCookie",
     "HDLMAPICHECKUSERNAMEPASSWORD":       "checkUsernamePassword",
     "HDLMAPICHECKLASTTIME":               "checkLastTime",
     "HDLMAPIGETUSER":                     "getUser",

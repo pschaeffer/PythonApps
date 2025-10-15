@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-23","01:13:06"
+"Open page for packages","Close page for packages"
+"2025-07-23T01:13:22.608596","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-23T01:13:25.657740","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-23T01:14:15.207455","2","4","3","Click on CTA in top right nav","","All","True"
+"2025-07-23T01:15:07.382309","2","4","4","Click CTA for buying tickets","EN","All","Message: Move target (872, 1471) is out of bounds of viewport dimensions (1281, 955)Stacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5MoveTargetOutOfBoundsError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:518:5assertTargetInViewPort@chrome://remote/content/shared/webdriver/Actions.sys.mjs:3122:11#assertInViewPort@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:67:17receiveMessage@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:187:42"
+"2025-07-23T01:16:12.433196","2","4","5","Select CTA for Morning Package","EN","All","Message: override"

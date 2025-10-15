@@ -1,5 +1,4 @@
 from   HDLmBuildLines import *
-from   mutableint     import MutableInt
 import argparse
 import json
 import platform

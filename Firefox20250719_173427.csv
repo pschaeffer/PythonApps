@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-19","17:34:27"
+"Open page for start of tests","Close page for start of tests"
+"2025-07-19T17:34:41.443139","1","1","1","Open page for start of tests","","All","Ignore"
+"2025-07-19T17:34:45.329773","1","1","2","For start reset language to en-US","","All","True"
+"2025-07-19T17:34:45.447849","1","1","3","For start examine CTA","","All","Too many elements matched class name - button--outline"
+"2025-07-19T17:34:45.471849","1","1","4","For start CTA/Button is no wider","","All","Message: TypeError: can't access property ""getBoundingClientRect"", element is nullStacktrace:@https://www.oneworldobservatory.com/:2:80@https://www.oneworldobservatory.com/:3:8"
+"2025-07-19T17:34:49.667723","1","1","5","Close page for start of tests","","All","Ignore"

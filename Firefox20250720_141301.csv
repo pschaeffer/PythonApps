@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-20","14:13:01"
+"Open page for start of tests","Close page for start of tests"
+"2025-07-20T14:13:33.570717","1","1","1","Open page for start of tests","","All","Ignore"
+"2025-07-20T14:13:37.380361","1","1","2","For start reset language to en-US","","All","True"
+"2025-07-20T14:13:54.125911","1","1","3","For start examine CTA","","All","Message: SyntaxError: missing ) after conditionStacktrace:@https://www.oneworldobservatory.com/:547:54"
+"2025-07-20T14:13:54.141864","1","1","4","For start CTA/Button is no wider","","All","Message: SyntaxError: '' string literal contains an unescaped line breakStacktrace:@https://www.oneworldobservatory.com/:246:51"
+"2025-07-20T14:13:58.148529","1","1","5","Close page for start of tests","","All","Ignore"

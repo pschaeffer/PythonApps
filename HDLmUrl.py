@@ -409,10 +409,16 @@ class HDLmUrl(object):
         # We can now use the current token to extend the query string
         queryStr += curTokenValue
         tokenIndex += 1
+      # In some rare cases, we need to set the semicolon separator
+      # value to false. It turns out, that the semicolon separator
+      # is used to indicate a range, in some cases. 
+      localSemiSep = semiSep
+      if bool(re.search(".*[1-9]00;[1-9]00.*", queryStr)): 
+        localSemiSep = False      
       # We now have the final query string
-      rv = HDLmUrl.checkQuery(queryStr, semiSep)
+      rv = HDLmUrl.checkQuery(queryStr, localSemiSep)
       if rv[0] == False:
-        # print('In HDLmUrl constructor 2 ' + str(semiSep))
+        # print('In HDLmUrl constructor 2 ' + str(localSemiSep))
         raise ValueError('URL query string is invalid')
       self.queryString = queryStr
       self.queryParts = rv[1]
@@ -1309,7 +1315,7 @@ class HDLmUrl(object):
           else:
             break
         # Build a new token and add it to the output token list
-        outputToken = Token(finalTokenType, curTokenPos, curTokenValue)
+        outputToken = HDLmToken(finalTokenType, curTokenPos, curTokenValue)
         outputTokens.append(outputToken)
         continue
       # Just add the current token to the output token list

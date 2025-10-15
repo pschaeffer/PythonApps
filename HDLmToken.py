@@ -1,7 +1,7 @@
 # Each instance of this class has all of the information about
 # one token. Tokens are created when a string is tokenized. Each
 # token object represents one (and only one) token. 
-class Token(object):
+class HDLmToken(object):
   # The __init__ method creates an instance of the class
   def __init__(self, tokenType, tokenPos, tokenValue):
     # The token type is actually an enum value with only 

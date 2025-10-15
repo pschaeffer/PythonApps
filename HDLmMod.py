@@ -89,12 +89,7 @@ HDLmModInfoData = \
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
                          },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
+                    
                          {
                            "description":   "Modification Type",
                            "source":        "type",
@@ -176,12 +171,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -279,12 +268,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -380,12 +363,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Modification Type",
                            "source":        "type",
                            "fieldtype":     "typelist",
@@ -466,12 +443,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -569,12 +540,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -668,12 +633,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -771,12 +730,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -870,12 +823,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -973,12 +920,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -1072,12 +1013,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -1175,12 +1110,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -1274,12 +1203,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Modification Type",
@@ -1382,12 +1305,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -1510,12 +1427,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Modification Type",
                            "source":        "type",
                            "fieldtype":     "typelist",
@@ -1603,12 +1514,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -1706,12 +1611,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -1805,12 +1704,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -1908,12 +1801,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -2007,12 +1894,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -2110,12 +1991,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -2211,12 +2086,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -2310,12 +2179,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -2435,12 +2298,6 @@ HDLmModInfoData = \
                            "subtype":       "nodeiden"
                          },
                          {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
-                         },
-                         {
                            "description":   "Parameter Number",
                            "source":        "parameter",
                            "fieldtype":     "ionumber",
@@ -2534,12 +2391,6 @@ HDLmModInfoData = \
                            "source":        "nodeiden",
                            "fieldtype":     "nodeiden",
                            "subtype":       "nodeiden"
-                         },
-                         {
-                           "description":   "Modification Enabled",
-                           "source":        "enabled",
-                           "fieldtype":     "checkbox",
-                           "subtype":       "checkbox"
                          },
                          {
                            "description":   "Parameter Number",
@@ -2760,19 +2611,18 @@ class HDLmMod(object):
   # print('In class HDLmMod')
   # print(type(HDLmMod))
   # The __init__ method creates an instance of the class
-  def __init__(self, nameStr, extraStr, enabledValue, modType):
+  def __init__(self, nameStr, extraStr, modType):
     # Each tree node nas a set of fields
     self.find = None
     # The following field is not really used in the Python
     # environment
     # self.values = None
-    self.enabled = enabledValue
 	  # The next field is used to save the number of errors that
 	  # were found building the current modification. If this value
 	  # is greater than zero, then the modification can not be used.
-	  # Note that the enabled field is not generally changed even
+	  # Note that the usemode field is not generally changed even
 	  # when the error count is greater than zero. The exception
-	  # is that a copy of the enabled field is changed when a copy
+	  # is that a copy of the usemode field is changed when a copy
 	  # of the current modification is built. This idea does not 
     # really apply to Python.  
     # 
@@ -2815,12 +2665,12 @@ class HDLmMod(object):
   # Build an HTML modification object from the values passed by the
   # caller 
   @staticmethod
-  def buildModificationObject(nameStr, pathString, extraStr, enabledValue,
+  def buildModificationObject(nameStr, pathString, extraStr, 
                               cssStr, xpathStr, finds, nodeIdenObj, 
                               modType, parameterNumber):
     # Construct the new modification 
     # print(extraStr) 
-    newModification = HDLmMod(nameStr, extraStr, enabledValue, modType)
+    newModification = HDLmMod(nameStr, extraStr, modType)
     # print(newModification) 
     # Add a few additional fields 
     newModification.pathvalue = pathString
@@ -2841,7 +2691,7 @@ class HDLmMod(object):
       infoJsonDict['pathValue'] = infoJsonDict['path']
       del infoJsonDict['path'] 
     # Finish building the details   
-    curModInstance = HDLmMod(None, None, False, None) 
+    curModInstance = HDLmMod(None, None, None) 
     # Copy all of the fields from the dictionary to the HDLmMod instance 
     # keyCounter = 0
     for key in infoJsonDict:

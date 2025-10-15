@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","18:40:23"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T18:40:37.460612","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-18T18:40:40.668688","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T18:41:16.853019","15","15","3","Scheme code foreign language","FR","All","'dict' object has no attribute 'x'"

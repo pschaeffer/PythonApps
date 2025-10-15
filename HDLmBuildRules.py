@@ -133,12 +133,11 @@ class HDLmBuildRules(object):
     modificationExtra = extraValue
     # print(extraValue) 
     modificationCssEmpty = ''
-    modificationEnabledTrue = True
     modificationFindsEmpty = []
     modificationParameterNumberNone = None
     modificationXpathEmpty = ''
     ruleModInfo = HDLmMod.buildModificationObject(newName, pathValue,
-                                                  modificationExtra, modificationEnabledTrue,
+                                                  modificationExtra, 
                                                   modificationCssEmpty, modificationXpathEmpty,
                                                   modificationFindsEmpty, nodeIdenObj,
                                                   newModType, modificationParameterNumberNone)
@@ -531,7 +530,7 @@ class HDLmBuildRules(object):
     newTreeEntryFalse = False
     handlingCmdInsertFalse = False
     needUserInputFalse = False
-    possibleRuleTypes = None
+    possibleRuleTypesNone = None
     # Set the system character to a standard value 
     systemCharacter = 'a'
     HDLmStateInfo.setEntriesSystemValue(systemCharacter)
@@ -540,7 +539,7 @@ class HDLmBuildRules(object):
     # print(ruleTreeInfo.details.extra) 
     [insertIntoDone, addTreeNodeDone, rvStr] = \
       HDLmMenus.finishTreeNode(ruleTreeInfo, containerAvailableFalse,
-                               possibleRuleTypes, currentElement,
+                               possibleRuleTypesNone, currentElement,
                                newTreeEntryFalse, handlingCmdInsertFalse,
                                callFromCallbackFalse, needUserInputFalse)
     # print(ruleTreeInfo.details.extra) 

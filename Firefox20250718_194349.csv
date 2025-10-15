@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","19:43:49"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T19:44:03.310649","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-18T19:44:06.427452","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T19:44:07.381975","15","15","3","Scheme code foreign language","FR","All","Message: TypeError: can't access property ""indexOf"", urlStr is nullStacktrace:HDLmRemoveHost@https://www.oneworldobservatory.com/:578:7HDLmFindNodeIdenMatch@https://www.oneworldobservatory.com/:543:27HDLmFindNodeIdenCheck@https://www.oneworldobservatory.com/:127:52HDLmFindNodeIden@https://www.oneworldobservatory.com/:110:14@https://www.oneworldobservatory.com/:2:429@https://www.oneworldobservatory.com/:587:8"

@@ -1,6 +1,5 @@
 # The HDLmStore class doesn't actually do anything. However, 
 # it does provide a set of routines that are needed elsewhere.
-# it does provide a set of routines that are needed elsewhere.
 
 class HDLmStore(object):
   # This routine adds any missing fields to a store (stored value) object.

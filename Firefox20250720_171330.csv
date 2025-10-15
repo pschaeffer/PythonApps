@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-20","17:13:30"
+"Open page for packages","Close page for packages"
+"2025-07-20T17:13:43.251347","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-20T17:13:46.636178","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-20T17:13:49.402261","2","4","3","Click on CTA in top right nav","","All","True"

@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","18:10:35"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T18:10:49.853871","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-18T18:10:52.826215","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T18:10:53.122458","15","15","3","Scheme code foreign language","FR","All","Too many elements matched the node identifier - {""type"":""id"",""attributes"":{""id"":""selected-language"",""tag"":""a"",""innertext"":""en""},""counts"":{""tag"":75,""id"":1},""parent"":{""class"":[""menu-item"",""slideout--trigger""],""data-slideout"":""1"",""tag"":""li"",""innertext"":""en""},""grandparent"":{""class"":[""language-nav""],""tag"":""ul"",""innertext"":""en""}}"

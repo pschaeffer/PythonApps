@@ -163,7 +163,14 @@ class HDLmWebSite(object):
   def update(self, getPageFunc, getPageHrefs, semiSep=True):
     # print('In update 1 ' + str(semiSep))
     # Crawl all of the uncrawled pages
-    while self.crawlCount < len(self.pageList):
+    # 
+    # The code below gets and save the length of the page
+    # list. This is done because the page list has a bad
+    # habit of growing. We want this test to end in a 
+    # reasonable amount of time. To achieve this goal,
+    # the length of the page list must be saved.  
+    lenSelfPagelist = len(self.pageList)
+    while self.crawlCount < lenSelfPagelist:
       # Try to get and scan a new page
       pageUrlBase = self.pageList[self.crawlCount]
       pageUrlCurrent = pageUrlBase
@@ -186,7 +193,7 @@ class HDLmWebSite(object):
       try:
         # print('In update 2 ' + str(semiSep))
         pageObj = HDLmUrl(pageUrlBase, prUrlOk=True, relativeUrl=True, semiSep=semiSep)
-      except Exception as e:
+      except Exception as e: 
         print('In HDLmWebSite.update using HDLmUrl')
         print(pageUrlBase)
         print(str(e))

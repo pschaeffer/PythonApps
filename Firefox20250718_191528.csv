@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","19:15:28"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T19:15:42.347390","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-18T19:15:45.827809","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T19:16:03.432845","15","15","3","Scheme code foreign language","FR","All","'WebElement' object is not subscriptable"

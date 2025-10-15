@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","22:44:41"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T22:45:19.060195","15","15","1","Open page for scheme code","","All","Message: Navigation timed out after 30000 msStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5TimeoutError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:812:5bail@chrome://remote/content/shared/Sync.sys.mjs:440:19"
+"2025-07-18T22:45:25.467297","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T22:45:46.853188","15","15","3","Scheme code foreign language","FR","All","Message: TypeError: can't access property ""indexOf"", urlStr is nullStacktrace:HDLmRemoveHost@https://www.oneworldobservatory.com/:583:7HDLmFindNodeIdenMatch@https://www.oneworldobservatory.com/:548:27HDLmFindNodeIdenCheck@https://www.oneworldobservatory.com/:126:52HDLmFindNodeIden@https://www.oneworldobservatory.com/:109:14@https://www.oneworldobservatory.com/:2:429@https://www.oneworldobservatory.com/:592:8"

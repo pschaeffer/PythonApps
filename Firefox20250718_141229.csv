@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-18","14:12:29"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-18T14:13:01.709255","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-18T14:13:06.674766","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-18T14:18:53.745278","15","15","3","Scheme code foreign language","FR","All","Message: Element <a id=""selected-language""> could not be scrolled into view; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementnotinteractableexceptionStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5ElementNotInteractableError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:368:5webdriverClickElement@chrome://remote/content/marionette/interaction.sys.mjs:165:11interaction.clickElement@chrome://remote/content/marionette/interaction.sys.mjs:134:11clickElement@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:327:29receiveMessage@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:210:31"

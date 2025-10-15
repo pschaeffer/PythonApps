@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-19","17:53:31"
+"Open page for start of tests","Close page for start of tests"
+"2025-07-19T17:53:47.046174","1","1","1","Open page for start of tests","","All","Ignore"
+"2025-07-19T17:53:50.404613","1","1","2","For start reset language to en-US","","All","True"
+"2025-07-19T17:54:02.911223","1","1","3","For start examine CTA","","All","True"
+"2025-07-19T17:54:02.967509","1","1","4","For start CTA/Button is no wider","","All","Message: TypeError: can't access property ""getBoundingClientRect"", element is nullStacktrace:@https://www.oneworldobservatory.com/:2:80@https://www.oneworldobservatory.com/:3:8"
+"2025-07-19T17:54:07.034836","1","1","5","Close page for start of tests","","All","Ignore"

@@ -30,7 +30,8 @@ class HDLmConfig(object):
   configValues["entriesBridgePartialPath"]        = "io/bucket"
   configValues["entriesBridgePassword"]           = ""
   configValues["entriesBridgeReadUrl"]            = "/io/bucket/search/"
-  configValues["entriesBridgeTableSeparate"]      = "main_9"
+  configValues["entriesBridgeTableNameProd"]      = "main_9"
+  configValues["entriesBridgeTableNameTest"]      = "test_1"
   configValues["entriesBridgeUpdateUrl"]          = "/io/bucket/update/"
   configValues["entriesBridgeUseCache"]           = "false"
   configValues["entriesBridgeUserid"]             = ""
@@ -45,9 +46,12 @@ class HDLmConfig(object):
   configValues["entriesDatabaseTableName"]        = "main_9"
   configValues["entriesDatabaseUseCache"]         = "false"
   configValues["entriesDatabaseUserid"]           = ""	
+  configValues["fetchInternetMethodNoSsl"]        = "http"	
+  configValues["fetchInternetMethodWithSsl"]      = "https"	
   configValues["fixWebSockets"]                   = "true"
   configValues["logFileName"]                     = "info.log"
   configValues["logRuleMatching"]                 = "false"
+  configValues["openAIApiGptModel"]               = "gpt-4-turbo"	
   configValues["openAIApiKey"]                    = ""	
   configValues["parametersAccessMethod"]          = "cgi-bin/get-set.py?get"
   configValues["parametersInternetMethod"]        = "http"
@@ -63,8 +67,13 @@ class HDLmConfig(object):
   configValues["portNumberWebSocket"]             = "8102"
   configValues["proxyName"]                       = "HDLmProxy.php"
   configValues["requestTypeName"]                 = "HDLmRequestType"
+  # The secret key must be exactly 16 bytes long. Apparently, AES requires this */
+  configValues["secretEncryptionKey"]             = "abcd1234efgh5678"  
   configValues["serverName"]                      = "javaproxya.dnsalias.com"
   configValues["supportHTTP2"]                    = "true"		
+  # The Jetty folks say that HTTP/3 is not ready for production use. We
+  # are going to have to wait a while for a production version of HTTP/3. 	 
+  configValues["supportHTTP3"]                    = "false"		
   configValues["urlValueName"]                    = "HDLmUrlValue"
   # The code below does some of the work needed to set the configuration
   # values. This code gets some secrets from the AWS Secrets Manager and

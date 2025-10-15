@@ -66,11 +66,11 @@ Possible variable Array
     builder.addLine("    if (Array.isArray(curMod.find) &&");
     builder.addLine("        if (Array.isArray(nodeAttributeValue) &&");
 Possible variable ArrayList
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
     ArrayList<Double>   sessionParametersArray = HDLmMain.getParametersArray(sessionParametersStr);
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
     ArrayList<Double>   sessionParametersArray = HDLmMain.getParametersArray(sessionParametersStr);
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
@@ -235,19 +235,19 @@ Possible variable HDLmJson
     		JsonArray   rulesJsonArray = HDLmJson.getJsonArray(indexJsonElement, "rules");
     		JsonArray   choicesJsonArray = HDLmJson.getJsonArray(indexJsonElement, "choices");
 Possible variable HDLmLogMatchingTypes
-                                    HDLmLogMatchingTypes logRuleMatching,
+                                    final HDLmLogMatchingTypes logRuleMatching,
     if (logRuleMatching == HDLmLogMatchingTypes.LOGMATCHINGYES)
-                                    HDLmLogMatchingTypes logRuleMatching,
+                                    final HDLmLogMatchingTypes logRuleMatching,
     if (logRuleMatching == HDLmLogMatchingTypes.LOGMATCHINGYES)
 Possible variable HDLmMain
     ArrayList<Double>   sessionParametersArray = HDLmMain.getParametersArray(sessionParametersStr);
     ArrayList<Double>   sessionParametersArray = HDLmMain.getParametersArray(sessionParametersStr);
 Possible variable HDLmMod
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
     for (HDLmMod mod: mods) {
     for (HDLmMod mod: mods) {
     	String  newName = HDLmMod.replaceInString(mod.getName());
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
     for (HDLmMod mod: mods) {
     for (HDLmMod mod: mods) {
     	String  newName = HDLmMod.replaceInString(mod.getName());
@@ -260,11 +260,11 @@ Possible variable HDLmPHashCache
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
 Possible variable HDLmProtocolTypes
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
 Possible variable HDLmSession
-                                    HDLmSession sessionObj,
-                                    HDLmSession sessionObj,
+                                    final HDLmSession sessionObj,
+                                    final HDLmSession sessionObj,
 Possible variable HDLmSessionClasses
     builder.addLine("    var styleTitle = 'HDLmSessionClasses';");
     builder.addLine("    var titleValue = 'HDLmSessionClasses';");
@@ -668,12 +668,12 @@ Possible variable Site
 		  String  errorText = "Site name string passed to getJsBuildJs is null";
 		  String  errorText = "Site name string passed to getJsBuildJs is null";
 Possible variable String
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
-                                    String secureHostName, 
-                                    String hostName,
-                                    String divisionName,
-                                    String siteName,
-                                    String serverName) {
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+                                    final String secureHostName, 
+                                    final String hostName,
+                                    final String divisionName,
+                                    final String siteName,
+                                    final String serverName) {
 		  String  errorText = "Protocol string passed to getJsBuildJs is null";
 		  String  errorText = "Host name string passed to getJsBuildJs is null";
 		  String  errorText = "Division name string passed to getJsBuildJs is null";
@@ -719,12 +719,12 @@ Possible variable String
 		  String  curStr;
 		  String  actualJSAdjusted = actualJSAdjustedBuilder.toString();
       final static String  jsonString = 
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
-                                    String secureHostName, 
-                                    String hostName,
-                                    String divisionName,
-                                    String siteName,
-                                    String serverName) {
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+                                    final String secureHostName, 
+                                    final String hostName,
+                                    final String divisionName,
+                                    final String siteName,
+                                    final String serverName) {
 		  String  errorText = "Protocol string passed to getJsBuildJs is null";
 		  String  errorText = "Host name string passed to getJsBuildJs is null";
 		  String  errorText = "Division name string passed to getJsBuildJs is null";
@@ -1251,8 +1251,8 @@ Possible variable builder
     builder.addLine("          break;");
     builder.addLine("        }");
     builder.addLine("      }");
-    builder.addLine("      if (curMod.enabled != true) {");
-    builder.addLine("        matchError = 'disabled';");
+    builder.addLine("      if (false) {");
+    builder.addLine("        matchError = 'false';");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("          let localUpdates = new Object();");
     builder.addLine("          HDLmSaveChange(localUpdates, null,");
@@ -2532,6 +2532,8 @@ Possible variable builder
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("              HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
     builder.addLine("            traceValue = 1.0;");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
+    builder.addLine("            traceValue = 1.0;");
     builder.addLine("          if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("              (nodeIdenTracing == HDLmNodeIdenTracing.error && traceValue != 1.0)) {");
     builder.addLine("            errorText = `Node identifier - key (${nodeAttributeKey}) actual (${nodeActualValue}) expected (${nodeAttributeValue})`;");
@@ -2551,9 +2553,17 @@ Possible variable builder
     builder.addLine("          nodeAttributeCheck.matchvalue = traceValue;");
     builder.addLine("          nodeAttributeChecks.push(nodeAttributeCheck);");
     builder.addLine("        }");
-    builder.addLine("        if (nodeActualValue == null)");
-    builder.addLine("          continue;");
-    builder.addLine("        if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
+    builder.addLine("        let compareValues = true;");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
+    builder.addLine("            continue;");
+    builder.addLine("          else {");
+    builder.addLine("            numeratorIncrementValue = 1.0;");
+    builder.addLine("            compareValues = false;");
+    builder.addLine("          }");
+    builder.addLine("        }");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
+    builder.addLine("                                                        nodeActualValue))");
     builder.addLine("          numeratorIncrementValue = 1.0;");
     builder.addLine("      }");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
@@ -3448,8 +3458,7 @@ Possible variable builder
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  HDLmObsObserver.observe(HDLmObsTargetNode, HDLmObsConfig);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
-    builder.addLine("  let curMod = {};");      
-    builder.addLine("  curMod.enabled = true;");  
+    builder.addLine("  let curMod = {};");
     builder.addLine("  curMod.name = '" + modificationName + "';"); 
     builder.addLine("  curMod.parameter = -1;");   
     builder.addLine("  curMod.path = '//.*/';");   
@@ -3550,8 +3559,8 @@ Possible variable builder
     builder.addLine("          break;");
     builder.addLine("        }");
     builder.addLine("      }");
-    builder.addLine("      if (curMod.enabled != true) {");
-    builder.addLine("        matchError = 'disabled';");
+    builder.addLine("      if (false) {");
+    builder.addLine("        matchError = 'false';");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("          let localUpdates = new Object();");
     builder.addLine("          HDLmSaveChange(localUpdates, null,");
@@ -4831,6 +4840,8 @@ Possible variable builder
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("              HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
     builder.addLine("            traceValue = 1.0;");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
+    builder.addLine("            traceValue = 1.0;");
     builder.addLine("          if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("              (nodeIdenTracing == HDLmNodeIdenTracing.error && traceValue != 1.0)) {");
     builder.addLine("            errorText = `Node identifier - key (${nodeAttributeKey}) actual (${nodeActualValue}) expected (${nodeAttributeValue})`;");
@@ -4850,9 +4861,17 @@ Possible variable builder
     builder.addLine("          nodeAttributeCheck.matchvalue = traceValue;");
     builder.addLine("          nodeAttributeChecks.push(nodeAttributeCheck);");
     builder.addLine("        }");
-    builder.addLine("        if (nodeActualValue == null)");
-    builder.addLine("          continue;");
-    builder.addLine("        if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
+    builder.addLine("        let compareValues = true;");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
+    builder.addLine("            continue;");
+    builder.addLine("          else {");
+    builder.addLine("            numeratorIncrementValue = 1.0;");
+    builder.addLine("            compareValues = false;");
+    builder.addLine("          }");
+    builder.addLine("        }");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
+    builder.addLine("                                                        nodeActualValue))");
     builder.addLine("          numeratorIncrementValue = 1.0;");
     builder.addLine("      }");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
@@ -5747,8 +5766,7 @@ Possible variable builder
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  HDLmObsObserver.observe(HDLmObsTargetNode, HDLmObsConfig);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
-    builder.addLine("  let curMod = {};");      
-    builder.addLine("  curMod.enabled = true;");  
+    builder.addLine("  let curMod = {};");
     builder.addLine("  curMod.name = '" + modificationName + "';"); 
     builder.addLine("  curMod.parameter = -1;");   
     builder.addLine("  curMod.path = '//.*/';");   
@@ -5959,6 +5977,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
+Possible variable compareValues
+    builder.addLine("        let compareValues = true;");
+    builder.addLine("            compareValues = false;");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
+    builder.addLine("        let compareValues = true;");
+    builder.addLine("            compareValues = false;");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
 Possible variable comparison
     builder.addLine("            errorText = `Node identifier - key (${nodeAttributeKey}) comparison value (${traceValue})`;");
     builder.addLine("            errorText = `Node identifier - key (${nodeAttributeKey}) comparison value (${traceValue})`;");
@@ -6024,7 +6049,7 @@ Possible variable continue
     builder.addLine("        continue;");
     builder.addLine("          continue;");
     builder.addLine("          continue;");
-    builder.addLine("          continue;");
+    builder.addLine("            continue;");
     builder.addLine("          continue;");
     builder.addLine("            continue;");
     builder.addLine("            continue;");
@@ -6054,7 +6079,7 @@ Possible variable continue
     builder.addLine("        continue;");
     builder.addLine("          continue;");
     builder.addLine("          continue;");
-    builder.addLine("          continue;");
+    builder.addLine("            continue;");
     builder.addLine("          continue;");
     builder.addLine("            continue;");
     builder.addLine("            continue;");
@@ -6262,11 +6287,8 @@ Possible variable default
 Possible variable delete
     builder.addLine("        delete searchAttrs['innertext'];");
     builder.addLine("        delete searchAttrs['innertext'];");
-Possible variable disabled
-    builder.addLine("        matchError = 'disabled';");
-    builder.addLine("        matchError = 'disabled';");
 Possible variable divisionName
-                                    String divisionName,
+                                    final String divisionName,
 		if (divisionName == null) {
     builder.addLine("        let divisionNameStr ='" + divisionName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'divisionName', divisionNameStr);");
@@ -6274,7 +6296,7 @@ Possible variable divisionName
     builder.addLine("        let divisionNameStr ='" + divisionName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'divisionName', divisionNameStr);");
     builder.addLine("               '" + divisionName + "',");      
-                                    String divisionName,
+                                    final String divisionName,
 		if (divisionName == null) {
     builder.addLine("        let divisionNameStr ='" + divisionName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'divisionName', divisionNameStr);");
@@ -6395,6 +6417,7 @@ Possible variable else
     builder.addLine("          else");
     builder.addLine("        else");
     builder.addLine("      else if (nodeAttributeKey == 'innertext') {");
+    builder.addLine("          else {");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
     builder.addLine("      else if (nodeAttributeKey == 'src') {");
     builder.addLine("      else if (nodeAttributeKey == 'style') {");
@@ -6523,6 +6546,7 @@ Possible variable else
     builder.addLine("          else");
     builder.addLine("        else");
     builder.addLine("      else if (nodeAttributeKey == 'innertext') {");
+    builder.addLine("          else {");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
     builder.addLine("      else if (nodeAttributeKey == 'src') {");
     builder.addLine("      else if (nodeAttributeKey == 'style') {");
@@ -6689,6 +6713,8 @@ Possible variable false
     builder.addLine("    let postRuleTracing = false;");
     builder.addLine("    let matchFound = false;");
     builder.addLine("          ignoreProbability = 'false';");
+    builder.addLine("      if (false) {");
+    builder.addLine("        matchError = 'false';");
     builder.addLine("      if (matchRes == false) {");
     builder.addLine("      let sessionIndexValueUsed = false;");
     builder.addLine("          let sendUpdates = false;");
@@ -6711,6 +6737,7 @@ Possible variable false
     builder.addLine("        if (nodeIden.hasOwnProperty('parent') == false)");
     builder.addLine("        if (nodeIden.hasOwnProperty('grandparent') == false)");
     builder.addLine("    if (HDLmCompareCaseInsensitive(nodeElement.tagName, nodeAttributes.tag) == false) {");
+    builder.addLine("            compareValues = false;");
     builder.addLine("        let   nodePHashCheck = false;");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
     builder.addLine("        if (nodePHashCheck == false) {");
@@ -6737,6 +6764,8 @@ Possible variable false
     builder.addLine("    let postRuleTracing = false;");
     builder.addLine("    let matchFound = false;");
     builder.addLine("          ignoreProbability = 'false';");
+    builder.addLine("      if (false) {");
+    builder.addLine("        matchError = 'false';");
     builder.addLine("      if (matchRes == false) {");
     builder.addLine("      let sessionIndexValueUsed = false;");
     builder.addLine("          let sendUpdates = false;");
@@ -6759,6 +6788,7 @@ Possible variable false
     builder.addLine("        if (nodeIden.hasOwnProperty('parent') == false)");
     builder.addLine("        if (nodeIden.hasOwnProperty('grandparent') == false)");
     builder.addLine("    if (HDLmCompareCaseInsensitive(nodeElement.tagName, nodeAttributes.tag) == false) {");
+    builder.addLine("            compareValues = false;");
     builder.addLine("        let   nodePHashCheck = false;");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
     builder.addLine("        if (nodePHashCheck == false) {");
@@ -6794,8 +6824,26 @@ Possible variable filter
                                       "'filter: grayscale(100%)');");  
 Possible variable final
   private static final Logger LOG = LoggerFactory.getLogger(HDLmBuildJs.class);
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+                                    final String secureHostName, 
+                                    final String hostName,
+                                    final String divisionName,
+                                    final String siteName,
+                                    final ArrayList<HDLmMod> mods, 
+                                    final HDLmSession sessionObj,
+                                    final HDLmLogMatchingTypes logRuleMatching,
+                                    final String serverName) {
       final static String  jsonString = 
   private static final Logger LOG = LoggerFactory.getLogger(HDLmBuildJs.class);
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+                                    final String secureHostName, 
+                                    final String hostName,
+                                    final String divisionName,
+                                    final String siteName,
+                                    final ArrayList<HDLmMod> mods, 
+                                    final HDLmSession sessionObj,
+                                    final HDLmLogMatchingTypes logRuleMatching,
+                                    final String serverName) {
       final static String  jsonString = 
 Possible variable finalLookupIndex
     builder.addLine("      let finalLookupIndex = 0;");
@@ -7224,7 +7272,7 @@ Possible variable getJSBuildJs
     	 	  String  errorText = "JSON array in getJSBuildJs is invalid";
       	 	  String  errorText = "JSON array in getJSBuildJs is invalid";
 Possible variable getJsBuildJs
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
 		  String  errorText = "Protocol string passed to getJsBuildJs is null";
 		  String  errorText = "Host name string passed to getJsBuildJs is null";
 		  String  errorText = "Division name string passed to getJsBuildJs is null";
@@ -7233,7 +7281,7 @@ Possible variable getJsBuildJs
 		  String  errorText = "Session object passed to getJsBuildJs is null";
 		  String  errorText = "Log rule matching reference passed to getJsBuildJs is null";
 		  String  errorText = "Server name string passed to getJsBuildJs is null";
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
 		  String  errorText = "Protocol string passed to getJsBuildJs is null";
 		  String  errorText = "Host name string passed to getJsBuildJs is null";
 		  String  errorText = "Division name string passed to getJsBuildJs is null";
@@ -7272,7 +7320,7 @@ Possible variable height
 Possible variable host
     builder.addLine("            let   errorText = `No secure host name for (${hostNameValue})`;");
 Possible variable hostName
-                                    String hostName,
+                                    final String hostName,
 		if (hostName == null) {
     builder.addLine("  function HDLmGetJsonForEventObject(obj, objName, hostName, pathName, sessionId) {");
     builder.addLine("    let rv = '{\"eventName\":\"' + objName + '\"' + ',\"hostName\":\"' + hostName + '\"' + ',\"pathName\":\"' + pathName + '\"';");
@@ -7289,7 +7337,7 @@ Possible variable hostName
     	if (hostName.equals(jsonHostName)) {
     builder.addLine("               '" + hostName + "',");  
     builder.addLine("               '" + hostName + "',"); 
-                                    String hostName,
+                                    final String hostName,
 		if (hostName == null) {
     builder.addLine("  function HDLmGetJsonForEventObject(obj, objName, hostName, pathName, sessionId) {");
     builder.addLine("    let rv = '{\"eventName\":\"' + objName + '\"' + ',\"hostName\":\"' + hostName + '\"' + ',\"pathName\":\"' + pathName + '\"';");
@@ -7674,7 +7722,7 @@ Possible variable if
     builder.addLine("        if (ignoreProbability == null)");
     builder.addLine("        if (localRandomValue * 100.0 > curMod.prob &&");
     builder.addLine("          if (postRuleTracing == true) {");
-    builder.addLine("      if (curMod.enabled != true) {");
+    builder.addLine("      if (false) {");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("      if (curMod.pathre === true) {");
     builder.addLine("        if (postRuleTracing == true) {");
@@ -7882,11 +7930,13 @@ Possible variable if
     builder.addLine("          if (nodeInnerText.length > 20)");
     builder.addLine("        if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("          if (nodeActualValue != null &&");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
     builder.addLine("          if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("        if (postRuleTracing) {");
     builder.addLine("          if (nodeActualValue != null &&");
-    builder.addLine("        if (nodeActualValue == null)");
-    builder.addLine("        if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
     builder.addLine("        if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("          if (nodeActualValue != null &&");
@@ -8102,7 +8152,7 @@ Possible variable if
     builder.addLine("        if (ignoreProbability == null)");
     builder.addLine("        if (localRandomValue * 100.0 > curMod.prob &&");
     builder.addLine("          if (postRuleTracing == true) {");
-    builder.addLine("      if (curMod.enabled != true) {");
+    builder.addLine("      if (false) {");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("      if (curMod.pathre === true) {");
     builder.addLine("        if (postRuleTracing == true) {");
@@ -8310,11 +8360,13 @@ Possible variable if
     builder.addLine("          if (nodeInnerText.length > 20)");
     builder.addLine("        if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("          if (nodeActualValue != null &&");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
     builder.addLine("          if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("        if (postRuleTracing) {");
     builder.addLine("          if (nodeActualValue != null &&");
-    builder.addLine("        if (nodeActualValue == null)");
-    builder.addLine("        if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
+    builder.addLine("        if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue,");
     builder.addLine("      else if (nodeAttributeKey == 'phash') {");
     builder.addLine("        if (nodeIdenTracing == HDLmNodeIdenTracing.all ||");
     builder.addLine("          if (nodeActualValue != null &&");
@@ -9011,6 +9063,7 @@ Possible variable let
     builder.addLine("          let   errorText;");
     builder.addLine("          let   traceValue = 0.0;");
     builder.addLine("          let   traceValue = 0.0;");
+    builder.addLine("        let compareValues = true;");
     builder.addLine("          let   errorText;");
     builder.addLine("          let   traceValue = 0.0;");
     builder.addLine("          let   traceValue = 0.0;");
@@ -9174,7 +9227,7 @@ Possible variable let
     builder.addLine("    let forceReadyState = false;");
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
-    builder.addLine("  let curMod = {};");      
+    builder.addLine("  let curMod = {};");
     builder.addLine("  let HDLmNodeIdenTracing = {");
     builder.addLine("    let nodeIdenTracing = HDLmNodeIdenTracing.off;");
     builder.addLine("    let postRuleTracing = false;");
@@ -9397,6 +9450,7 @@ Possible variable let
     builder.addLine("          let   errorText;");
     builder.addLine("          let   traceValue = 0.0;");
     builder.addLine("          let   traceValue = 0.0;");
+    builder.addLine("        let compareValues = true;");
     builder.addLine("          let   errorText;");
     builder.addLine("          let   traceValue = 0.0;");
     builder.addLine("          let   traceValue = 0.0;");
@@ -9560,7 +9614,7 @@ Possible variable let
     builder.addLine("    let forceReadyState = false;");
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
-    builder.addLine("  let curMod = {};");      
+    builder.addLine("  let curMod = {};");
 Possible variable link
     builder.addLine("  function HDLmGetJsonForLink(link, hostName, pathName, sessionId) {");
     builder.addLine("    let rv = '{\"link\":\"' + link + '\"' + ',\"hostName\":\"' + hostName + '\"' + ',\"pathName\":\"' + pathName + '\"';");
@@ -9646,14 +9700,14 @@ Possible variable modify
     builder.addLine("            let localReason = 'modify';");
     builder.addLine("            postTrace.matcherror = 'modify';");
 Possible variable mods
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
 		if (mods == null) {
     if (mods.size() == 0 &&
     		mods.size() != 0)
     int         modsCount = mods.size(); 
     for (HDLmMod mod: mods) {
     for (HDLmMod mod: mods) {
-                                    ArrayList<HDLmMod> mods, 
+                                    final ArrayList<HDLmMod> mods, 
 		if (mods == null) {
     if (mods.size() == 0 &&
     		mods.size() != 0)
@@ -10004,8 +10058,11 @@ Possible variable null
     builder.addLine("          nodeInnerText = null;");
     builder.addLine("        if (nodeInnerText != null) {");
     builder.addLine("          if (nodeActualValue != null &&");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
     builder.addLine("          if (nodeActualValue != null &&");
-    builder.addLine("        if (nodeActualValue == null)");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("        if (nodeActualValue == null)");
@@ -10176,8 +10233,11 @@ Possible variable null
     builder.addLine("          nodeInnerText = null;");
     builder.addLine("        if (nodeInnerText != null) {");
     builder.addLine("          if (nodeActualValue != null &&");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
+    builder.addLine("          if (nodeActualValue == null && nodeAttributeValue == null)");
     builder.addLine("          if (nodeActualValue != null &&");
-    builder.addLine("        if (nodeActualValue == null)");
+    builder.addLine("        if (nodeActualValue == null) {");
+    builder.addLine("          if (nodeAttributeValue != null)");
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("          if (nodeActualValue != null &&");
     builder.addLine("        if (nodeActualValue == null)");
@@ -10353,18 +10413,18 @@ Possible variable prop
     builder.addLine("      let objValue = obj[prop];");
     builder.addLine("        rv += ',\"' + prop + '\":';");
 Possible variable protocol
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
     if (protocol == null) {
     protocolStringGetPHash = protocol.toString().toLowerCase();
     protocolStringLower = protocol.toString().toLowerCase();
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
     if (protocol == null) {
     protocolStringGetPHash = protocol.toString().toLowerCase();
     protocolStringLower = protocol.toString().toLowerCase();
 Possible variable public
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
   public static JsonArray  getIndexJsonArray() {
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
   public static JsonArray  getIndexJsonArray() {
 Possible variable px
     builder.addLine("                newText = HDLmBuildSuffix(newText, 'px');");
@@ -10665,11 +10725,11 @@ Possible variable sensitivity
     builder.addLine("    return firstStr.localeCompare(secondStr, undefined, { sensitivity: 'accent' }) === 0;");
     builder.addLine("    return firstStr.localeCompare(secondStr, undefined, { sensitivity: 'accent' }) === 0;");
 Possible variable serverName
-                                    String serverName) {
+                                    final String serverName) {
     if (serverName == null) {
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
-                                    String serverName) {
+                                    final String serverName) {
     if (serverName == null) {
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
@@ -10800,12 +10860,12 @@ Possible variable sessionIndexValueUsed
     builder.addLine("  function HDLmHandleVisitRequest(visitText, postTrace, testFlag, sessionIndexValueUsed,");
     builder.addLine("    HDLmSaveChange(localUpdates, sessionIndexValueUsed,");
 Possible variable sessionObj
-                                    HDLmSession sessionObj,
+                                    final HDLmSession sessionObj,
     if (sessionObj == null) {
     String        sessionIdJava = sessionObj.getSessionId();
     String        sessionIndexStr = sessionObj.getIndex();
     String        sessionParametersStr = sessionObj.getParameters();
-                                    HDLmSession sessionObj,
+                                    final HDLmSession sessionObj,
     if (sessionObj == null) {
     String        sessionIdJava = sessionObj.getSessionId();
     String        sessionIndexStr = sessionObj.getIndex();
@@ -10859,7 +10919,7 @@ Possible variable sessionStorage
     builder.addLine("    disabledStatus = sessionStorage.getItem(titleValue + 'Disabled');");
     builder.addLine("    sessionStorage.setItem(titleValue + 'Disabled', disabledStatus);");
 Possible variable siteName
-                                    String siteName,
+                                    final String siteName,
 		if (siteName == null) {
     builder.addLine("        let siteNameStr = '" + siteName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'siteName', siteNameStr);");
@@ -10867,7 +10927,7 @@ Possible variable siteName
     builder.addLine("        let siteNameStr = '" + siteName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'siteName', siteNameStr);");
     builder.addLine("               '" + siteName + "',");
-                                    String siteName,
+                                    final String siteName,
 		if (siteName == null) {
     builder.addLine("        let siteNameStr = '" + siteName + "';");
     builder.addLine("        errorStr = HDLmUpdateJsonStr(errorStr, 'siteName', siteNameStr);");
@@ -10899,13 +10959,13 @@ Possible variable src
     builder.addLine("      else if (nodeAttributeKey == 'src') {");
 Possible variable static
   private static final Logger LOG = LoggerFactory.getLogger(HDLmBuildJs.class);
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
   public static JsonArray  getIndexJsonArray() {
       final static String  jsonString = 
 	    static JsonParser  parser = new JsonParser();  
 	    static JsonArray   rvJsonArray = (JsonArray) parser.parse(jsonString);
   private static final Logger LOG = LoggerFactory.getLogger(HDLmBuildJs.class);
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
   public static JsonArray  getIndexJsonArray() {
       final static String  jsonString = 
 	    static JsonParser  parser = new JsonParser();  
@@ -11060,7 +11120,6 @@ Possible variable true
     builder.addLine("    while (true) {");
     builder.addLine("            ignoreProbability != 'true') {");
     builder.addLine("          if (postRuleTracing == true) {");
-    builder.addLine("      if (curMod.enabled != true) {");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("      if (curMod.pathre === true) {");
     builder.addLine("        if (postRuleTracing == true) {");
@@ -11093,6 +11152,7 @@ Possible variable true
     builder.addLine("      disabledStatus = true;");
     builder.addLine("      while (true) {");
     builder.addLine("      while (true) {");
+    builder.addLine("        let compareValues = true;");
     builder.addLine("        while (true) {");
     builder.addLine("          nodePHashCheck = true;");
     builder.addLine("        while (true) {");
@@ -11110,7 +11170,6 @@ Possible variable true
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("      forceReadyState = true;");
     builder.addLine("        forceReadyState == true) {");
-    builder.addLine("  curMod.enabled = true;");  
     builder.addLine("  curMod.pathre = true;");   
     builder.addLine("    if (event.key == 'b' && event.ctrlKey == true)");
     builder.addLine("      sessionStorage.setItem(\"HDLmSessionDebugRulesEnabled\", 'true');");
@@ -11127,7 +11186,6 @@ Possible variable true
     builder.addLine("    while (true) {");
     builder.addLine("            ignoreProbability != 'true') {");
     builder.addLine("          if (postRuleTracing == true) {");
-    builder.addLine("      if (curMod.enabled != true) {");
     builder.addLine("        if (postRuleTracing == true) {");
     builder.addLine("      if (curMod.pathre === true) {");
     builder.addLine("        if (postRuleTracing == true) {");
@@ -11160,6 +11218,7 @@ Possible variable true
     builder.addLine("      disabledStatus = true;");
     builder.addLine("      while (true) {");
     builder.addLine("      while (true) {");
+    builder.addLine("        let compareValues = true;");
     builder.addLine("        while (true) {");
     builder.addLine("          nodePHashCheck = true;");
     builder.addLine("        while (true) {");
@@ -11177,7 +11236,6 @@ Possible variable true
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("      forceReadyState = true;");
     builder.addLine("        forceReadyState == true) {");
-    builder.addLine("  curMod.enabled = true;");  
     builder.addLine("  curMod.pathre = true;");   
 Possible variable try
     builder.addLine("      try {");

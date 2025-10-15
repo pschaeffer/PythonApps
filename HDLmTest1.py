@@ -2001,7 +2001,7 @@ class Test_HDLmTest1(unittest.TestCase):
         # Convert the string value to an enum value
         curTypeEnum = HDLmTokenTypes[curTypeStr]
         # Build a temporary token from the values we have
-        tempToken = Token(curTypeEnum, curList[0], curList[2])
+        tempToken = HDLmToken(curTypeEnum, curList[0], curList[2])
         tempTokenList.append(tempToken) 
       # Get the current expected error message (if any)
       curErrorMessage = curTest[2]

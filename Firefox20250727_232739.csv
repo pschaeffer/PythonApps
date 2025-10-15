@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-27","23:27:39"
+"Open page for packages","Close page for packages"
+"2025-07-27T23:27:55.307652","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-27T23:28:12.305073","2","4","2","Select 1 ticket for the Adult","","All","Message: BrowsingContext does no longer existStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5NoSuchWindowError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:747:5getMarionetteCommandsActorProxy/get/<@chrome://remote/content/marionette/actors/MarionetteCommandsParent.sys.mjs:392:21"
+"2025-07-27T23:28:15.210728","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-27T23:28:22.876715","2","4","3","Click on CTA in top right nav","","All","True"

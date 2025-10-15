@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-17","22:54:03"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-17T22:54:16.617288","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-17T22:54:19.721699","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-17T22:54:19.805269","15","15","3","Scheme code foreign language","FR","All","Message: ReferenceError: nodeIndexof is not definedStacktrace:HDLmFindNodeIdenMatch@https://www.oneworldobservatory.com/:298:27HDLmFindNodeIdenCheck@https://www.oneworldobservatory.com/:123:52HDLmFindNodeIden@https://www.oneworldobservatory.com/:106:14@https://www.oneworldobservatory.com/:2:514@https://www.oneworldobservatory.com/:586:8"

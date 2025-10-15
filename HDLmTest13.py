@@ -10,6 +10,10 @@ glbApiKey = ''
 def generate(apiKey, context, goal, temperature=0.9):
   openai.api_key = apiKey
   try:
+    # The model string is hardcoded below. This value does
+    # not automatically update as new GPT models are released.
+    # This model string is not obtained from the configuration
+    # values.
     response: Dict = openai.ChatCompletion.create(
       model = "gpt-4o",
       max_tokens = 2048,

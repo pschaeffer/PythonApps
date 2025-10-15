@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-19","16:58:43"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-19T16:58:58.863167","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-19T16:59:02.363909","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-19T16:59:07.982663","15","15","3","Scheme code foreign language","FR","All","True"

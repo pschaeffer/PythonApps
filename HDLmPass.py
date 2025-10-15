@@ -10,6 +10,7 @@ import datetime
 # instance. The field names are in standard format. The first 
 # character is lowercase. If these field names are going to be 
 # used as headings, then the first character of each field name
+# should be converted to uppercase.
 HDLmPassFieldNames = ["createdFromVerificationCheck",
                       "scriptId",
                       "testCase",
@@ -495,8 +496,6 @@ class HDLmPass(object):
           newPass.details.name = lastNodePathValue 
       if hasattr(newPass.details, 'extra') == False:
         newPass.details.extra = '' 
-      if hasattr(newPass.details, 'enabled') == False:
-        newPass.details.enabled = True 
       if hasattr(newPass.details, 'comments') == False:
         newPass.details.comments = '' 
       if hasattr(newPass.details, 'value') == False:

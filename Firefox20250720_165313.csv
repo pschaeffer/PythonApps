@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-20","16:53:13"
+"Open page for packages","Close page for packages"
+"2025-07-20T16:53:28.826523","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-20T16:53:31.261757","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-20T16:56:39.630968","2","4","3","Click on CTA in top right nav","","All","'WebDriver' object has no attribute 'find_elements_by_xpath'"
+"2025-07-20T16:56:39.635123","2","4","4","Click CTA for buying tickets","EN","All","Should not get here"

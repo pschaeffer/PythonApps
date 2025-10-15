@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-08-01","21:04:51"
+"Open page for packages","Close page for packages"
+"2025-08-01T21:05:05.707031","2","4","1","Open page for packages","","All","Ignore"
+"2025-08-01T21:06:30.313608","2","4","2","Select 1 ticket for the Adult","","All","'ActionChains' object has no attribute 'moveToLocation'"
+"2025-08-01T21:06:32.949202","2","4","2","For start reset language to en-US","","All","True"
+"2025-08-01T21:06:40.367160","2","4","3","Click on CTA in top right nav","","All","True"

@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-30","23:00:59"
+"Open page for packages","Close page for packages"
+"2025-07-30T23:01:13.502221","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-30T23:02:32.406342","2","4","2","Select 1 ticket for the Adult","","All","list index out of range"
+"2025-07-30T23:02:35.615662","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-30T23:02:43.022746","2","4","3","Click on CTA in top right nav","","All","True"

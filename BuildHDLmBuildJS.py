@@ -469,15 +469,15 @@ class HDLmBuildJs {
 	private HDLmBuildJs() {}
   /* Build a set of JavaScript and return it to the caller */
   @SuppressWarnings("unused")
-  public static String getJsBuildJs(HDLmProtocolTypes protocol,
-                                    String secureHostName, 
-                                    String hostName,
-                                    String divisionName,
-                                    String siteName,
-                                    ArrayList<HDLmMod> mods, 
-                                    HDLmSession sessionObj,
-                                    HDLmLogMatchingTypes logRuleMatching,
-                                    String serverName) {
+  public static String getJsBuildJs(final HDLmProtocolTypes protocol,
+                                    final String secureHostName, 
+                                    final String hostName,
+                                    final String divisionName,
+                                    final String siteName,
+                                    final ArrayList<HDLmMod> mods, 
+                                    final HDLmSession sessionObj,
+                                    final HDLmLogMatchingTypes logRuleMatching,
+                                    final String serverName) {
     if (protocol == null) {
 		  String  errorText = "Protocol string passed to getJsBuildJs is null";
       throw new NullPointerException(errorText);
@@ -1079,8 +1079,7 @@ docJavaLate = \
        it can be passed to the apply modification routine. This must be done
        at the end of the JavaScript program so that all of the other routines
        will have been processed and as a consequence, available. */  
-    builder.addLine("  let curMod = {};");      
-    builder.addLine("  curMod.enabled = true;");  
+    builder.addLine("  let curMod = {};");
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
     builder.addLine("  curMod.name = '" + modificationName + "';"); 
     builder.addLine("  curMod.parameter = -1;");   

@@ -1,0 +1,4 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-24","16:46:11"
+"Open page for packages","Close page for packages"
+"2025-07-24T16:46:49.333472","2","4","1","Open page for packages","","All","Message: Navigation timed out after 30000 msStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5TimeoutError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:812:5bail@chrome://remote/content/shared/Sync.sys.mjs:440:19"

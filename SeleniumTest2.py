@@ -7,6 +7,7 @@ from   HDLmUtility     import *
 from   HDLmWebSite     import *
 from   selenium import webdriver
 from   selenium.webdriver.common import desired_capabilities
+from   selenium.webdriver.common.action_chains import ActionChains
 from   selenium.webdriver.common.by import By
 from   selenium.webdriver.common.keys import Keys
 from   selenium.webdriver.support.select import Select
@@ -29,7 +30,7 @@ import urllib
 glbBrowserTypes = ['Brave Browser', 'Chrome', 'Dolphin Browser', 'Edge', 
                    'Firefox', 'Internet Explorer', 'Microsoft Edge',
                    'Opera', 'Safari', 'UC Browser',
-                    'Yandex']
+                   'Yandex']
 
 # All of the known languages are listed below
 glbLanguageList = ['EN', 'FR', 'DE', 'ES', 'PT', 'IT',
@@ -55,6 +56,10 @@ function HDLmBuildError(severity, type, number, text) {
    are equal. This routine will return false if the strings are not
    equal. */
 function HDLmCompareCaseInsensitive(firstStr, secondStr) {
+  if (firstStr == null || secondStr == null) {
+    console.log('In HDLmCompareCaseInsensitive', firstStr, secondStr);
+    return false;
+  }
   return firstStr.localeCompare(secondStr, undefined, { sensitivity: 'accent' }) === 0;
 }
 /* This JavaScript function tries to find a set of HTML elements 
@@ -66,6 +71,7 @@ function HDLmCompareCaseInsensitive(firstStr, secondStr) {
    identifier information in the browser extension code. The code
    in the copy is a slightly modified version of this code. */ 
 function HDLmFindNodeIden(curMod, nodeIdenTracing) {
+  /* console.log("s1"); */
   let   nodeElement;
   let   nodeElements = [];
   let   nodeIden = curMod.nodeiden;
@@ -73,13 +79,16 @@ function HDLmFindNodeIden(curMod, nodeIdenTracing) {
   let   nodeAttributes = nodeIden.attributes;
   let   nodeCounts = nodeIden.counts;
   let   nodeType = nodeIden.type;
+  let   nodeValue = '';
   /* We need to use a different function depending on the type
-     of node identifier */
+     of node identifier */ 
+  /* console.log("s2", nodeType); */
   switch (nodeType) {
     /* We may be searching by tag name. This might work in some
        cases. */
     case 'tag': {
       let nodeTag = nodeAttributes.tag;
+      nodeValue = nodeTag;
       nodeElements = document.getElementsByTagName(nodeTag);
       break;
     }
@@ -88,12 +97,18 @@ function HDLmFindNodeIden(curMod, nodeIdenTracing) {
        values change each time a web page is loaded. As a consequence,
        they can not be used. */
     case 'id': {
-      let nodeId = nodeAttributes.id;
-      nodeElement = document.getElementById(nodeId);
-      if (nodeElement != null)
-        nodeElements = [nodeElement];
+      let nodeId = nodeAttributes.id; 
+      nodeValue = nodeId;
+      let nodeIdQuerySelector = "[id='" + nodeId + "']";
+      /* This code was added to get all of the nodes with the ID value in 
+         question. Testing has shown, the multiple nodes can have one ID 
+         value. This is an error, but really does happen. */ 
+      nodeElementsPossibleArray = document.querySelectorAll(nodeIdQuerySelector);
+      if (nodeElementsPossibleArray != null)
+        nodeElements = nodeElementsPossibleArray;
       else
         nodeElements = [];
+      /* console.log("s3", nodeId, nodeIdQuerySelector, nodeElements); */
       break;   
     }
     /* We may be searching by class name. Class names tend to be 
@@ -101,14 +116,25 @@ function HDLmFindNodeIden(curMod, nodeIdenTracing) {
        for. Of course, an HTML DOM node can have more than one 
        class name. The first class name is always used. */
     case 'class': {
-      let nodeClassList = nodeAttributes.class;
-      let nodeClass = nodeClassList[0];
+      let nodeClass;
+      /* Check if the 'bestclass' (without the quotes) attribute was
+         specified. If so, use the 'bestclass' (without the quotes)
+         value, instead of the first class. The best class is the
+         class that matches the fewest DOM elements. */
+      if (nodeAttributes.hasOwnProperty('bestclass'))
+        nodeClass = nodeAttributes['bestclass'];
+      else {
+        let nodeClassList = nodeAttributes.class;
+        nodeClass = nodeClassList[0];
+      }
+      nodeValue = nodeClass;
       nodeElements = document.getElementsByClassName(nodeClass);
       break; 
     }
     /* We may be searching by name. This will work in some cases. */
     case 'name': {
       let nodeName = nodeAttributes.name;
+      nodeValue = nodeName;
       nodeElements = document.getElementsByName(nodeName);
       break;
     }
@@ -121,10 +147,11 @@ function HDLmFindNodeIden(curMod, nodeIdenTracing) {
   /* Save the number of node elements found in a local variable. This variable
      is used in several places below. */
   let   nodeElementsLength = nodeElements.length;
+  /* console.log("s4", nodeElementsLength); */
   /* Check if node identifier tracing is active or not. Trace the 
      number of nodes, if need be. */
   if (nodeIdenTracing == HDLmNodeIdenTracing.all) {
-    let   errorText = `Node identifier - get for (${nodeType}) returned (${nodeElementsLength}) nodes`;
+    let   errorText = `Node identifier - get for (${nodeType}) value (${nodeValue}) returned (${nodeElementsLength}) nodes`;
     HDLmBuildError('Trace', 'NodeIden', 41, errorText);
   }
   /* Check for a very special case. If the original node identifier collection
@@ -134,12 +161,14 @@ function HDLmFindNodeIden(curMod, nodeIdenTracing) {
   let nodeIdenCheckType = 'full';
   if (nodeCounts[nodeType] == 1 && nodeElementsLength == 1)
     nodeIdenCheckType = 'partial';
+  /* console.log("s5", nodeIdenCheckType); */
   /* At this point we have a set of HTML node elements. Some of them
      may really match the node identifier criteria. Others may not. */
   nodeList = HDLmFindNodeIdenCheck(nodeElements, 
                                    nodeIden, 
                                    nodeIdenCheckType,
                                    nodeIdenTracing);
+  /* console.log("s6", nodeList); */                                
   return nodeList;
 }
 /* This routine takes a list of HTML node elements and checks each one.
@@ -150,7 +179,7 @@ function HDLmFindNodeIdenCheck(nodeElements,
                                nodeIdenCheckType,
                                nodeIdenTracing) {
   let nodeList = [];
-  for (let currentElement of nodeElements) {
+  elementLoop:for (let currentElement of nodeElements) {
     let   nodeCurrentAttributes = nodeIden.attributes;
     let   currentMatchValue = HDLmFindNodeIdenMatch(currentElement, 
                                                     nodeCurrentAttributes,
@@ -162,10 +191,20 @@ function HDLmFindNodeIdenCheck(nodeElements,
       HDLmBuildError('Trace', 'NodeIden', 41, errorText);
     }
     if (currentMatchValue < 0.95)
-      continue;
+      continue elementLoop;
     /* We now need to check the attributes of the parent of the current
        HTML DOM element, if possible */
     let   parentElement = currentElement.parentElement;
+    /* We must check for a very special case here. If the parent element
+       is a symbol element, then we need to get the parent of the symbol
+       element. This is because the symbol element is a special case
+       generated by the browser. */
+    if (parentElement != null && 
+        parentElement.tagName != null) {
+      console.log('About to compare', parentElement.tagName, 'symbol');
+      if (HDLmCompareCaseInsensitive(parentElement.tagName, 'symbol')) 
+        parentElement = parentElement.parentElement;
+    }
     if (parentElement != null) {
       let   nodeParentAttributes = nodeIden.parent;
       let   parentMatchValue = HDLmFindNodeIdenMatch(parentElement, 
@@ -178,8 +217,42 @@ function HDLmFindNodeIdenCheck(nodeElements,
         HDLmBuildError('Trace', 'NodeIden', 41, errorText);
       }
       if (parentMatchValue < 0.95)
-        continue;
-    } 
+        continue elementLoop;
+      /* The dummy loop below is used to allow break to work */
+      while (true) {
+        /* We now need to get the grand parent element, if possible */ 
+        if (typeof parentElement == 'undefined' ||
+            parentElement == null) 
+          break;
+        /* Check if the node identifier has grand parent information */
+        if (nodeIden.hasOwnProperty('grandparent') == false) 
+          break;
+        /* Get and check the grand parent node element */
+        grandParentElement = parentElement.parentElement;
+        if (typeof grandParentElement == 'undefined' ||
+            grandParentElement == null) 
+          break;
+        /* We now need to check the attributes of the grandparent of the current
+           HTML DOM element, if need be, and if possible */
+        let   nodeGrandParentAttributes = nodeIden.grandparent;
+        if (typeof nodeGrandParentAttributes == 'undefined' ||
+            nodeGrandParentAttributes == null)
+          break;
+        let   grandParentMatchValue = HDLmFindNodeIdenMatch(grandParentElement, 
+                                                            nodeGrandParentAttributes,
+                                                            nodeIdenTracing);
+        /* Check if node identifier tracing is active or not. Trace the 
+           match value, if need be. */
+        if (nodeIdenTracing == HDLmNodeIdenTracing.all ||
+            (nodeIdenTracing == HDLmNodeIdenTracing.error && grandParentMatchValue < 0.95)) {
+          let   errorText = `Node identifier - grandparent match value (${grandParentMatchValue}) for element (${grandParentElement})`;
+          HDLmBuildError('Trace', 'NodeIden', 41, errorText);
+        }
+        if (grandParentMatchValue < 0.95)
+          continue elementLoop;
+        break;
+      }
+    }  
     nodeList.push(currentElement);    
   }
   return nodeList;
@@ -195,16 +268,32 @@ function HDLmFindNodeIdenMatch(nodeElement, nodeAttributes, nodeIdenTracing) {
   let   nodeAttributeTagUpper = nodeAttributes.tag.toUpperCase();
   let   numerator = 0.0;
   let   numeratorIncrementValue;
+  console.log('In HDLmFindNodeIdenMatch', nodeElement, nodeAttributes);
+  let nodeElementTagUpper = nodeElement.tagName.toUpperCase();
+  /* 
+  if (nodeElementTagUpper == 'SYMBOL') 
+    nodeElementTagUpper = 'SVG';
+  */
   /* Check for a quick exit. If the tag name doesn't match, then 
      we are done. We insist that the tag name match immediately
-     and exactly. */
-  if (nodeElement.tagName != nodeAttributeTagUpper)
+     and exactly. The node element tag name should be returned
+     in uppercase. However, experience has shown that it is not
+     always in uppercase. This bug is fixed here. */
+  if (nodeElementTagUpper != nodeAttributeTagUpper) {
+    console.log('In if', nodeElementTagUpper, nodeAttributeTagUpper);
     return 0.0;
+  }
   /* Check all of the attributes passed by the caller. Get the
      set of keys for each of the attributes. The keys are used
      to obtain the expected and actual value of each attribute. */
   let nodeAttributeKeys = Object.keys(nodeAttributes);
   for (let nodeAttributeKey of nodeAttributeKeys) {
+    /* Check if the current attribute key is one that we
+       don't want to consider at all. Just skip this key if
+       we find it. The best class is the class that matches
+       the fewest DOM elements. */
+    if (nodeAttributeKey == 'bestclass')
+      continue;
     numeratorIncrementValue = 0.0;
     /* Always bump the denominator. This is done for all 
        attributes including those that don't match. */
@@ -219,9 +308,18 @@ function HDLmFindNodeIdenMatch(nodeElement, nodeAttributes, nodeIdenTracing) {
        A special call is needed to get the actual tag name of the 
        DOM element. This call will always return the tag name in 
        uppercase. As a consequence, the expected value must also be
-       changed to uppercase. */
+       changed to uppercase. This is not quite true. In some cases
+       the element tag is returned in lowercase. This bug is fixed
+       here. */
     if (nodeAttributeKey == 'tag') {
-      nodeActualValue = nodeElement.tagName;
+      /* convert both values to uppercase. For some strange reason
+         the tag name is not always returned in uppercase. This may
+         or may not be a bug. */
+      nodeActualValue = nodeElement.tagName.toUpperCase();
+      /*
+      if (nodeActualValue == 'SYMBOL') 
+        nodeActualValue = 'SVG';
+      */
       nodeAttributeValue = nodeAttributeValue.toUpperCase();
       /* Check if node identifier tracing is active or not. Trace the 
          attribute values, if need be. */
@@ -336,17 +434,31 @@ function HDLmFindNodeIdenMatch(nodeElement, nodeAttributes, nodeIdenTracing) {
         if (nodeActualValue != null &&
             HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))
           traceValue = 1.0;
+        /* We need to check for a very special case here. If both   
+           the actual and expected values are null, then we really
+           have a match. */  
+        if (nodeActualValue == null && nodeAttributeValue == null) 
+          traceValue = 1.0;
         errorText = `Node identifier - key (${nodeAttributeKey}) actual (${nodeActualValue}) expected (${nodeAttributeValue})`;
         HDLmBuildError('Trace', 'NodeIden', 41, errorText);
         errorText = `Node identifier - key (${nodeAttributeKey}) comparison value (${traceValue})`;
         HDLmBuildError('Trace', 'NodeIden', 41, errorText);
       }
-      /* If we don't have a value that we can compare, then we are done */
-      if (nodeActualValue == null)
-        continue;
+      /* If we don't have a value that we can compare, then we are done.
+         This is not quite true. If we expected a null value then the 
+         values are really equal. */
+      let compareValues = true;
+      if (nodeActualValue == null) {
+        if (nodeAttributeValue != null) 
+          continue;
+        else {
+          numeratorIncrementValue = 1.0;
+          compareValues = false;
+        }
+      }
       /* Compare the expected value and the actual value. If they are the
          same, then we can increment the numerator. */
-      if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))
+      if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))
         numeratorIncrementValue = 1.0;
     }
     /* Check if the attribute we want is the perceptual hash. The
@@ -564,7 +676,7 @@ function HDLmFindNodeIdenMatch(nodeElement, nodeAttributes, nodeIdenTracing) {
         nodeActualValue = HDLmRemoveHost(nodeActualValue); 
       /* Check if node identifier tracing is active or not. Trace the 
          attribute values, if need be. */
-      if (nodeIdenTracing == HDLmNodeIdenTracing.all {
+      if (nodeIdenTracing == HDLmNodeIdenTracing.all) {
         let   errorText;
         let   traceValue = 0.0;
         if (nodeActualValue != null &&
@@ -588,10 +700,6 @@ function HDLmFindNodeIdenMatch(nodeElement, nodeAttributes, nodeIdenTracing) {
   }
   return numerator / denominator;
 }
-/* The next routine takes an input URL and removes the protocol
-   and the host name from it (if they are present). The returned
-   value is the path string followed by the search string followed
-   by the fragment string. */
 function HDLmRemoveHost(urlStr) {
   /* Check if the passed URL string has a colon in it. If it does
      not have a colon, then we can just return the input string 
@@ -1279,8 +1387,27 @@ def buildResultLine(*args):
     outLine += '"'
   return outLine
 
+# Check the element size. If the size is valid (greater 
+# than zero), return true to the caller. If the size is 
+# invalid, return false to the caller. 
+def checkElementSize(htmlElement):
+  # Assume that the HTML element is valid
+  rv = True
+  # Get the location and size of the HTML element
+  elementLocation = htmlElement.location
+  elementSize = htmlElement.size
+  # Get a few values from the location and size
+  xLocation = elementLocation['x']
+  yLocation = elementLocation['y']
+  sizeHeight = elementSize['height']
+  sizeWidth = elementSize['width']
+  # Check the size of the HTML element
+  if sizeHeight == 0 and sizeWidth == 0:
+    rv = False
+  return rv
+
 # This function clicks on the eleemnt passed by the caller
-def clickOnSomething(element):
+def clickOnElement(element):
   # Try to click on the element 
   element.click()
   return 
@@ -1301,6 +1428,33 @@ def compareRectangles(firstRect, secondRect):
      secondBR[1] <= firstBR[1]:
     return True
   return False
+
+def buildPackageMap():
+  # Create the initial outut map
+  outMap = dict()
+  nameList = ['all', 'all-inclusive', 'stan', 'standard', 'combo', 'combination', 'vip', 'vip']
+  # Build the all-inclusive part of the output map
+  packageName = nameList[0]
+  outMap[packageName] = 2
+  packageName = nameList[1]
+  outMap[packageName] = 2
+  # Build the standard part of the output map
+  packageName = nameList[2]
+  outMap[packageName] = 0
+  packageName = nameList[3]
+  outMap[packageName] = 0
+  # Build the combination part of the output map
+  packageName = nameList[4]
+  outMap[packageName] = 1
+  packageName = nameList[5]
+  outMap[packageName] = 1
+  # Build the VIP part of the output map
+  packageName = nameList[6]
+  outMap[packageName] = 3
+  packageName = nameList[7]
+  outMap[packageName] = 3
+  # Return the output map
+  return outMap
 
 # Build a map from the class name list. The class names list
 # is a list of all of the class names for a set of zero or more
@@ -1344,7 +1498,12 @@ def convertMapValues(mapValues):
 # This function enters a URL. The caller provides the complete 
 # URL including protocol string. Note that this routine does
 # not return anything to the caller. 
-def enterUrl(browser, urlStr):
+def enterUrl(browser, urlStr): 
+  # For some unknown reason, some of the URLs passed to this
+  # routine are bad (they timeout). The bad URLS are fixed 
+  # below. The fixed URLs do not timeout.
+  if urlStr == 'https://shop.www.oneworldobservatory.com/':
+    urlStr = 'https://shop.oneworldobservatory.com/'
   browser.get(urlStr)
   return 
 
@@ -1396,7 +1555,7 @@ def findByClassIfOneClick(driver, className):
     raise SystemError("Too many elements matched class name - " + className)
   # We can now click on the element
   element = elements[0]
-  clickOnSomething(element)
+  clickOnElement(element)
   return element
 
 # Find one (and only one) element by class name. Return the a map with
@@ -1425,42 +1584,12 @@ def findByClassGetProperties(driver, className, propertyList):
 # returned value are adjusted for the margin, border, and padding if
 # need be.
 def findByClassGetRectAdjusted(driver, className):
-  # Build a list with the properties we need to obtain
-  propertiesBox = ['border-width-bottom', 'border-width-left', 'border-width-right', 'border-width-top',
-                   'margin-bottom', 'margin-left', 'margin-right', 'margin-top',
-                   'padding-bottom', 'padding-left', 'padding-right', 'padding-top']
   # Get the raw values using JavaScript
   rawRect = findByClassGetRectJavaScript(driver, className)
   # Get a set of converted property values
-  rawMap = findByClassGetMap(driver, className, propertiesBox)
-  borderBottom = rawMap['border-width-bottom'][0]
-  borderLeft = rawMap['border-width-left'][0]
-  borderRight = rawMap['border-width-right'][0]
-  borderTop = rawMap['border-width-top'][0]
-  marginBottom = rawMap['margin-bottom'][0]
-  marginLeft = rawMap['margin-left'][0]
-  marginRight = rawMap['margin-right'][0]
-  marginTop = rawMap['margin-top'][0]
-  paddingBottom = rawMap['padding-bottom'][0]
-  paddingLeft = rawMap['padding-left'][0]
-  paddingRight = rawMap['padding-right'][0]
-  paddingTop = rawMap['padding-top'][0]
-  # Get a few total values
-  totalTop = borderTop + marginTop + paddingTop
-  totalRight = borderRight + marginRight + paddingRight
-  totalBottom = borderBottom + marginBottom + paddingBottom
-  totalLeft = borderLeft + marginLeft + paddingLeft
-  # Get a few final values
-  finalX = rawRect['x'] + totalLeft
-  finalY = rawRect['y'] + totalTop
-  finalH = rawRect['height'] - totalTop - totalBottom
-  finalW = rawRect['width'] - totalLeft - totalRight
-  # Build the final return value
-  rv = dict()
-  rv['x'] = finalX
-  rv['y'] = finalY
-  rv['height'] = finalH
-  rv['width'] = finalW
+  rawMap = findByClassGetMap(driver, className, glbPropertiesBox)
+  # Adjust the rectangle
+  rv = getRectAdjusted(rawMap, rawRect)
   return rv
 
 # Find one (and only one) element by class name. Return the rectangle
@@ -1488,6 +1617,15 @@ def findByClassGetRectSelenium(driver, className):
 def findByClassOne(driver, className):
   # Get all of the matching web elements
   elements = findByClass(driver, className)
+  # This code should only find one element. Testing 
+  # has show that it find (in some cases) more than
+  # one element. The first element is returned to the 
+  # caller. 
+  #
+  # This code has been commented out, for now. The 
+  # consequence is that errors will be reported.
+  # if len(elements) > 1:
+  #   elements = [elements[0]]
   # Check if only one element matched the class name
   if len(elements) != 1:
     if len(elements) == 0:
@@ -1521,22 +1659,30 @@ def findByIdIfFoundClick(driver, idName):
   if elementsLen > 1:
     raise SystemError("Too many elements matched id name - " + idName)
   # We can now click on the element 
-  clickOnSomething(element)
+  clickOnElement(element)
   return element
 
 # This routine will try to find one or more nodes using a node
 # identification string. The node identification string is 
 # actually JSON that identifies one or more nodes. The list
 # of nodes is returned to the caller. Note that invalid nodes
-# are removed, before this list is returned.
+# are removed, before this list is returned. Invalid means 
+# that the node height is zero. This can happen if the node
+# are not visible. 
 def findByNodeIden(driver, nodeIdenStr):
   # Build the main script string
   scriptStr = '' 
+  scriptStr += 'let HDLmNodeIdenTracing = {'
+  scriptStr += '  "none":  0,'
+  scriptStr += '  "off":   1,'
+  scriptStr += '  "error": 2,'
+  scriptStr += '  "all":   3'
+  scriptStr += '};'
   scriptStr += 'var  nodeIdenStr = \'' + nodeIdenStr + '\';'
   scriptStr += 'var  nodeIdenJSON = JSON.parse(nodeIdenStr);'
   scriptStr += 'var  curMod = new Object();'
   scriptStr += 'curMod.nodeiden = nodeIdenJSON;'
-  scriptStr += 'var  rv = HDLmFindNodeIden(curMod, false);'
+  scriptStr += 'var  rv = HDLmFindNodeIden(curMod, HDLmNodeIdenTracing.all);'
   scriptStr += 'return rv;'
   scriptStr += glbNodeIdenJS
   # Change all newline characters in the Python literal to something
@@ -1552,15 +1698,147 @@ def findByNodeIden(driver, nodeIdenStr):
       rv.append(element)
   return rv
 
-# This routine will find one (and only one) element using a node 
-# identifier expression and click on it. The number of matching 
-# elements must be exactly one. The one element will be returned 
-# to the caller.
+# This routine will try to find one or more nodes using a node
+# identification string. The node identification string is 
+# actually JSON that identifies one or more nodes. The list
+# of nodes is returned to the caller. Note that the nodes are
+# not checked for validity. The nodes are returned as they
+# are. This means that the nodes might not be visible.
+def findByNodeIdenAll(driver, nodeIdenStr):
+  # Build the main script string
+  scriptStr = '' 
+  scriptStr += 'let HDLmNodeIdenTracing = {'
+  scriptStr += '  "none":  0,'
+  scriptStr += '  "off":   1,'
+  scriptStr += '  "error": 2,'
+  scriptStr += '  "all":   3'
+  scriptStr += '};'
+  scriptStr += 'var  nodeIdenStr = \'' + nodeIdenStr + '\';'
+  scriptStr += 'var  nodeIdenJSON = JSON.parse(nodeIdenStr);'
+  scriptStr += 'var  curMod = new Object();'
+  scriptStr += 'curMod.nodeiden = nodeIdenJSON;'
+  scriptStr += 'var  rv = HDLmFindNodeIden(curMod, HDLmNodeIdenTracing.all);'
+  scriptStr += 'return rv;'
+  scriptStr += glbNodeIdenJS
+  # Change all newline characters in the Python literal to something
+  # that will end up as a newline in JavaScript
+  scriptStr = scriptStr.replace('(\'\n\')', '(\'\\n\')')
+  # Execute the script string
+  rvFromDriver = driver.execute_script(scriptStr)
+  # We now need to go through the list returned by the driver
+  # and copy each entry to a new list. 
+  rv = []
+  for element in rvFromDriver:
+    rv.append(element)
+  return rv
+
+# This routine will find zero or more elements using a node 
+# identifier expression and click on them, if they are valid.
+# The number of matching elements is zero or more one. The 
+# elements will be returned to the caller.
 def findByNodeIdenClick(driver, nodeIdenStr):
-  # Get the matching element
+  # Get the matching elements
+  elements = findByNodeIden(driver, nodeIdenStr)
+  for element in elements:
+    if checkElementSize(element):
+      try:
+        element.click()
+      except Exception as e:
+        print('Could not click, caused an exception')
+  return elements
+
+# Find one (and only one) element by node identifier name. Return
+# the map with all of the properties convert to easier to use values. 
+def findByNodeIdenGetMap(driver, nodeIdenStr, propertyList):
+  # Get all of the properties requested by the caller
+  rv = findByNodeIdenGetProperties(driver, nodeIdenStr, propertyList)
+  # Each of the properties will have a value like '25px'. Convert
+  # each of the values to a list where the first list element is
+  # floating-point value (25.0 in this case) and the second list
+  # element is a string ('px' in this case).
+  rv = convertMapValues(rv)
+  return rv
+
+# Find one (and only one) element by node identifier name. 
+# Return the properties of the element. 
+def findByNodeIdenGetProperties(driver, nodeIdenStr, propertyList):
+  # Build the properties string 
+  scriptProp = buildJavaScriptProperties(propertyList)  
+  # Build the main script string
+  scriptStr = "let HDLmNodeIdenTracing = {" + \
+              "  \"none\":  0," + \
+              "  \"off\":   1," + \
+              "  \"error\": 2," + \
+              "  \"all\":   3" + \
+              "};" + \
+              "var  nodeIdenStr = \'" + nodeIdenStr + "\';" + \
+              "var  nodeIdenJSON = JSON.parse(nodeIdenStr);" + \
+              "var  curMod = new Object();" + \
+              "curMod.nodeiden = nodeIdenJSON;" + \
+              "let elements = HDLmFindNodeIden(curMod, HDLmNodeIdenTracing.all);" + \
+              "console.assert(elements.length == 1, 'Length of the elments is not one');" + \
+              "let element = elements[0];" + \
+              scriptProp + \
+              "let rv = {};" + \
+              "let computedStyle = window.getComputedStyle(element, null);" + \
+              "for (const property of properties) {" + \
+              "  rv[property] = computedStyle.getPropertyValue(property);" + \
+              "}" + \
+              "return rv;" + \
+              glbNodeIdenJS  
+  # Change all newline characters in the Python literal to something
+  # that will end up as a newline in JavaScript
+  scriptStr = scriptStr.replace('(\'\n\')', '(\'\\n\')') 
+  # Execute the script string
+  rv = driver.execute_script(scriptStr)
+  return rv
+
+# Find one (and only one) element by node identifer. Return the rectangle
+# for the one matching element using JavaScript APIs. Note that the 
+# returned value are adjusted for the margin, border, and padding if
+# need be.
+def findByNodeIdenGetRectAdjusted(driver, nodeIdenStr):
+  # Get the raw values using JavaScript
+  rawRect = findByNodeIdenGetRectJavaScript(driver, nodeIdenStr)
+  # Get a set of converted property values
+  rawMap = findByNodeIdenGetMap(driver, nodeIdenStr, glbPropertiesBox)
+  # Adjust the rectangle
+  rv = getRectAdjusted(rawMap, rawRect)
+  return rv
+
+# Find one (and only one) element by node identifier. Return the rectangle
+# for the one matching element using JavaScript APIs.
+def findByNodeIdenGetRectJavaScript(driver, nodeIdenStr):
+  # Build the main script string
+  scriptStr = "let HDLmNodeIdenTracing = {" + \
+              "  \"none\":  0," + \
+              "  \"off\":   1," + \
+              "  \"error\": 2," + \
+              "  \"all\":   3" + \
+              "};" + \
+              "var  nodeIdenStr = \'" + nodeIdenStr + "\';" + \
+              "var  nodeIdenJSON = JSON.parse(nodeIdenStr);" + \
+              "var  curMod = new Object();" + \
+              "curMod.nodeiden = nodeIdenJSON;" + \
+              "let elements = HDLmFindNodeIden(curMod, HDLmNodeIdenTracing.all);" + \
+              "console.assert(elements.length == 1, 'Length of the elments is not one');" + \
+              "let element = elements[0];" + \
+              "let rv = element.getBoundingClientRect();" + \
+              "return rv;" + \
+              glbNodeIdenJS  
+  # Change all newline characters in the Python literal to something
+  # that will end up as a newline in JavaScript
+  scriptStr = scriptStr.replace('(\'\n\')', '(\'\\n\')')
+  # Execute the script string
+  rv = driver.execute_script(scriptStr)
+  return rv
+
+# Find one (and only one) element by node identifier. Return the rectangle
+# for the one matching element using Selenium APIs.
+def findByNodeIdenGetRectSelenium(driver, nodeIdenStr):
+  # Get the one matching element
   element = findByNodeIdenOne(driver, nodeIdenStr)
-  element.click()
-  return element
+  return element.rect
 
 # Find one (and only one) element using a node identifier. Return the one
 # matching element.
@@ -1574,6 +1852,43 @@ def findByNodeIdenOne(driver, nodeIdenStr):
     else:
       raise SystemError("Too many elements matched the node identifier - " + nodeIdenStr)
   return elements[0]   
+
+# This routine will find one (and only one) element using a node 
+# identifier expression and click on it. The number of matching 
+# elements must be exactly one. The one element will be returned 
+# to the caller.
+def findByNodeIdenOneClick(driver, nodeIdenStr):
+  # Get the matching element
+  element = findByNodeIdenOne(driver, nodeIdenStr)  
+  element.click()
+  return element
+
+# Find one (and only one) element using a node identifier. The caller must
+# pass a finished node identifier. Set an attribute of the element to the 
+# value passed by the caller. 
+def findByNodeIdenSetAttribute(driver, nodeIdenStr, attributeStr, valueStr):
+  # Build the main script string
+  scriptStr = "let HDLmNodeIdenTracing = {" + \
+              "  \"none\":  0," + \
+              "  \"off\":   1," + \
+              "  \"error\": 2," + \
+              "  \"all\":   3" + \
+              "};" + \
+              "var  nodeIdenStr = \'" + nodeIdenStr + "\';" + \
+              "var  nodeIdenJSON = JSON.parse(nodeIdenStr);" + \
+              "var  curMod = new Object();" + \
+              "curMod.nodeiden = nodeIdenJSON;" + \
+              "let elements = HDLmFindNodeIden(curMod, HDLmNodeIdenTracing.all);" + \
+              "console.assert(elements.length == 1, 'Length of the elments is not one');" + \
+              "let element = elements[0];" + \
+              "element." + attributeStr + " = '" + valueStr + "';"  + \
+              glbNodeIdenJS  
+  # Change all newline characters in the Python literal to something
+  # that will end up as a newline in JavaScript
+  scriptStr = scriptStr.replace('(\'\n\')', '(\'\\n\')')  
+  # Execute the script string
+  rv = driver.execute_script(scriptStr)
+  return rv
 
 # Find one (and only one) element using a query selector. The caller must
 # pass a finished query selector. Return the properties of the selected
@@ -1609,16 +1924,23 @@ def findByQuerySetAttribute(driver, selector, attributeStr, valueStr):
 # list of matching elements.
 def findByXPath(driver, pathStr):
   # Get all of the matching web elements
-  elements = driver.find_elements_by_xpath(pathStr)
+  # elements = driver.find_elements_by_xpath(pathStr)
+  elements = driver.find_elements(By.XPATH, pathStr)
   return elements
 
 # This routine will find one (and only one) element by XPath
 # expression and click on it. The number of matching elements
 # must be exactly one. The one element will be returned to the 
 # caller.
-def findByXPathClick(driver, pathStr):
+def findByXPathClick(driver, pathStr, waitTime=5, makeElementVisibleFlag=True):
   # Get the matching element
   element = findByXPathOne(driver, pathStr)
+  # Make the element visible, if need be
+  if makeElementVisibleFlag == True:
+    makeElementVisible(driver, element, waitTime)
+  # action = ActionChains(driver)
+  # perform the operation
+  # action.move_to_element(element).perform()
   element.click()
   return element
 
@@ -1813,6 +2135,39 @@ def getPythonVersion():
   outStr = 'Python {0} on {1}'.format(sys.version, sys.platform)
   return outStr
 
+# Get an adjusted rectangle
+def getRectAdjusted(rawMap, rawRect):
+  # Get a set of converted property values
+  borderBottom = rawMap['border-width-bottom'][0]
+  borderLeft = rawMap['border-width-left'][0]
+  borderRight = rawMap['border-width-right'][0]
+  borderTop = rawMap['border-width-top'][0]
+  marginBottom = rawMap['margin-bottom'][0]
+  marginLeft = rawMap['margin-left'][0]
+  marginRight = rawMap['margin-right'][0]
+  marginTop = rawMap['margin-top'][0]
+  paddingBottom = rawMap['padding-bottom'][0]
+  paddingLeft = rawMap['padding-left'][0]
+  paddingRight = rawMap['padding-right'][0]
+  paddingTop = rawMap['padding-top'][0]
+  # Get a few total values
+  totalTop = borderTop + marginTop + paddingTop
+  totalRight = borderRight + marginRight + paddingRight
+  totalBottom = borderBottom + marginBottom + paddingBottom
+  totalLeft = borderLeft + marginLeft + paddingLeft
+  # Get a few final values
+  finalX = rawRect['x'] + totalLeft
+  finalY = rawRect['y'] + totalTop
+  finalH = rawRect['height'] - totalTop - totalBottom
+  finalW = rawRect['width'] - totalLeft - totalRight
+  # Build the final return value
+  rv = dict()
+  rv['x'] = finalX
+  rv['y'] = finalY
+  rv['height'] = finalH
+  rv['width'] = finalW
+  return rv
+
 # Get the text from an element
 def getText(element):
   return element.text
@@ -1823,7 +2178,7 @@ def getText(element):
 # for the class name, this routine will return None. If
 # there are more than one element for the class name, 
 # this routine will raise an error.
-def getTextclass(driver, className):  
+def getTextByClass(driver, className):  
   # Get the list of elements (zero, one, or many) that match
   # the class name passed by the caller
   elements = findByClass(driver, className)
@@ -1874,6 +2229,37 @@ def getWebSiteDict(browser, webSiteHost):
   webSite.update(getPageFunc, getPageHrefs)
   # Returh all of the links to caller as a dictionary
   return webSite.getDict()
+
+# The following routine makes a web element visible. 
+# This is required so that we (Selenium) can click on
+# it. Note the sleep in this routine. 
+def makeElementVisible(driver, element, waitTime=5):
+  # Build the main script string
+  scriptStr = "arguments[0].scrollIntoView(true)"    
+  # Execute the script string
+  driver.execute_script(scriptStr, element)
+  time.sleep(waitTime)
+  return
+
+# This routine will move the mouse to a specific loation 
+# specified by the caller
+def moveToLocation(driver, xLocation, yLocation):
+  # Create an action chain  
+  action = ActionChains(driver)
+  # Perform the operation - in Python this method does not exist
+  action.move_to_location(xLocation, yLocation).perform()
+  return 
+
+# The following routine makes a web element visible. 
+# This is required so that we (Selenium) can click on
+# it. Note the sleep in this routine. ``
+def scrollWindow(driver, xAmount, yAmount, waitTime=1):
+  # Build the main script string
+  scriptStr = "window.scrollBy(" + str(xAmount) + ", " + str(yAmount) + ");"
+  # Execute the script string
+  driver.execute_script(scriptStr)
+  time.sleep(waitTime)
+  return
   
 # This function runs a set of tests using each of the packages
 def repeatPackages(nestLevel, context, runDict, firstTest, lastTest):
@@ -2008,6 +2394,7 @@ def runTests(nestLevel, context, testList, runDict, firstTest = None, lastTest =
       runDict['Test XPath'] = testDict.get('Test XPath', None)
     # Get the text function
     testFunction = test[2] 
+    print('About to print the testFunction', testFunction)
     testRoutine = eval(testFunction)
     # Try to actually run the test. This fails from time to time (for many
     # reasons. Report the results of the test if possible.
@@ -2112,6 +2499,7 @@ def startup(browserName):
 
 # This function advances the date and picks a time for some packages
 def testAdvanceDateAndTime(nestLevel, context, runDict):
+  raise SystemError('Should not get here')
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
   # Get the current language from the run dictionary
@@ -2170,11 +2558,10 @@ def testBottomCta(nestLevel, context, runDict):
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
   # Try to find the bottom CTA button
-  className = 's-slide-call-to-action'
-  className = 's-slider-slide__button'
-  elem = findByClassOne(browser, className)
+  nodeIdenStr = '{"type":"class","attributes":{"href":"/buy-tickets/","class":["button","button--outline"],"bestclass":"button--outline","tag":"a","innertext":"buy tickets"},"counts":{"tag":54,"class":4},"parent":{"class":["button-container"],"tag":"div","innertext":"buy tickets"},"grandparent":{"class":["slide__footer"],"tag":"div","innertext":"buy tickets"}}'
+  elem = findByNodeIdenOne(browser, nodeIdenStr)
   # Set the final return value
-  rv = [False, 'Bottom CTA button Not found', className]
+  rv = [False, 'Bottom CTA button Not found', nodeIdenStr]
   if elem != None:
     rv = [True]
   return rv
@@ -2343,10 +2730,10 @@ def testCheckNoWider(nestLevel, context, runDict):
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
   # Get the rectangle for each HTML element
-  classNameStr = 's-slide-call-to-action'
-  classNameStr = 's-slider-slide__button' 
-  blockRect = findByClassGetRectAdjusted(browser, classNameStr)
-  textRect = findByClassGetRectAdjusted(browser, 's-slider-slide__footer') 
+  nodeIdenCtaStr = '{"type":"class","attributes":{"href":"/buy-tickets/","class":["button","button--outline"],"bestclass":"button--outline","tag":"a","innertext":"buy tickets"},"counts":{"tag":54,"class":4},"parent":{"class":["button-container"],"tag":"div","innertext":"buy tickets"},"grandparent":{"class":["slide__footer"],"tag":"div","innertext":"buy tickets"}}'
+  nodeIdenFooterStr = '{"type":"id","attributes":{"id":"menu-footer-menu","class":["footer-nav"],"bestclass":"footer-nav","tag":"ul","innertext":"privacy policy"},"counts":{"tag":14,"id":1,"class":1},"parent":{"class":["menu-footer-menu-container"],"tag":"div","innertext":"privacy policy"},"grandparent":{"class":["footer-wrapper","c--lg"],"tag":"div","innertext":"privacy policy"}}'
+  blockRect = findByNodeIdenGetRectAdjusted(browser, nodeIdenCtaStr)
+  textRect = findByNodeIdenGetRectAdjusted(browser, nodeIdenFooterStr) 
   compareOut = compareRectangles(blockRect, textRect)
   # Return the compare value to the caller
   if compareOut:
@@ -2435,11 +2822,14 @@ def testCheckText(nestLevel, context, runDict):
   # Store the class string
   classStr = 's-slide-call-to-action__link'
   selectorStr = '.' + classStr
+  # Get a few node identifiers
+  nodeIdenCtaLink = '{"type":"class","attributes":{"href":"/buy-tickets/","class":["button","button--outline"],"bestclass":"button--outline","tag":"a","innertext":"buy tickets"},"counts":{"tag":54,"class":4},"parent":{"class":["button-container"],"tag":"div","innertext":"buy tickets"},"grandparent":{"class":["slide__footer"],"tag":"div","innertext":"buy tickets"}}'
+  nodeIdenCtaBox = '{"type":"class","attributes":{"href":"/buy-tickets/","class":["button","button--outline"],"bestclass":"button--outline","tag":"a","innertext":"buy tickets"},"counts":{"tag":54,"class":4},"parent":{"class":["button-container"],"tag":"div","innertext":"buy tickets"},"grandparent":{"class":["slide__footer"],"tag":"div","innertext":"buy tickets"}}'
   # Change the element text using JavaScript
-  findByQuerySetAttribute(browser, selectorStr, 'innerHTML', 'Reserve Tickets')
+  findByNodeIdenSetAttribute(browser, selectorStr, 'innerHTML', 'Reserve Tickets')
   # Get the rectangle for each HTML element
-  blockRect = findByClassGetRectAdjusted(browser, 's-slide-call-to-action')
-  textRect = findByClassGetRectAdjusted(browser, 's-slide-call-to-action__link') 
+  blockRect = findByNodeIdenGetRectAdjusted(browser, 's-slide-call-to-action')
+  textRect = findByNodeIdenGetRectAdjusted(browser, 's-slide-call-to-action__link') 
   compareOut = compareRectangles(blockRect, textRect)
   # Return the compare value to the caller
   if compareOut:
@@ -2568,7 +2958,9 @@ def testClickContinue(nestLevel, context, runDict):
   errorList = []
   curError = [False, 'Continue button not found by Id']
   errorList.append(curError)
-  return rv 
+  errorStr = 'Returning a false value'
+  raise SystemError(errorStr)
+  return [False, errorStr]
 
 # This function finds and clicks on the 'No Thanks' button,
 # if the current package has a 'No Thanks' button 
@@ -2606,9 +2998,10 @@ def testClickTopRightCta(nestLevel, context, runDict):
   # Testing has shown that we can't really use node identifiers to locate the
   # CTA DOM entry. Sadly, we have to use XPath.
   # element = findByNodeIdenClick(browser, nodeIdenStr)  
-  pathStrOld = '/html/body/div[1]/div/div/div[2]/div/div/div/nav/ul/li[1]/section/a'
-  pathStrNew = '/html/body/div[1]/header/div/div/div/div/nav/ul/li[1]/a/span'
-  element = findByXPathClick(browser, pathStrNew)
+  pathStr = '/html/body/div[1]/div/div/div[2]/div/div/div/nav/ul/li[1]/section/a'
+  pathStr = '/html/body/div[1]/header/div/div/div/div/nav/ul/li[1]/a/span'
+  pathStr = '//*[@id="menu-sub-header-menu-1"]/li/a'
+  element = findByXPathClick(browser, pathStr)
   return [True]
 
 # This function finds and clicks on an element found using an 
@@ -2616,6 +3009,7 @@ def testClickTopRightCta(nestLevel, context, runDict):
 def testClickXPath(nestLevel, context, runDict):
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
+  browser.refresh()
   # Get the current XPath value from the run dictionary
   xpathStr = runDict['Test XPath']
   # Try to click on the correct eleement
@@ -2635,21 +3029,26 @@ def testCtaBuyingTickets(nestLevel, context, runDict):
   # Get the current ticket package from the run dictionary
   package = runDict['Test Package']
   # Get all of the class names for each elememt that has a specific
-  # tag name
-  classNameList = getClassNamesByTagName(browser, 'article')
+  # tag name. This code is no longer in use.
+  # classNameList = getClassNamesByTagName(browser, 'article')
   # Build a map from the class name list. The map shows were 
   # each package is located. The order of the packages can (and
-  # does) change. 
-  packageMap = convertClassNamesToMap(classNameList)
+  # does) change. This code is no longer in use.
+  # packageMap = convertClassNamesToMap(classNameList)
+  packageMap = buildPackageMap()
   # Based on the current ticket package, set the file name
   firstPartStr = '/html/body/div[1]/main/section[1]/section/div/div/div/div/article['
   lastPartStr = ']/header/div[3]/div/div/a'  
   firstPartStr = '/html/body/div[1]/main/section[1]/section/div/section/div/div/article['
   lastPartStr = ']/header/div/div[3]/div/div/a'
-  articleNumber = packageMap[package] + 1
+  firstPartStr = '/html/body/main/section[1]/div[1]/table/tbody/tr[9]/td['
+  lastPartStr = ']/a'
+  articleNumber = packageMap[package] + 2
   xpathStr = firstPartStr + str(articleNumber) + lastPartStr 
-  # Try to click on the correct package
-  element = findByXPathClick(browser, xpathStr)
+  # Try to click on the correct package. The window is scrolled down
+  # to make sure the element is visible.
+  scrollWindow(browser, 0, 1200)
+  element = findByXPathClick(browser, xpathStr, makeElementVisibleFlag=False)
   return [True]
 
 # This function enters a path name provided by the test case
@@ -2851,7 +3250,7 @@ def testRepeatLanguage(nestLevel, context, runDict):
   # Process each of the choices
   while True:
     # Get the current set of choices
-    currentLanguage = levelsObj.getChoices()[0]
+    currentLanguage = levelsObj.getChoices()[0] 
     newDict['Test Language'] = currentLanguage
     runTests(nestLevel, context, glbTests, newDict,
              firstTest, lastTest)
@@ -2866,10 +3265,18 @@ def testRepeatLanguage(nestLevel, context, runDict):
 # This function finds and clicks on the CTA for the Morning Package. 
 # Note that the concept of the morning package only applies to the
 # All-Inclusive package. This code is bypassed (below) in all other
-# cases.
+# cases. The morning package does not appear to exist anymore. This 
+# routine just returns bypassed in all cases. Note that the XPath  
+# below is probably wrong
 def testSelectMorning(nestLevel, context, runDict):
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
+  # Get the current ticket package from the run dictionary
+  package = runDict['Test Package']
+  # The following code was added because the morning packages no
+  # longer exists
+  if True or package != 'all':
+    return ['Bypassed', 'Package', HDLmString.capitalize(package)]
   # Wait for a while and switch to the iframe
   time.sleep(5)
   context.switchTo('override')
@@ -2898,9 +3305,41 @@ def testSelectMorning(nestLevel, context, runDict):
 def testSelectOneAdultTicket(nestLevel, context, runDict):
   # Get the browser driver object for use below
   browser = context.getBrowserDriver()
+  # Start at the home page
+  urlStr = 'https://www.oneworldobservatory.com/'
+  enterUrl(browser, urlStr)
+  # Click on the top right CTA
+  xpathStr = '/html/body/header/div/div/div[2]/ul/li/a'
+  element = findByXPathClick(browser, xpathStr)
+  # Pick the Combo package
+  scrollWindow(browser, 0, 1200)
+  xpathStr = '/html/body/main/section[1]/div[1]/table/tbody/tr[9]/td[3]/a'
+  elements = findByXPath(browser, xpathStr)
+  # Make sure we found one and only one element
+  if len(elements) != 1:
+    errorStr = 'Invalid number of elements found for XPath: ' + xpathStr
+    rv = [False, errorStr]
+    return rv
+  # Get the one element we are looking for
+  element = elements[0]
+  clickOnElement(element)
+  # Pick the COMBINATION EXPERIENCE
+  context.switchTo('override')
+  xpathStr = '/html/body/div[1]/div/div[4]/div/div/div/div/div[2]/div[2]/div[2]/div[2]/div/gap-card[1]/div/div/div[2]/div[2]/gap-button'
+  element = findByXPathClick(browser, xpathStr)
   # Increment the adult ticket counter
-  element = findByXPathClick(browser, 
-    '/html/body/div[1]/div[1]/div[4]/div/div/div[1]/div[2]/ng-form/div[4]/div/div[1]/div/div/div[2]/div/div[2]/div/div/div/span[2]/button/span')
+  # To the side of the circle - Got one
+  nodeIdenStr5 = '{"type":"tag","attributes":{"tag":"button", "title":"Increase"},"counts":{"tag":9,"class":11},"parent":{"class":["gap-quantity"],"tag":"gap-quantity","innertext":""},"grandparent":{"class":["padding-top3","ng-pristine","ng-untouched","ng-valid","ng-isolate-scope","ng-not-empty"],"tag":"quantity","innertext":""}}'
+  time.sleep(5)
+  elements = findByNodeIdenAll(browser, nodeIdenStr5)
+  # Make sure we found the correct number of elements using the node iden string
+  if len(elements) != 4:
+    errorStr = 'Invalid number of elements found with node iden string: ' + nodeIdenStr5
+    rv = [False, errorStr]
+    return rv
+  # Get the one element we are looking for and click on it
+  element = elements[0]
+  clickOnElement(element)
   return [True]
 
 # This function finds and clicks on the language menu. This code will 
@@ -2919,20 +3358,48 @@ def testSpecifyForeignLanguage(nestLevel, context, runDict):
                   'JA': '7', 'CN': '8', 'TW': '9',
                   'HI': '10', 'KO': '11'}
   # Bring down the language menu by clicking on it  
-  nodeIdenStr = '{"type":"class","attributes":{"class":["nav-lang"],"tag":"span","innertext":"en"},"counts":{"tag":35,"class":2},"parent":{"href":"#","tag":"a","innertext":"en"},"grandparent":{"class":["menu-item-has-children","lang-separator"],"tag":"li","innertext":"en"}}'
+  # This is the old code
+  if 1 == 2:
+    nodeIdenStr = '{"type":"class","attributes":{"class":["nav-lang"],"tag":"span","innertext":"en"},"counts":{"tag":35,"class":2},"parent":{"href":"#","tag":"a","innertext":"en"},"grandparent":{"class":["menu-item-has-children","lang-separator"],"tag":"li","innertext":"en"}}'
+  # This is the new code
+  if 1 == 1:    
+    nodeIdenStr = '{"type":"id","attributes":{"id":"selected-language","tag":"a","innertext":"en"},"counts":{"tag":75,"id":1},"parent":{"class":["menu-item","slideout--trigger"],"data-slideout":"1","tag":"li","innertext":"en"},"grandparent":{"class":["language-nav"],"tag":"ul","innertext":"en"}}'
   findByNodeIdenClick(browser, nodeIdenStr)
   # Set each of the node identification strings
   nodeIdenStrEN = '{"type":"tag","attributes":{"href":"/","tag":"a","innertext":"english"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"english"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrEN = '{"type":"tag","attributes":{"href":"/","tag":"a","innertext":"english"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"english"},"grandparent":{"tag":"ul","innertext":"english"}}'   
+  
   nodeIdenStrFR = '{"type":"tag","attributes":{"href":"/fr-FR","tag":"a","innertext":"français"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"français"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrFR = '{"type":"tag","attributes":{"href":"/fr-FR","tag":"a","innertext":"français"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"français"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
+  
   nodeIdenStrDE = '{"type":"tag","attributes":{"href":"/de-DE","tag":"a","innertext":"deutsch"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"deutsch"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrDE = '{"type":"tag","attributes":{"href":"/de-DE","tag":"a","innertext":"deutsch"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"deutsch"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrES = '{"type":"tag","attributes":{"href":"/es","tag":"a","innertext":"español"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"español"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrES = '{"type":"tag","attributes":{"href":"/es","tag":"a","innertext":"español"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"español"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrPT = '{"type":"tag","attributes":{"href":"/pt-BR","tag":"a","innertext":"português"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"português"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrPT = '{"type":"tag","attributes":{"href":"/pt-BR","tag":"a","innertext":"português"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"português"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrIT = '{"type":"tag","attributes":{"href":"/it-IT","tag":"a","innertext":"italiano"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"italiano"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrIT = '{"type":"tag","attributes":{"href":"/it-IT","tag":"a","innertext":"italiano"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"italiano"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrJA = '{"type":"tag","attributes":{"href":"/ja-JP","tag":"a","innertext":"日本語"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"日本語"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrJA = '{"type":"tag","attributes":{"href":"/ja-JP","tag":"a","innertext":"日本語"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"日本語"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrCN = '{"type":"tag","attributes":{"href":"/zh-CN","tag":"a","innertext":"中文"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"中文"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrCN = '{"type":"tag","attributes":{"href":"/zh-CN","tag":"a","innertext":"中文"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"中文"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrTW = '{"type":"tag","attributes":{"href":"/zh-TW","tag":"a","innertext":"台語"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"台語"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrTW = '{"type":"tag","attributes":{"href":"/zh-TW","tag":"a","innertext":"台語"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"台語"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrHI = '{"type":"tag","attributes":{"href":"/hi-IN","tag":"a","innertext":"हिंदी"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"हिंदी"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrHI = '{"type":"tag","attributes":{"href":"/hi-IN","tag":"a","innertext":"हिंदी"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"हिंदी"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   nodeIdenStrKO = '{"type":"tag","attributes":{"href":"/ko-KR","tag":"a","innertext":"한국어"},"counts":{"tag":62},"parent":{"tag":"li","innertext":"한국어"},"grandparent":{"class":["sub-menu","sl_norewrite"],"tag":"ul","innertext":"english"}}'
+  nodeIdenStrKO = '{"type":"tag","attributes":{"href":"/ko-KR","tag":"a","innertext":"한국어"},"counts":{"tag":75},"parent":{"tag":"li","innertext":"한국어"},"grandparent":{"tag":"ul","innertext":"english"}}'
+  
   # Put the node identification strings in a list
   nodeIdenStrs = []
   nodeIdenStrs.append(nodeIdenStrFR)  
@@ -2969,7 +3436,8 @@ def testVerifySecure(nestLevel, context, runDict):
   return rv
 
 # Main program
-def main():   
+def main():
+  print('Selenium Test Program')   
   # Collect a few time values for determining how long this takes
   cpuTimeStart = time.process_time()
   wallTimeStart = time.time()
@@ -3011,12 +3479,12 @@ def main():
   #          'Open page for start of tests',
   #          'Close page for start of tests') 
   # Test set 2
-  # runTests(nestLevel, context, glbTests, runDict,
-  #          'Open page for packages',
-  #          'Close page for packages')
+  runTests(nestLevel, context, glbTests, runDict,
+           'Open page for packages',
+           'Close page for packages')
   # Test set 2 (repeat)
   # runTests(nestLevel, context, glbTests, runDict,
-  #          'Repeat for the other two',
+  #          'Repeat for the other two',n
   #          'Repeat for the other two')
   # Test set 3
   # runTests(nestLevel, context, glbTests, runDict,
@@ -3087,9 +3555,9 @@ def main():
   #          'Web site code each language repeat',
   #          'Web site code each language repeat')
   # Test set 15
-  runTests(nestLevel, context, glbTests, runDict,
-           'Open page for scheme code',
-           'Close page for scheme code')
+  # runTests(nestLevel, context, glbTests, runDict,
+  #          'Open page for scheme code',
+  #          'Close page for scheme code')
   # Test set 15 (repeat)
   # runTests(nestLevel, context, glbTests, runDict,
   #          'Scheme code each language repeat',
@@ -3182,8 +3650,8 @@ def main():
   shutdown(browser, cpuTimeStart, wallTimeStart)
   # Check if we are running in internal use only mode. If not,
   # write the collected output lines to a file. If we are running
-  # in internal use only mode, the collect lines need to be writter
-  # to standard output.
+  # in internal use only mode, the collected lines need to be 
+  # written to standard output.
   if not internalUseOnlyFlag:
     outLines.writeOutputFile()
   else:

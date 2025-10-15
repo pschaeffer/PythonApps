@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-19","14:04:03"
+"Scheme code each language repeat","Scheme code each language repeat"
+"2025-07-19T14:04:18.669117","15","15","1","Open page for scheme code","EN","All","Ignore"
+"2025-07-19T14:04:22.034347","15","15","2","Scheme code reset to en-US","EN","All","True"
+"2025-07-19T14:04:22.690703","15","15","3","Scheme code foreign language","EN","All","True"
+"2025-07-19T14:13:23.390604","15","15","4","Scheme code description","EN","All","name 'brea' is not defined"
+"2025-07-19T14:13:26.919306","15","15","5","Close page for scheme code","EN","All","Ignore"

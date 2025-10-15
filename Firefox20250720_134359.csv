@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-20","13:43:59"
+"Open page for start of tests","Close page for start of tests"
+"2025-07-20T13:44:11.480048","1","1","1","Open page for start of tests","","All","Ignore"
+"2025-07-20T13:44:14.569099","1","1","2","For start reset language to en-US","","All","True"
+"2025-07-20T13:44:14.637061","1","1","3","For start examine CTA","","All","Message: SyntaxError: expected expression, got ')'Stacktrace:@https://www.oneworldobservatory.com/:226:6"
+"2025-07-20T13:44:33.055758","1","1","4","For start CTA/Button is no wider","","All","Message: SyntaxError: expected expression, got ')'Stacktrace:@https://www.oneworldobservatory.com/:226:6"
+"2025-07-20T13:44:37.138156","1","1","5","Close page for start of tests","","All","Ignore"

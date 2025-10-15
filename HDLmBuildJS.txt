@@ -70,7 +70,10 @@ function HDLmApplyMod(pathValueStr,
   let matchModifiedName = hostNameValue + '/' + divisionNameValue + '/' + siteNameValue + '/' + curMod.name
   matchModifiedName = HDLmReplaceInString(matchModifiedName);
   let curType = curMod.type; 
-  /* The dummy loop below is used to allow break to work */
+  /* The dummy loop below is used to allow break to work. This is the outer loop.
+     Inside this loop, is a switch statement (actually several) that handles 
+     each type of rule. Individual nodes are handled by node loops nest Inside
+     the outer loop. */
   while (true) {
     let postTrace = new Object(); 
     /* console.log('s2'); */
@@ -101,12 +104,12 @@ function HDLmApplyMod(pathValueStr,
         break;
       }
     }    
-    /* If the current modification is not enabled, then we really
+    /* If the current modification should not be run, then we really
        don't have any more work to do */
-    if (curMod.enabled != true) {
-      matchError = 'disabled';
+    if (false) {
+      matchError = 'false';
       /* console.log('s3'); */
-      /* Report that the current rule was not enabled */
+      /* Report that the current rule was not executed */
       if (postRuleTracing == true) {
         let localUpdates = new Object();        
         HDLmSaveChange(localUpdates, null,
@@ -1246,7 +1249,7 @@ function HDLmClassAddCss(passedName, passedRules) {
     disabledStatus = true;
   if (disabledStatus == 'false')
     disabledStatus = false;
-  /* Find and disable or enabled the style sheet */
+  /* Find and disable or enable the style sheet */
   var styleSheetList = document.styleSheets;
   for (let i = 0; i < styleSheetList.length; i++) {
     var styleSheet = styleSheetList[i];
@@ -1685,7 +1688,9 @@ function HDLmFindNodeIdenMatch(nodeElement,
        A special call is needed to get the actual tag name of the 
        DOM element. This call will always return the tag name in 
        uppercase. As a consequence, the expected value must also be
-       changed to uppercase. */
+       changed to uppercase. Both statements are not quite true. 
+       Experisnce has show that the tag name is sometimes returned
+       in lowercase. */
     if (nodeAttributeKey == 'tag') {
       nodeActualValue = nodeElement.tagName; 
       /* Check if node identifier tracing is active or not. Trace the 
@@ -1829,6 +1834,11 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeIndexOf = nodeInnerText.indexOf('�');
         if (nodeIndexOf >= 0)
           nodeInnerText = nodeInnerText.substring(0, nodeIndexOf);
+        /* Long and bad experience has shown that inner text sometimes 
+           begins with a new line character. The code below has the effect
+           of setting the inner text to an empty string in this case. The
+           trim call (also below) would do a better job of removing the 
+           new line character. */   
         nodeIndexOf = nodeInnerText.indexOf('\n');
         if (nodeIndexOf >= 0)
           nodeInnerText = nodeInnerText.substring(0, nodeIndexOf);
@@ -1846,6 +1856,11 @@ function HDLmFindNodeIdenMatch(nodeElement,
         if (nodeActualValue != null &&
             HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))
           traceValue = 1.0;
+        /* We need to check for a very special case here. If both   
+           the actual and expected values are null, then we really
+           have a match. */  
+        if (nodeActualValue == null && nodeAttributeValue == null) 
+          traceValue = 1.0;  
         /* Check if node identifier tracing should actually happen */
         if (nodeIdenTracing == HDLmNodeIdenTracing.all ||
             (nodeIdenTracing == HDLmNodeIdenTracing.error && traceValue != 1.0)) {
@@ -1868,12 +1883,22 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeAttributeCheck.matchvalue = traceValue;
         nodeAttributeChecks.push(nodeAttributeCheck);
       }
-      /* If we don't have a value that we can compare, then we are done */
-      if (nodeActualValue == null)
-        continue;
+      /* If we don't have a value that we can compare, then we are done.
+         This is not quite true. If we expected a null value then the 
+         values are really equal. */
+      let compareValues = true;
+      if (nodeActualValue == null) {
+        if (nodeAttributeValue != null) 
+          continue;
+        else {
+          numeratorIncrementValue = 1.0;
+          compareValues = false;
+        }
+      }
       /* Compare the expected value and the actual value. If they are the
          same, then we can increment the numerator. */
-      if (HDLmCompareCaseInsensitive(nodeAttributeValue, nodeActualValue))
+      if (compareValues && HDLmCompareCaseInsensitive(nodeAttributeValue, 
+                                                      nodeActualValue))
         numeratorIncrementValue = 1.0;
     }
     /* Check if the attribute we want is the perceptual hash. The

@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-16","22:54:44"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-16T22:55:16.026364","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-16T22:55:19.612529","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-16T22:55:19.745895","15","15","3","Scheme code foreign language","FR","All","Message: SyntaxError: missing ) after conditionStacktrace:@https://www.oneworldobservatory.com/:528:54"

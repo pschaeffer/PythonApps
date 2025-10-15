@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-26","16:55:19"
+"Open page for packages","Close page for packages"
+"2025-07-26T16:55:37.246456","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-26T17:12:37.231638","2","4","2","Select 1 ticket for the Adult","","All","No elements matched the XPath expression - /html/body/div[1]/div/div[4]/div/div/div/div/div[2]/div[2]/div[2]/div[2]/div/gap-card[1]/div/div/div[2]/div[2]/gap-button"
+"2025-07-26T17:12:45.515714","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-26T17:12:55.361698","2","4","3","Click on CTA in top right nav","","All","True"

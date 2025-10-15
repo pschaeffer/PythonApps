@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-17","00:27:22"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-17T00:27:37.077106","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-17T00:27:40.001927","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-17T00:39:55.404921","15","15","3","Scheme code foreign language","FR","All","'NoneType' object is not iterable"

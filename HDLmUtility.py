@@ -18,7 +18,7 @@ import subprocess
 import sys
 import urllib.parse
 
-glbCertifi = 'C:\\Users\\pscha\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\certifi\\cacert.pem'
+glbCertifi = 'C:\\Python313\\Lib\\site-packages\\certifi\\cacert.pem'
   
 class HDLmUtility(object):
   # Build a bridge rest API query from values passed by
@@ -170,6 +170,61 @@ class HDLmUtility(object):
     for root, dirs, files in os.walk(path):
       outList.extend(files)
     return outList
+  # This method find the type of the value passed to it. The value must
+  # be a valid JSON value. The type is returned to the caller as a string.
+  # Note that some strings are considered to be objects. For example, 
+  # a string that starts with a left curly brace is considered to be 
+  # an object.
+  @staticmethod
+  def getJsonType(value):
+    # Get the length of the value passed by the caller
+    valueLen = len(str(value))
+    # Get the type of the value passed by the caller
+    typeStr = str(type(value))
+    # Check for a string that is actually a number, object, array,
+    # boolean value, or null value. If none of these special cases  
+    # apply, then the value is just a string. 
+    if typeStr == "<class 'str'>":
+      # Check for a string that is actually a number
+      try:
+        valueFloat = float(value)
+        return 'number'
+      except:
+        pass
+      # Check for a string that is actually an object
+      if valueLen >= 2 and \
+        value[0] == '{' and \
+        value[valueLen - 1] == '}':
+        return 'object'
+      # Check for a string that is actually an array
+      if valueLen >= 2 and \
+        value[0] == '[' and \
+        value[valueLen - 1] == ']': 
+        return 'array'
+      # Check for a string that is actually a boolean value
+      if value == 'true' or value == 'false':
+        return 'boolean'
+      # Check for a string that is actually a null value
+      if value == 'null':
+        return 'null'
+      return 'string'
+    if typeStr == "<class 'int'>":
+      return 'number'
+    if typeStr == "<class 'float'>":
+      return 'number'
+    if typeStr == "<class 'object'>":
+      return 'object'
+    if typeStr == "<class 'list'>":
+      return 'array'
+    if typeStr == "<class 'bool'>":
+      return 'boolean'
+    if typeStr == "<class 'noneType'>":
+      return 'null'
+    if typeStr == "<class 'dict'>":
+      return 'object'
+    errorText = f'Value passed to getJsonType has unknown type ({typeStr})'
+    HDLmAssert(False, errorText)
+    return ''
   # The method below gets the next number from a list of 
   # numbers. If the list is empty, this routine will return
   # one. If the list has a gap, this routine will return the

@@ -129,9 +129,8 @@ class HDLmConfigInfo(object):
   # Get the table name that contains the modifications. This is the
   # table that has all of the rules as separate rows.
   @classmethod
-  def getEntriesBridgeTableSeparate(cls):
-    return HDLmConfigInfo.configObj.getValue('entriesBridgeTableSeparate') 
-  @classmethod
+  def getEntriesBridgeTableNameProd(cls):
+    return HDLmConfigInfo.configObj.getValue('entriesBridgeTableNameProd') 
   # Get the URL that is used to update the table that contains
   # the modifications
   @classmethod
@@ -242,6 +241,23 @@ class HDLmConfigInfo(object):
   @classmethod
   def getEntriesDatabaseUserid(cls):
     return HDLmConfigInfo.configObj.getValue('entriesDatabaseUserid')
+  # Get the Internet method that is used to fetch resources if SSL 
+  # is not available .
+  @classmethod
+  def getfetchInternetMethodNoSsl(cls):
+    return HDLmConfigInfo.configObj.getValue('fetchInternetMethodNoSsl')
+  # Get the Internet method that is used to fetch resources if SSL 
+  # is available .
+  @classmethod
+  def getfetchInternetMethodWithSsl(cls):
+    return HDLmConfigInfo.configObj.getValue('fetchInternetMethodWithSsl')
+  # Get the Open AI API GPT model value. The Open AI API GPT model 
+  # value is returned to the caller as a string. The Open AI API 
+  # GPT model value is used to access the Open AI API. The Open AI 
+  # API GPT model value is stored in the configuration values.
+  @classmethod
+  def getOpenAIApiGptModel(cls):
+    return HDLmConfigInfo.configObj.getValue('openAIApiGptModel')
   # Get the Open AI API key value. The Open AI API key value is
   # returned to the caller as a string. The Open AI API key value
   # is used to access the Open AI API. The Open AI API key value
@@ -280,12 +296,30 @@ class HDLmConfigInfo(object):
   @classmethod
   def getRequestTypeName(cls):
     return HDLmConfigInfo.configObj.getValue('requestTypeName') 
+  # Get the secret encryption key used for cookies and perhaps
+  # other things. Return the secret encryption key to the caller
+  # as a string. */  
+  @classmethod
+  def getSecretEncryptionKey(cls):
+    return HDLmConfigInfo.configObj.getValue('secretEncryptionKey') 
   # Get the current server name used to handle POST requests
   # and perhaps other things. Return the server name to the 
   # caller as a string.  
   @classmethod
   def getServerName(cls):
     return HDLmConfigInfo.configObj.getValue('serverName') 
+  # Get a true/false value showing if HTTP/2 should be supported 
+  # or not. Note that this value is the actual string "true" or 
+  # "false", not "TRUE" or "FALSE".   
+  @classmethod  
+  def getSupportHttp2(cls):
+    HDLmConfigInfo.configObj.getValue('supportHTTP2') 
+  # Get a true/false value showing if HTTP/3 should be supported 
+  # or not. Note that this value is the actual string "true" or 
+  # "false", not "TRUE" or "FALSE". 
+  @classmethod 
+  def getSupportHttp3(cls):
+    HDLmConfigInfo.configObj.getValue('supportHTTP3') 
   # Get the name of of the field that contains the current URL value
   @classmethod
   def getUrlValueName(cls):

@@ -109,6 +109,10 @@ def getTextChoices(inputStr):
   headerList = []
   contentTypeHeader = buildJsonContentTypeHeader()
   headerList.append(contentTypeHeader)
+  # The model string is hardcoded below. This value does
+  # not automatically update as new GPT models are released.
+  # This model string is not obtained from the configuration
+  # values.
   modelStr = 'gpt-3.5-turbo-instruct'
   adict = buildEditDictionary(input = inputStr, model = modelStr)
   # Try to get some text choices

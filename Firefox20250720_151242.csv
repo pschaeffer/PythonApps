@@ -1,0 +1,8 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-20","15:12:42"
+"Open page for start of tests","Close page for start of tests"
+"2025-07-20T15:12:54.890200","1","1","1","Open page for start of tests","","All","Ignore"
+"2025-07-20T15:12:58.116306","1","1","2","For start reset language to en-US","","All","True"
+"2025-07-20T15:12:58.215664","1","1","3","For start examine CTA","","All","True"
+"2025-07-20T15:13:03.259365","1","1","4","For start CTA/Button is no wider","","All","Message: ReferenceError: HDLmFindNodeIden is not definedStacktrace:@https://www.oneworldobservatory.com/:2:571@https://www.oneworldobservatory.com/:3:8"
+"2025-07-20T15:13:07.275752","1","1","5","Close page for start of tests","","All","Ignore"

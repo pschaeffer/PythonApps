@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-30","22:42:53"
+"Open page for packages","Close page for packages"
+"2025-07-30T22:43:08.070541","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-30T22:43:22.092003","2","4","2","Select 1 ticket for the Adult","","All","Message: Browsing context has been discardedStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5NoSuchWindowError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:747:5assert.that/<@chrome://remote/content/shared/webdriver/Assert.sys.mjs:559:13assert.open@chrome://remote/content/shared/webdriver/Assert.sys.mjs:147:4GeckoDriver.prototype.findElements@chrome://remote/content/marionette/driver.sys.mjs:1838:15despatch@chrome://remote/content/marionette/server.sys.mjs:318:40execute@chrome://remote/content/marionette/server.sys.mjs:289:16onPacket/<@chrome://remote/content/marionette/server.sys.mjs:262:20onPacket@chrome://remote/content/marionette/server.sys.mjs:263:9_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:494:20"
+"2025-07-30T22:43:24.396482","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-30T22:43:31.439554","2","4","3","Click on CTA in top right nav","","All","True"

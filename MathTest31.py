@@ -1,5 +1,6 @@
 import datetime
 import math
+import sys
 import time
 
 # Get each of the values
@@ -17,7 +18,8 @@ def main():
   wallTimeStart = time.time()
   printTimeStart = datetime.datetime.now()
   # Test code
-  getTotal(1, 20)
+  # getTotal(1, 20)
+  print(sys.path)
   # Collect some ending time values  
   cpuTimeEnd = time.process_time()
   wallTimeEnd = time.time()

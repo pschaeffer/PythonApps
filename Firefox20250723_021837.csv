@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-23","02:18:37"
+"Open page for packages","Close page for packages"
+"2025-07-23T02:18:50.173622","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-23T02:18:53.283188","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-23T02:19:14.543056","2","4","3","Click on CTA in top right nav","","All","Message: ReferenceError: arguements is not definedStacktrace:@https://www.oneworldobservatory.com/:2:7@https://www.oneworldobservatory.com/:3:8"

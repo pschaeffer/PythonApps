@@ -1,0 +1,6 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-17","07:47:17"
+"Open page for scheme code","Close page for scheme code"
+"2025-07-17T07:47:29.252748","15","15","1","Open page for scheme code","","All","Ignore"
+"2025-07-17T07:47:32.088920","15","15","2","Scheme code reset to en-US","","All","True"
+"2025-07-17T07:47:32.168384","15","15","3","Scheme code foreign language","FR","All","Message: ReferenceError: can't access lexical declaration 'HDLmNodeIdenTracing' before initializationStacktrace:HDLmFindNodeIden@https://www.oneworldobservatory.com/:93:26@https://www.oneworldobservatory.com/:2:414@https://www.oneworldobservatory.com/:575:8"

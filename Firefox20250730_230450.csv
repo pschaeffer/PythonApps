@@ -1,0 +1,7 @@
+"Timestamp","Script Id","Test Case","Step Number","Description","Language","Package","Result"
+"Firefox","oneworldobservatory.com","Windows","2025-07-30","23:04:50"
+"Open page for packages","Close page for packages"
+"2025-07-30T23:05:02.600274","2","4","1","Open page for packages","","All","Ignore"
+"2025-07-30T23:05:25.327081","2","4","2","Select 1 ticket for the Adult","","All","Message: Element <rect> could not be scrolled into view; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementnotinteractableexceptionStacktrace:RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:199:5ElementNotInteractableError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:368:5webdriverClickElement@chrome://remote/content/marionette/interaction.sys.mjs:165:11interaction.clickElement@chrome://remote/content/marionette/interaction.sys.mjs:134:11clickElement@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:327:29receiveMessage@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:210:31"
+"2025-07-30T23:05:27.666533","2","4","2","For start reset language to en-US","","All","True"
+"2025-07-30T23:05:35.099588","2","4","3","Click on CTA in top right nav","","All","True"
