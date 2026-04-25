@@ -159,7 +159,7 @@ def main():
   wallTimeStart = time.time()
   # Get the Open AI key
   global glbApiKey
-  glbApiKey = HDLmConfigInfo.getOpenAIApiKey()
+  glbApiKey = HDLmConfigInfo.getOpenAIApiKeySchaeffer()
   # Start
   imageList = getImageChoices()
   # Collect some ending time values 

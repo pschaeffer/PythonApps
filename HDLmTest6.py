@@ -8,12 +8,12 @@ import pycurl
 import pymysql.cursors 
 import time
 
-glbCertifi = 'C:\\Users\\pscha\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\certifi\\cacert.pem'
-glbRemoteDatabase  = ''
-glbRemoteHost      = ''
-glbRemotePassword  = ''
-glbRemoteTableName = 'main_9'
-glbRemoteUser      = ''
+glbCertifi             = 'C:\\Users\\pscha\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\certifi\\cacert.pem'
+glbRemoteDatabase      = ''
+glbRemoteHost          = ''
+glbRemotePassword      = ''
+glbRemoteTableNameProd = 'main_9'
+glbRemoteUser          = ''
 
 # This routine breaks a string into an list of substrings.
 # The list is returned to the caller. The caller passes 
@@ -132,7 +132,7 @@ def getSomeData(mySqlConnection):
 # MySQL create table code
 def mySqlCreateTable(connection):
   # Build the drop table string
-  tableStr = "DROP TABLE `" + glbRemoteTableName + "`"
+  tableStr = "DROP TABLE `" + glbRemoteTableNameProd + "`"
   # drop the table
   cur = connection.cursor()
   try:
@@ -142,7 +142,7 @@ def mySqlCreateTable(connection):
   # Build the create table string. Note that TEXT is 
   # used below rather than JSON, because TEXT is more
   # editable using the MySQL workbench.
-  tableStr = "CREATE TABLE `" + glbRemoteTableName + "` ("
+  tableStr = "CREATE TABLE `" + glbRemoteTableNameProd + "` ("
   tableStr += "`id` BIGINT NOT NULL AUTO_INCREMENT,"
   tableStr += "`name` NVARCHAR(255) NOT NULL,"
   tableStr += "`content` NVARCHAR(255) NOT NULL,"
@@ -180,7 +180,7 @@ def mySqlGetConnection():
 # MySQL insert into table code
 def mySqlInsertIntoTable(cursor, name, content, info, company):
   # Build the insert into table string      
-  tableStr = "INSERT INTO `" + glbRemoteTableName + "` (`name`, `content`, `info`, `company`) VALUES (%s, %s, %s, %s)"
+  tableStr = "INSERT INTO `" + glbRemoteTableNameProd + "` (`name`, `content`, `info`, `company`) VALUES (%s, %s, %s, %s)"
   # Execute the insert into table statement   
   cursor.execute(tableStr, (name, content, info, company)) 
   return 

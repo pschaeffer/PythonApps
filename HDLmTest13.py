@@ -45,7 +45,7 @@ def main():
   wallTimeStart = time.time()  
   # Get the Open AI key
   global glbApiKey
-  glbApiKey = HDLmConfigInfo.getOpenAIApiKey()  
+  glbApiKey = HDLmConfigInfo.getOpenAIApiKeySchaeffer()  
   # Generate some choices
   context = "You are a web designer. You have a website where tickets are sold for concerts." + \
             " You want to create text that is modern and doesn't sound like marketing speak, " + \

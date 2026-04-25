@@ -110,8 +110,8 @@ class HDLmConfigInfo(object):
   # Get the method that is used to access the table that contains
   # the modifications
   @classmethod
-  def getEntriesBridgeInternetMethod(cls):
-    return HDLmConfigInfo.configObj.getValue('entriesBridgeInternetMethod') 
+  def getEntriesBridgeInternetMethodWithSsl(cls):
+    return HDLmConfigInfo.configObj.getValue('entriesBridgeInternetMethodWithSsl') 
   # Get part of the path that is used to access the table that contains
   # the modifications
   @classmethod
@@ -206,8 +206,8 @@ class HDLmConfigInfo(object):
   # Get the method that is used to access the table that contains
   # the modifications
   @classmethod
-  def getEntriesDatabaseInternetMethod(cls):
-    return HDLmConfigInfo.configObj.getValue('entriesDatabaseInternetMethod')
+  def getEntriesDatabaseInternetMethodWithSsl(cls):
+    return HDLmConfigInfo.configObj.getValue('entriesDatabaseInternetMethodWithSsl')
   # Get the password that is used to access the table that contains
   # the modifications. This value is returned to the caller as a string.
   # The password is stored in the configuration values. The password is
@@ -222,8 +222,11 @@ class HDLmConfigInfo(object):
   # in use. Instead, we create one row for each rule and some other
   # types of nodes as well. 
   @classmethod
-  def getEntriesDatabaseTableName(cls):
-    return HDLmConfigInfo.configObj.getValue('entriesDatabaseTableName') 
+  def getEntriesDatabaseTableNameProd(cls):
+    return HDLmConfigInfo.configObj.getValue('entriesDatabaseTableNameProd')
+  @classmethod
+  def getEntriesDatabaseTableNameTest(cls):
+    return HDLmConfigInfo.configObj.getValue('entriesDatabaseTableNameTest')
   # Return the database use cache value
   @classmethod
   def getEntriesDatabaseUseCache(cls):
@@ -263,8 +266,8 @@ class HDLmConfigInfo(object):
   # is used to access the Open AI API. The Open AI API key value
   # is stored in the configuration values.
   @classmethod
-  def getOpenAIApiKey(cls):
-    return HDLmConfigInfo.configObj.getValue('openAIApiKey')
+  def getOpenAIApiKeySchaeffer(cls):
+    return HDLmConfigInfo.configObj.getValue('openAIApiKeySchaeffer')
   # Get the pass-through limit value abd return it to the caller. The
   # pass-through limit value determines the fraction of events that are
   # treated as null events (nothing is changed). The value is treated as

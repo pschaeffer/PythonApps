@@ -1536,7 +1536,7 @@ class HDLmTree(object):
       # Finish the current object 
       newStr += ' }'
     # We can now try to insert the new nodes 
-    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+    URL = HDLmConfigInfo.getEntriesBridgeInternetMethodWithSsl() + "://" + \
             HDLmConfigInfo.getEntriesBridgeInsertUrl() + "" +       \
             HDLmConfigInfo.getEntriesBridgeTableSeparate() + ""
     userid = HDLmConfigInfo.getEntriesBridgeUserid()
@@ -1570,7 +1570,7 @@ class HDLmTree(object):
   def passReadAllRows():
     # We can now try to get the modifications or proxy definitions
     # or anything else 
-    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+    URL = HDLmConfigInfo.getEntriesBridgeInternetMethodWithSsl() + "://" + \
           HDLmConfigInfo.getEntriesBridgeReadUrl() + "" +           \
           HDLmConfigInfo.getEntriesBridgeTableNameProd() + ""
     # The content type shows if we are handling modifications,
@@ -1731,7 +1731,7 @@ class HDLmTree(object):
             newStr += ', '
     # We can now try to insert the new node 
     API = HDLmConfigInfo.getEntriesBridgeApi()
-    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+    URL = HDLmConfigInfo.getEntriesBridgeInternetMethodWithSsl() + "://" + \
                 HDLmConfigInfo.getEntriesBridgeUpdateUrl() + "" +   \
                 HDLmConfigInfo.getEntriesBridgeTableSeparate() + ""
     if API == 'bucket':
@@ -1801,7 +1801,7 @@ class HDLmTree(object):
       newStr += doubleQuotesStr + argValue + doubleQuotesStr
      # We can now try to update one row 
     API = HDLmConfigInfo.getEntriesBridgeApi()
-    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+    URL = HDLmConfigInfo.getEntriesBridgeInternetMethodWithSsl() + "://" + \
                 HDLmConfigInfo.getEntriesBridgeUpdateUrl() + "" +   \
                 HDLmConfigInfo.getEntriesBridgeTableNameProd() + ""
     if API == 'bucket':

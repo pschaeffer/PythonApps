@@ -248,7 +248,7 @@ def main():
   parser = parseArguments()
   # Get the Open AI key
   global glbApiKey
-  glbApiKey = HDLmConfigInfo.getOpenAIApiKey()
+  glbApiKey = HDLmConfigInfo.getOpenAIApiKeySchaeffer()
 
   # Generate some choices
   args = parser.parse_args()

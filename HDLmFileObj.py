@@ -1,4 +1,4 @@
-# Each instane of this class has all of the information about
+# Each instance of this class has all of the information about
 # one file
 
 class HDLmFileObj(object):

@@ -1,6 +1,7 @@
 # The methods of this class return configuration information
 # to the caller
 
+import openai
 from HDLmAwsUtility import * 
 
 class HDLmConfig(object):
@@ -14,67 +15,127 @@ class HDLmConfig(object):
   #
   # The entries in this dict/map are also in the Java and 
   # JavaScript code 
-  configValues["awsAccessKeyId"]                  = ""   
-  configValues["awsSecretAccessKey"]              = ""
-  configValues["clustersMaxCount"]                = "10"
-  configValues["clustersSampleSize"]              = "100"
-  configValues["clustersThreshold"]               = "0.10"
-  configValues["companyName"]                     = "example.com"
-  configValues["currentEnvironment"]              = "prod"
-  configValues["entriesBridgeApi"]                = "bucket"
-  configValues["entriesBridgeCompanyPrefix"]      = ""
-  configValues["entriesBridgeContentSuffix"]      = "java"
-  configValues["entriesBridgeDeleteUrl"]          = "/io/bucket/delete/"
-  configValues["entriesBridgeInsertUrl"]          = "/io/bucket/insert/"
-  configValues["entriesBridgeInternetMethod"]     = "https"
-  configValues["entriesBridgePartialPath"]        = "io/bucket"
-  configValues["entriesBridgePassword"]           = ""
-  configValues["entriesBridgeReadUrl"]            = "/io/bucket/search/"
-  configValues["entriesBridgeTableNameProd"]      = "main_9"
-  configValues["entriesBridgeTableNameTest"]      = "test_1"
-  configValues["entriesBridgeUpdateUrl"]          = "/io/bucket/update/"
-  configValues["entriesBridgeUseCache"]           = "false"
-  configValues["entriesBridgeUserid"]             = ""
-  configValues["entriesDatabaseCompanyPrefix"]    = ""
-  configValues["entriesDatabaseContentSuffix"]    = "java"
-  configValues["entriesDatabaseDatabaseNameProd"] = "main_9"
-  configValues["entriesDatabaseDatabaseNameTest"] = "test_1"
-  configValues["entriesDatabaseDomainNameProd"]   = ""
-  configValues["entriesDatabaseDomainNameTest"]   = "test-1.cluster-c7czx6cxnjsz.us-east-2.rds.amazonaws.com"
-  configValues["entriesDatabaseInternetMethod"]   = "https"
-  configValues["entriesDatabasePassword"]         = ""	
-  configValues["entriesDatabaseTableName"]        = "main_9"
-  configValues["entriesDatabaseUseCache"]         = "false"
-  configValues["entriesDatabaseUserid"]           = ""	
-  configValues["fetchInternetMethodNoSsl"]        = "http"	
-  configValues["fetchInternetMethodWithSsl"]      = "https"	
-  configValues["fixWebSockets"]                   = "true"
-  configValues["logFileName"]                     = "info.log"
-  configValues["logRuleMatching"]                 = "false"
-  configValues["openAIApiGptModel"]               = "gpt-4-turbo"	
-  configValues["openAIApiKey"]                    = ""	
-  configValues["parametersAccessMethod"]          = "cgi-bin/get-set.py?get"
-  configValues["parametersInternetMethod"]        = "http"
-  configValues["parametersUpdateMethod"]          = "cgi-bin/get-set.py?set"
-  configValues["parametersUrl"]                   = "headlamp-software.com"
-  configValues["passThroughLimit"]                = "5.0"
-  configValues["phashName"]                       = "HDLmPHash"
+  configValues["applicationJsonType"]                   = "application/json"
+  configValues["awsAccessKeyId"]                        = ""   
+  configValues["awsCognitoAcceptEncoding"]              = "identity"
+  configValues["awsCognitoApiAdminGetUser"]             = "AWSCognitoIdentityProviderService.AdminGetUser"
+  configValues["awsCognitoApiAdminSetUserPassword"]     = "AWSCognitoIdentityProviderService.AdminSetUserPassword"
+  configValues["awsCognitoApiGetUser"]                  = "AWSCognitoIdentityProviderService.GetUser"
+  configValues["awsCognitoApiInitiateAuth"]             = "AWSCognitoIdentityProviderService.InitiateAuth"
+  configValues["awsCognitoApiRespondToAuthChallenge"]   = "AWSCognitoIdentityProviderService.RespondToAuthChallenge"
+  configValues["awsCognitoCanonicalUri"]                = "/"
+  configValues["awsCognitoContentType"]                 = "application/x-amz-json-1.1"
+  configValues["awsCognitoHost"]                        = "cognito-idp.us-east-2.amazonaws.com"
+  configValues["awsCognitoHttpMethod"]                  = "POST"
+  configValues["awsCognitoServiceName"]                 = "cognito-idp"
+  # The user agent value below is not accurate (at all). However, AWS Cognito
+  # demands a user agent value and the value below actually works. 
+  configValues["awsCognitoUserAgent"]                   = "Boto3/1.26.83 Python/3.9.13 Windows/10 Botocore/1.29.83"
+  configValues["awsCognitoUserPoolClientAppId"]         = "4aa1bqd057v64omjq84hc4pnvl"
+  configValues["awsCognitoUserPoolId"]                  = "us-east-2_xTvIIRtgB"
+  configValues["awsCognitoUserPoolName"]                = "HeadlampUserPool1"
+  configValues["awsCognitoUserPoolRegion"]              = "us-east-2"
+  configValues["awsSecretAccessKey"]                    = ""
+  configValues["buildAcceptEncoding"]                   = "gzip, deflate, br, zstd"
+  configValues["buildUserAgent"]                        = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  configValues["clustersMaxCount"]                      = "10"
+  configValues["clustersSampleSize"]                    = "100"
+  configValues["clustersThreshold"]                     = "0.10"
+  configValues["companyName"]                           = "example.com"
+  # The maximum age in seconds for a cookie. A positive value indicates that the cookie will 
+	# expire after that many seconds have passed. Note that the value is the maximum age when 
+	# the cookie will expire, not the cookie's current age. A negative value means that the 
+	# cookie is not stored persistently and will be deleted when the Web browser exits. 
+	# A zero value causes the cookie to be deleted. 
+  configValues["cookieMaxAge"]                          = "28800"
+  configValues["currentEnvironment"]                    = "prod"
+  configValues["currentEnvironmentProd"]                = "prod"
+  configValues["currentEnvironmentTest"]                = "test"
+  configValues["entriesBridgeApi"]                      = "bucket"
+  configValues["entriesBridgeCompanyPrefix"]            = ""
+  configValues["entriesBridgeContentSuffix"]            = "java"
+  configValues["entriesBridgeDeleteUrl"]                = "/io/bucket/delete/"
+  configValues["entriesBridgeInsertUrl"]                = "/io/bucket/insert/"
+  configValues["entriesBridgeInternetMethodNoSsl"]      = "http",
+  configValues["entriesBridgeInternetMethodWithSsl"]    = "https"
+  configValues["entriesBridgePartialPath"]              = "io/bucket"
+  configValues["entriesBridgePassword"]                 = ""
+  configValues["entriesBridgeReadUrl"]                  = "/io/bucket/search/"
+  configValues["entriesBridgeTableNameProd"]            = "main_9"
+  configValues["entriesBridgeTableNameTest"]            = "test_1"
+  configValues["entriesBridgeUpdateUrl"]                = "/io/bucket/update/"
+  configValues["entriesBridgeUseCache"]                 = "false"
+  configValues["entriesBridgeUserid"]                   = ""
+  configValues["entriesDatabaseCompanyPrefix"]          = ""
+  configValues["entriesDatabaseContentSuffix"]          = "java"
+  configValues["entriesDatabaseDatabaseNameProd"]       = "main_9"
+  configValues["entriesDatabaseDatabaseNameTest"]       = "test_1"
+  configValues["entriesDatabaseDomainNameProd"]         = ""
+  configValues["entriesDatabaseDomainNameTest"]         = "test-1.cluster-c7czx6cxnjsz.us-east-2.rds.amazonaws.com"
+  configValues["entriesDatabaseInternetMethodNoSsl"]    = "http"
+  configValues["entriesDatabaseInternetMethodWithSsl"]  = "https"
+  configValues["entriesDatabasePassword"]               = ""
+  configValues["entriesDatabasePortNumber"]             = "3306"
+  configValues["entriesDatabaseTableNameProd"]          = "main_9"
+  configValues["entriesDatabaseTableNameTest"]          = "test_1"
+  configValues["entriesDatabaseUseCache"]               = "false"
+  configValues["entriesDatabaseUserid"]                 = ""
+  # Some Dreamtsoft entries follow */
+  configValues["entriesDreamtsoftCompanyPrefix"]        = ""
+  configValues["entriesDreamtsoftContentSuffix"]        = "java"
+  configValues["fetchInternetMethodNoSsl"]              = "http"
+  configValues["fetchInternetMethodWithSsl"]            = "https"
+  configValues["fixWebSockets"]                         = "true"
+  configValues["followLocation"]                        = "30"
+  configValues["forcePassThru"]                         = "false"
+  configValues["jdbcPoolconnectionCount"]               = "40"
+  configValues["logChangesFileName"]                    = "HDLmChanges.log"
+  configValues["logFileName"]                           = "info.log"
+  configValues["logRuleMatching"]                       = "false"
+  configValues["memoryEntryValidForSeconds"]            = "86400"
+  # configValues["openAIApiGptModel"]                   = "gpt-4-turbo"
+  configValues["openAIApiGptModel"]                     = "gpt-4o-2024-08-06"
+  configValues["openAIApiKeySchaeffer"]                 = ""
+  configValues["openAIMaximumStringLength"]             = "6000"
+  configValues["openAIName"]                            = "openai"
+  configValues["parametersAccessMethod"]                = "cgi-bin/get-set.py?get"
+  configValues["parametersInternetMethodNoSsl"]         = "http"
+  configValues["parametersInternetMethodWithSsl"]       = "https"
+  configValues["parametersUpdateMethod"]                = "cgi-bin/get-set.py?set"
+  configValues["parametersUrl"]                         = "headlamp-software.com"
+  configValues["passThroughLimit"]                      = "5.0"
+  configValues["phashName"]                             = "HDLmPHash"
   # The port number below is hardcoded into the browser extension
   # that uses WebSockets to send node identifier values to the 
   # Electron JS application. Of course, this is Python code where
   # JavaScript and Electron JS will never be used. However, we do 
   # need to be complete. 
-  configValues["portNumberWebSocket"]             = "8102"
-  configValues["proxyName"]                       = "HDLmProxy.php"
-  configValues["requestTypeName"]                 = "HDLmRequestType"
+  configValues["portNumberWebSocket"]                   = "8102"
+  configValues["proxyName"]                             = "HDLmProxy.php"
+  configValues["rateControl"]                           = "50",
+  configValues["requestTypeName"]                       = "HDLmRequestType"
   # The secret key must be exactly 16 bytes long. Apparently, AES requires this */
-  configValues["secretEncryptionKey"]             = "abcd1234efgh5678"  
-  configValues["serverName"]                      = "javaproxya.dnsalias.com"
-  configValues["supportHTTP2"]                    = "true"		
+  configValues["secretEncryptionKey"]                   = "abcd1234efgh5678"  
+  configValues["serverName"]                            = "javaproxya.dnsalias.com"
+  configValues["serverNameProd"]                        = "javaproxya.dnsalias.com"
+  configValues["serverNameTest"]                        = "javaproxya.dnsalias.com"
+  configValues["supportHTTP2"]                          = "true"		
   # The Jetty folks say that HTTP/3 is not ready for production use. We
   # are going to have to wait a while for a production version of HTTP/3. 	 
-  configValues["supportHTTP3"]                    = "false"		
-  configValues["urlValueName"]                    = "HDLmUrlValue"
+  configValues["supportHTTP3"]                          = "false"		
+  configValues["unReLimit"]                             = "100",
+  configValues["urlValueName"]                          = "HDLmUrlValue"
+  configValues["userPoolClientAppId"]                   = "4aa1bqd057v64omjq84hc4pnvl"
+  configValues["userPoolId"]                            = "us-east-2_xTvIIRtgB"
+  configValues["userPoolName"]                          = "HeadlampUserPool1"
+  configValues["userPoolRegion"]                        = "us-east-2"
+  configValues["webpageImproverDescriptionPath"]        = "scalar/v1"
+  configValues["webpageImproverImprovementsPath"]       = "improvements"
+  configValues["webpageImproverLlmPath"]                = "llm"
+  configValues["webpageImproverMarkupPath"]             = "markup"
+  configValues["webpageImproverSessionPath"]            = "session"
+  configValues["webpageImproverWebpagePath"]            = "webpage"
+  configValues["webpageImproverPort"]                   = "5005"
   # The code below does some of the work needed to set the configuration
   # values. This code gets some secrets from the AWS Secrets Manager and
   # stores them in the configuration values. 
@@ -83,7 +144,7 @@ class HDLmConfig(object):
                # if any. 
                ["awsAccessKeyId", "AwsAccessKeyId", ""], 	
                ["awsSecretAccessKey", "AwsSecretAccessKey", ""],
-               ["openAIApiKey", "OpenApiAiKeySchaeffer", ""],
+               ["openAIApiKeySchaeffer", "OpenApiAiKeySchaeffer", ""],
                ["entriesDatabaseUserid", "Main9Auroa", "username"],
                ["entriesDatabasePassword", "Main9Auroa", "password"],
                ["entriesDatabaseDomainNameProd", "Main9Auroa", "host"],
@@ -192,7 +253,7 @@ class HDLmConfig(object):
 		# if any. 
     infoAwsAccessKeyId = ["awsAccessKeyId", "AwsAccessKeyId", ""] 	
     infoAwsSecretAccessKey =	["awsSecretAccessKey", "AwsSecretAccessKey", ""]
-    infoOpenAiKey = ["openAIApiKey", "OpenApiAiKeySchaeffer", ""]
+    infoOpenAiKeySchaeffer = ["openAIApiKeySchaeffer", "OpenApiAiKeySchaeffer", ""]
     infoAwsDatabaseUserid = ["entriesDatabaseUserid", "Main9Auroa", "username"]
     infoAwsDatabasePassword = ["entriesDatabasePassword", "Main9Auroa", "password"]
 		# The value that was obtained below was not the actual database name. It is not clear what this
@@ -205,7 +266,7 @@ class HDLmConfig(object):
 		# Add each set of information about an AWS secret to the main list
     mainList.append(infoAwsAccessKeyId)
     mainList.append(infoAwsSecretAccessKey)
-    mainList.append(infoOpenAiKey)
+    mainList.append(infoOpenAiKeySchaeffer)
     mainList.append(infoAwsDatabaseUserid)
     mainList.append(infoAwsDatabasePassword)
 		# The value that was obtained below was not the actual database name. It is not clear what this

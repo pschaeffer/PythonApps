@@ -140,7 +140,7 @@ def main():
   wallTimeStart = time.time()
   # Get the Open AI key
   global glbApiKey
-  glbApiKey = HDLmConfigInfo.getOpenAIApiKey()
+  glbApiKey = HDLmConfigInfo.getOpenAIApiKeySchaeffer()
   # Start
   choiceList = getTextChoices('Buy Now')
   # Collect some ending time values 

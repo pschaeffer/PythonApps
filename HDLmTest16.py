@@ -8,17 +8,17 @@ import pycurl
 import pymysql.cursors
 import time
 
-glbCertifi = 'C:\\Users\\pscha\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\certifi\\cacert.pem'
-glbOldRemoteDatabase  = ''
-glbOldRemoteHost      = ''
-glbOldRemotePassword  = ''
-glbOldRemoteTableName = 'main_9'
-glbOldRemoteUser      = ''
-glbNewRemoteDatabase  = ''
-glbNewRemoteHost      = ''
-glbNewRemotePassword  = ''
-glbNewRemoteTableName = 'test_1'
-glbNewRemoteUser      = ''
+glbCertifi                = 'C:\\Users\\pscha\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\certifi\\cacert.pem'
+glbOldRemoteDatabase      = ''
+glbOldRemoteHost          = ''
+glbOldRemotePassword      = ''
+glbOldRemoteTableNameProd = 'main_9'
+glbOldRemoteUser          = ''
+glbNewRemoteDatabase      = ''
+glbNewRemoteHost          = ''
+glbNewRemotePassword      = ''
+glbNewRemoteTableNameTest = 'test_1'
+glbNewRemoteUser          = ''
 
 # Get some data from a table. This routine returns a 
 # tuple. Each element of the tuple is a row from the table.
@@ -164,9 +164,9 @@ def main():
   # Get a connection to the old database and the new database
   oldConnection = mySqlGetConnection(glbOldRemoteHost, glbOldRemoteUser, glbOldRemotePassword, glbOldRemoteDatabase)
   newConnection = mySqlGetConnection(glbNewRemoteHost, glbNewRemoteUser, glbNewRemotePassword, glbNewRemoteDatabase)
-  mySqlCreateTable(newConnection, glbNewRemoteTableName)
-  oldResults = getSomeData(oldConnection, glbOldRemoteTableName)  
-  insertSomeData(newConnection, glbNewRemoteTableName, oldResults)
+  mySqlCreateTable(newConnection, glbNewRemoteTableNameTest)
+  oldResults = getSomeData(oldConnection, glbOldRemoteTableNameProd)  
+  insertSomeData(newConnection, glbNewRemoteTableNameTest, oldResults)
   mySqlCommit(newConnection)
   # Collect some ending time values 
   cpuTimeEnd = time.process_time()

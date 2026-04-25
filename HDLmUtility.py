@@ -5,6 +5,7 @@
    
 from   HDLmConfigInfo import *
 from   HDLmDefines    import *
+from   HDLmDifference import *
 from   HDLmError      import *
 from   HDLmFileObj    import *
 from   HDLmGlobals    import *
@@ -52,6 +53,445 @@ class HDLmUtility(object):
   def changeDirectory(directoryValue):
     os.chdir(directoryValue)
     return
+  # This method compares two values for equality. The values 
+  # can be of any type, including lists, dicts, sets, and objects. 
+  # The method returns a list of differences to the caller.
+  #
+  # Each difference is represented as a object of type HDLmDifference. 
+  # The list of differences is empty if the two values are the same.
+  # The caller can use the list of differences to determine if the 
+  # two values are the same or not. 
+  #
+  # This is the high-level routine. The low-level routine is responsible 
+  # for the actual comparison. In some cases (many) the process is recursive. 
+  # The level and path values are used to keep track of the current level of
+  # recursion and the current path in the object. The list of differences is 
+  # returned to the caller. The list of differences is empty if the two values
+  # are the same. The list of differences has one or more entries if the two 
+  # values are different.
+  @staticmethod
+  def compareValues(value1, value2, **kwargs):
+    # Set the initial value for return value from the 
+    # low-level routine
+    rv = True
+    # Intial values for the level and path 
+    curLevel = 0
+    curPath = ''
+    # This is the list of differences that will be returned to the caller. Each
+    # entry in the list is an object of type HDLmDifference. The list will be
+    # empty if the two values are the same. The list will have one or more
+    # entries if the two values are different.
+    diffList = []
+    # Convert the keyword arguments passed by the caller to a object
+    # that can be passed to the low-level routine. 
+    kwargsObj = {}      
+    for key, value in kwargs.items():
+      kwargsObj[key] = value
+    # Call the low-level routine to get the list of differences
+    rv = HDLmUtility.compareValuesLow(value1, value2, curLevel, curPath, diffList, kwargsObj)    
+    return diffList
+  # This routine gets a dictionary and a set from a list of values. The dictionary is used to get
+  # the index for a value in the list. The set is used to get the unique values in the list.
+  @staticmethod
+  def compareValuesGetDictAndSet(value):
+    # Create an empty dictionary and an empty set. We will fill these in below. 
+    # The dictionary is used to get the index for a value in the list. The set 
+    # is used to get the unique values in the list.
+    valueDict = {}
+    valueSet = set()
+    # Process each value in the list. Add the value to the set of unique values.
+    # Add the value and its index to the dictionary.
+    for index, valueEntry in enumerate(value):
+      valueEntryStr = str(valueEntry)
+      if len(valueEntryStr) > 40:
+        valueEntryStr = valueEntryStr[:40] 
+      valueDict[valueEntryStr] = index
+      valueSet.add(valueEntryStr)
+    # Return the finished dictionary and set to the caller. The dictionary is 
+    # used to get the index for a value in the list. The set is used to get 
+    # the unique values in the list.  
+    return [valueDict, valueSet]
+  # This routine gets a list of index values from a set of unique values. The 
+  # dictionary is used to get the index for a value in the set.
+  @staticmethod
+  def compareValuesGetIndexList(valueDict, valuesUnique):
+    # Create an empty list to hold the index values. We will fill in this list 
+    # below. The dictionary is used to get the index for a value in the set of 
+    # unique values.
+    indexList = []
+    # Process each unique value in the set. Get the index for the unique value
+    # from the dictionary and add it to the list of index values.
+    for value in valuesUnique:
+      indexList.append(valueDict[value])
+    # Return the finished index list to the caller. The index list is used 
+    # to get the index for a value that should be compared. 
+    return indexList
+  # This routine compare two lists for equality. The routine is called by 
+  # the low-level routine. This routine returns a boolean value to the caller. 
+  # The boolean value is True if the two lists are the same and False if the
+  # two lists are different. Differences in length and order are ignored by this
+  # routine. The level and path values are used to keep track of the current level 
+  # of recursion and the current path in the object. This routine may update the  
+  # list of differences. 
+  # 
+  # The lists may be of unequal length. The lists may be in differnet
+  # orders. This routine can handle those cases. The kwargsObj value 
+  # is used to pass any keyword arguments from the high-level routine
+  # to this routine and on down to any lower-level routines.
+  @staticmethod
+  def compareValuesLists(value1, value2, curLevel, curPath, diffList, kwargsObj):
+    # We assume that the values are the same until we find a difference. 
+    # If we find a difference, then we will add a difference object to 
+    # the list of differences. The difference object will have the current 
+    # level, the current path, and a description of the difference. The 
+    # level and path are used to help the caller understand where the
+    # difference is in the object. The description is used to help the 
+    # caller understand what the difference is.
+    rv = True
+    # Save the current path value. We will need it below to build the 
+    # path value 
+    curPathBase = curPath
+    # Set a few initial values for the lists of indexes for the two lists.
+    # The lists of indexes are used to get the actual data values to be 
+    # compared. 
+    value1ListIndex = []
+    value2ListIndex = []
+    # Get a dictionary and a set for each list. The dictionary is used to get 
+    # the index for a value in the list. The set is used to get the unique
+    # values in the list.    
+    [value1Dict, value1Set] = HDLmUtility.compareValuesGetDictAndSet(value1)
+    [value2Dict, value2Set] = HDLmUtility.compareValuesGetDictAndSet(value2)
+    # Get the unique values in the two sets 
+    valuesUnique = value1Set.intersection(value2Set)
+    # Get the index values for each of the unique values
+    value1ListIndex = HDLmUtility.compareValuesGetIndexList(value1Dict, valuesUnique)
+    value2ListIndex = HDLmUtility.compareValuesGetIndexList(value2Dict, valuesUnique)
+    # Call the low-level comparison routine to compare the two values. The differences
+    # are added to the list of differences.
+    for index, value1ListEntry in enumerate(value1ListIndex):
+      # Build the path value for this entry 
+      curPath = curPathBase + '/index ' + str(index)
+      value1Entry = value1[value1ListIndex[index]]
+      value2Entry = value2[value2ListIndex[index]]
+      rv = HDLmUtility.compareValuesLow(value1Entry, \
+                                        value2Entry, \
+                                        curLevel,    \
+                                        curPath,     \
+                                        diffList,    \
+                                        kwargsObj)
+      # Check if the values mismatch
+      if rv == False:
+        return rv
+    return rv
+  # This is the low-level routine that does the actual comparison. The 
+  # caller should not call this routine directly. The caller should call 
+  # the high-level routine instead. This routine returns a boolean value to 
+  # the caller. The boolean value is True if the two values are the same
+  # and False if the two values are different.This is a recursive routine that calls
+  # itself, as need be. The level and path values are used to keep track of
+  # the current level of recursion and the current path in the object.
+  @staticmethod
+  def compareValuesLow(value1, value2, curLevel, curPath, diffList, kwargsObj):
+    # We assume that the values are the same until we find a difference. 
+    # If we find a difference, then we will add a difference object to 
+    # the list of differences. The difference object will have the current 
+    # level, the current path, and a description of the difference. The 
+    # level and path are used to help the caller understand where the
+    # difference is in the object. The description is used to help the 
+    # caller understand what the difference is.
+    rv = True
+    # The level is always incremented at the beginning of this routine. 
+    # The level is used to determine the level of recursion.
+    curLevel += 1
+    # Show that type has not yet been updated
+    type1Updated = False
+    type2Updated = False
+    # Get the type of each value passed by the caller. The type is used 
+    # to determine how to compare the two values.
+    type1Original = str(type(value1))
+    type2Original = str(type(value2)) 
+    type1Match = type1Original
+    type2Match = type2Original
+    # Fix a few values of type1Original and type2Original. For 
+    # example, we want to treat all strings as strings, even 
+    # if they are Beautiful Soup strings. 
+    # if type1Original == "<class 'bs4.element.Doctype'>":
+    #   type1Match = "<class 'str'>"
+    #   type1Updated = True
+    # if type2Original == "<class 'bs4.element.Doctype'>":
+    #   type2Match = "<class 'str'>" 
+    #   type2Updated = True
+    # if type1Original == "<class 'bs4.element.NavigableString'>":
+    #   type1Match = "<class 'str'>"
+    #   type1Updated = True
+    # if type2Original == "<class 'bs4.element.NavigableString'>":
+    #   type2Match = "<class 'str'>"   
+    #   type2Updated = True
+    # Fix a few values of type1Original and type2Original. For example, we want to treat all 
+    # soups (Beautiful Soup objects) as 'object's, even if they are different.
+    if '.' in type1Original and not type1Updated:
+      type1Match = "<class 'object'>"
+      type1Updated = True
+    if '.' in type2Original and not type2Updated:
+      type2Match = "<class 'object'>" 
+      type2Updated = True
+    # print('type1Original 222: ', type1Original)
+    # print('type2Original 223: ', type2Original)
+    # Check if the types of the two values are different. If they are different, 
+    # then build a difference object and return it to the caller.
+    if type1Original != type2Original                   and \
+       type1Original != "<class 'bs4.element.Comment'>" and \
+       type2Original != "<class 'bs4.element.Doctype'>":
+      diffObj = HDLmDifference(curLevel, curPath, 'Types mismatch')
+      diffList.append(diffObj)
+      rv = False
+      return rv
+    # Match on each possible type and compare the two values as need be. If the
+    # values are different, then build a difference object and return it to the
+    # caller.
+    # print('type1Original: ', type1Original)
+    # print('type2Original: ', type2Original)
+    # print('curPath 251: ', curPath)
+    match type1Match:
+      # Check for an Integer
+      case "<class 'int'>":
+        curPath += '/int'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Integer values mismatch')
+          diffList.append(diffObj)
+          rv = False
+      # Check for a Float    
+      case "<class 'float'>":
+        curPath += '/float'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Float values mismatch')
+          diffList.append(diffObj)
+          rv = False
+      # Check for a Complex number
+      case "<class 'complex'>":
+        curPath += '/complex'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Complex numbers mismatch')
+          diffList.append(diffObj)
+          rv = False
+      # Check for a String
+      case "<class 'str'>":
+        curPath += '/str'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Strings mismatch')
+          diffList.append(diffObj)
+          rv = False
+      # Check for a list
+      case "<class 'list'>":
+        curPath += '/list'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,    \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)   
+      # Check for a tuple
+      case "<class 'tuple'>":
+        curPath += '/tuple'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,    \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)   
+      # Check for a range
+      case "<class 'range'>":
+        curPath += '/range'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,   \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)   
+      # Check for a dictionary
+      case "<class 'dict'>":
+        curPath += '/dict'
+        rv = HDLmUtility.compareValuesUseItems(value1, value2,    \
+                                               curLevel, curPath, \
+                                               diffList, kwargsObj)  
+      # Check for an Object
+      case "<class 'object'>":
+        curPath += '/object'
+        # Get the dictionaries for the two objects
+        value1Dict = value1.__dict__ 
+        value2Dict = value2.__dict__ 
+        rv = HDLmUtility.compareValuesUseItems(value1Dict, value2Dict, \
+                                               curLevel, curPath,      \
+                                               diffList, kwargsObj)
+      # Check for a set
+      case "<class 'set'>":
+        curPath += '/set'
+        value1List = list(value1)
+        value2List = list(value2)
+        rv = HDLmUtility.compareValuesUseEnumerate(value1List, value2List, \
+                                                   curLevel, curPath,      \
+                                                   diffList, kwargsObj)    
+      # Check for a frozenset
+      case "<class 'frozenset'>":
+        curPath += '/frozenset'
+        value1List = list(value1)
+        value2List = list(value2)
+        rv = HDLmUtility.compareValuesUseEnumerate(value1List, value2List,   \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)    
+      # Check for a boolean
+      case "<class 'bool'>":
+        curPath += '/bool'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Boolean values mismatch')
+          diffList.append(diffObj)
+          rv = False 
+     # Check for some bytes
+      case "<class 'bytes'>":
+        curPath += '/bytes'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,    \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)    
+      # Check for a byte array
+      case "<class 'bytearray'>":
+        curPath += '/bytearray'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,    \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)     
+      # Check for a memoryview
+      case "<class 'memoryview'>":
+        curPath += '/memoryview'
+        rv = HDLmUtility.compareValuesUseEnumerate(value1, value2,    \
+                                                   curLevel, curPath, \
+                                                   diffList, kwargsObj)  
+      # Check for a none value
+      case "<class 'NoneType'>":
+        curPath += '/NoneType'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'None values mismatch')
+          diffList.append(diffObj)
+          rv = False    
+      # Check for a type value
+      case "<class 'type'>":
+        curPath += '/type'
+        if value1 != value2:
+          diffObj = HDLmDifference(curLevel, curPath, 'Type values mismatch')
+          diffList.append(diffObj)
+          rv = False 
+      case _:
+        curPath += '/unknown ' + str(type1Original)
+        diffObj = HDLmDifference(curLevel, curPath, 'Unknown type in compareValuesLow:')
+        diffList.append(diffObj)
+        print('unknown type in compareValuesLow: ' + str(type1Original))
+        rv = False
+    return rv
+  # This routine checks values that have sub-values (like lists, sets,
+  # and bytes) for equality. This routine is called by the low-level routine.
+  # This routine returns a boolean value to the caller. The boolean value is 
+  # True if the two values are the same and False if the two values are 
+  # different. The level and path values are used to keep track of the 
+  # current level of recursion and the current path in the object. The 
+  # list of differences is used to return any differences found to the 
+  # caller. The kwargsObj value is used to pass any keyword arguments from 
+  # the high-level routine to this routine and on down to any lower-level routines.
+  @staticmethod
+  def compareValuesUseEnumerate(value1, value2, curLevel, curPath, diffList, kwargsObj):
+    # We assume that the values are the same until we find a difference. 
+    # If we find a difference, then we will add a difference object to 
+    # the list of differences. The difference object will have the current 
+    # level, the current path, and a description of the difference. The 
+    # level and path are used to help the caller understand where the
+    # difference is in the object. The description is used to help the 
+    # caller understand what the difference is.
+    rv = True
+    # Save the current path value. We will need it below to build the 
+    # path value 
+    curPathBase = curPath
+    # Get the lengths of the two values
+    value1Size = len(value1)
+    value2Size = len(value2)
+    # Check if the two values have different sizes. If they have different sizes, 
+    # then we can just return a difference object to the caller.
+    if value1Size != value2Size:
+      diffObj = HDLmDifference(curLevel, curPath, 'Value Sizes mismatch')
+      diffList.append(diffObj)      
+      # print('curPath 394: ', curPath)
+      HDLmUtility.compareValuesLists(value1, value2,    \
+                                     curLevel, curPath, \
+                                     diffList, kwargsObj) 
+      rv = False
+      return rv
+    # Call the low-level comparison routine to compare the two values. The differences
+    # are added to the list of differences.
+    for index, value1Entry in enumerate(value1):
+      # Build the path value for this entry 
+      curPath = curPathBase + '/index ' + str(index)
+      value2Entry = value2[index]
+      rv = HDLmUtility.compareValuesLow(value1Entry, \
+                                        value2Entry, \
+                                        curLevel,    \
+                                        curPath,     \
+                                        diffList,    \
+                                        kwargsObj)
+      # Check if the values mismatch
+      if rv == False:
+        return rv
+    return rv  
+  # This routine checks values that have sub-values (like dicts) for 
+  # equality. The routine is called by the low-level routine. The 
+  # outine returns a boolean value to the caller. The boolean value is 
+  # True if the two values are the same and False if the two values are 
+  # different. The level and path values are used to keep track of the 
+  # current level of recursion and the current path in the object. The 
+  # list of differences is used to return any differences found to the 
+  # caller. The kwargsObj value is used to pass any keyword arguments from 
+  # the high-level routine to this routine and on down to any lower-level routines.
+  @staticmethod
+  def compareValuesUseItems(value1, value2, curLevel, curPath, diffList, kwargsObj):
+    # We assume that the values are the same until we find a difference. 
+    # If we find a difference, then we will add a difference object to 
+    # the list of differences. The difference object will have the current 
+    # level, the current path, and a description of the difference. The 
+    # level and path are used to help the caller understand where the
+    # difference is in the object. The description is used to help the 
+    # caller understand what the difference is.
+    rv = True
+    # Save the current path value. We will need it below to build the 
+    # path value 
+    curPathBase = curPath
+    # Get the lengths of the two values
+    value1Size = len(value1)
+    value2Size = len(value2)
+    # Check if the two values have different sizes. If they have different sizes, 
+    # then we can just return a difference object to the caller.
+    if value1Size != value2Size:
+      diffObj = HDLmDifference(curLevel, curPath, 'Value Sizes mismatch')
+      diffList.append(diffObj)
+      rv = False
+      return rv
+    # Call this routine recursively to compare the two values. The differences
+    # are added to the list of differences.
+    for key, value1Entry in value1.items():
+      # Check for a few special keys that we want to ignore. For example, 
+      # we want to ignore the 'parent' key in Beautiful Soup objects. If
+      # these keys are not ignored, then recursion will occur and the 
+      # routine will never terminate.
+      if key == 'parent' or key == 'parents':
+        continue
+      # print('key 471: ', key)
+      # Build the path value for this entry 
+      curPath = curPathBase + '/key ' + str(key)
+      # See if the key from value1 is missing in value2. If the key is missing, 
+      # then we can just return a difference object to the caller.
+      if key not in value2:
+        diffObj = HDLmDifference(curLevel, curPath, 'Key missing in value2')
+        diffList.append(diffObj)
+        rv = False
+        return rv
+      # Get the entry from value2 that corresponds to the key from value1. Then call
+      # the low-level comparison routine recursively.
+      value2Entry = value2[key]
+      rv = HDLmUtility.compareValuesLow(value1Entry, \
+                                        value2Entry, \
+                                        curLevel,    \
+                                        curPath,     \
+                                        diffList,    \
+                                        kwargsObj)
+      # Check if the values mismatch
+      if rv == False:
+        return rv
+    return rv
   # The method below converts whatever is passed to it, to
   # JSON. A special routine is provided for things that can
   # not be directly converted to JSON. Note that objects and
@@ -300,7 +740,7 @@ class HDLmUtility(object):
   def getPerceptualHash(urlStr):
     hdlmPlusSign = HDLmDefines.getString('HDLMPLUSSIGN')
     newStr = urlStr.replace('+', hdlmPlusSign)
-    URL = HDLmConfigInfo.getEntriesBridgeInternetMethod() + "://" + \
+    URL = HDLmConfigInfo.getEntriesBridgeod() + "://" + \
       HDLmConfigInfo.getServerName() + "/"                        + \
       HDLmConfigInfo.getPHashName()
     userid = HDLmConfigInfo.getEntriesBridgeUserid()
