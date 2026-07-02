@@ -3,7 +3,7 @@
 
 class HDLmDifference(object):
   # The __init__ method creates an instance of the class      
-  def __init__(self, level, path, message):
+  def __init__(self, level, path, count, message):
     # The level is the level of recursion. The value is an integer 
     # that starts at 1 (not zero) and is incremented for each
     # level of recursion.
@@ -16,3 +16,6 @@ class HDLmDifference(object):
     # The message is a string that describes the difference. It is provided by the 
     # caller. 
     self.message = message
+    # The count is an integer that represents the number of comparisons that have been 
+    # done so far. It is provided by the caller and is incremented for each comparison.
+    self.count = count

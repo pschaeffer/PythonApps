@@ -538,6 +538,12 @@ class HDLmString(object):
       if inStr.endswith(suffix):
         inStr = inStr[:-len(suffix)]
     return inStr
+  # The truncate routine truncates a string if need be 
+  @staticmethod
+  def truncate(inStr, desiredLength):
+    if len(inStr) > desiredLength:
+      inStr = inStr[:desiredLength]
+    return inStr
   # Convert the first character of a string to uppercase and leave 
   # the rest of the string alone. Return the modified string to the
   # caller. The original string is not modified.  
