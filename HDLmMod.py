@@ -2318,6 +2318,101 @@ HDLmModInfoData = \
                          }
                        ]
                      },
+"webpage":           { "fields":
+                       [
+                         {
+                           "description":   "Modification Name",
+                           "source":        "name",
+                           "fieldtype":     "iotext",
+                           "subtype":       "modificationname"
+                         },
+                         {
+                           "description":   "Modification Path Value",
+                           "source":        "pathvalue",
+                           "fieldtype":     "pathvalue",
+                           "subtype":       "Path Value"
+                         },
+                         {
+                           "description":   "Comments",
+                           "source":        "comments",
+                           "fieldtype":     "comminfo",
+                           "subtype":       "comments"
+                         },
+                         {
+                           "description":   "Extra Information",
+                           "source":        "extra",
+                           "fieldtype":     "extrainfo",
+                           "subtype":       "extra"
+                         },
+                         {
+                           "description":   "Probabiltiy",
+                           "source":        "probability",
+                           "fieldtype":     "float",
+                           "subtype":       "probability"
+                         },
+                         {
+                           "description":   "Use Mode",
+                           "source":        "usemode",
+                           "fieldtype":     "usemode",
+                           "subtype":       "usemode"
+                         },
+                         {
+                            "description":  "Created",
+                            "source":       "created",
+                            "fieldtype":    "dateio",
+                            "subtype":      "outputdate"
+                          },
+                          {
+                            "description":  "Last Modified",
+                            "source":       "lastModified",
+                            "fieldtype":    "dateio",
+                            "subtype":      "outputdate"
+                         },
+                         {
+                           "description":   "CSS Selector",
+                           "source":        "cssselector",
+                           "fieldtype":     "cssinfo",
+                           "subtype":       "cssselector"
+                         },
+                         {
+                           "description":   "XPath Information",
+                           "source":        "xpath",
+                           "fieldtype":     "xpathinfo",
+                           "subtype":       "xpath"
+                         },
+                         {
+                           "description":   "Find Information",
+                           "source":        "find",
+                           "fieldtype":     "findinfo",
+                           "subtype":       "find"
+                         },
+                         {
+                           "description":   "Node Identifier",
+                           "source":        "nodeiden",
+                           "fieldtype":     "nodeiden",
+                           "subtype":       "nodeiden"
+                         },
+                         {
+                           "description":   "Parameter Number",
+                           "source":        "parameter",
+                           "fieldtype":     "ionumber",
+                           "subtype":       "parameter"
+                         },
+                         {
+                           "description":   "Modification Type",
+                           "source":        "type",
+                           "fieldtype":     "typelist",
+                           "subtype":       "editableruletypelist"
+                         },
+                         {
+                           "description":   "New Web Pages",
+                           "source":        "webpages",
+                           "fieldtype":     "textlist",
+                           "subtype":       "webpage",
+                           "datatype":      "array"
+                         }
+                       ]
+                     },
     "width":         { "fields":
                        [
                          {
@@ -2604,6 +2699,7 @@ HDLmModTypeInfo = {
     "textchecked":  { "type": "none",  "extraused": True,  "extrarequired": True,  "parmnumberused": True,  "longname": "checked text" },
     "title":        { "type": "none",  "extraused": False, "extrarequired": False, "parmnumberused": True,  "longname": "title" },
     "visit":        { "type": "none",  "extraused": True,  "extrarequired": False, "parmnumberused": True,  "longname": "visit" },
+    "webpage":      { "type": "none",  "extraused": False, "extrarequired": False, "parmnumberused": False, "longname": "web page" },
     "width":        { "type": "none",  "extraused": False, "extrarequired": False, "parmnumberused": True,  "longname": "width" }
 }
 

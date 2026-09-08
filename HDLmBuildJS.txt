@@ -34,7 +34,8 @@ function HDLmApplyMod(pathValueStr,
                       proxySecureDomain,
                       forceSelectStringValue,
                       logRuleMatching,
-                      readyState) {
+                      readyState,
+                      handlingARealMod) {
   /* console.log('In HDLmApplyMod', sessionIndexValue, typeof(sessionIndexValue)); */
   /* console.log(readyState); */
   /* Save a few values passed by the caller in session storage. These
@@ -98,7 +99,7 @@ function HDLmApplyMod(pathValueStr,
                         null, null, 
                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                         curMod.path, curMod.type, pathValueStr, null, null); 
-          postTrace.matcherror = matchError;
+          postTrace.matchError = matchError;
           HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
         }
         break;
@@ -117,7 +118,7 @@ function HDLmApplyMod(pathValueStr,
                        null, null, 
                        hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                        curMod.path, curMod.type, pathValueStr, null, null); 
-        postTrace.matcherror = matchError;
+        postTrace.matchError = matchError;
         HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
       }
       break;
@@ -160,7 +161,7 @@ function HDLmApplyMod(pathValueStr,
                        null, null, 
                        hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                        curMod.path, curMod.type, pathValueStr, null, null); 
-        postTrace.matcherror = matchError;
+        postTrace.matchError = matchError;
         HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
       }
       break;
@@ -235,7 +236,7 @@ function HDLmApplyMod(pathValueStr,
                        null, null, 
                        hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                        curMod.path, curMod.type, pathValueStr, null, null); 
-        postTrace.matcherror = matchError;
+        postTrace.matchError = matchError;
         HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
       }
       break;    
@@ -279,7 +280,7 @@ function HDLmApplyMod(pathValueStr,
                            hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                            curMod.path, curMod.type, pathValueStr, 
                            oldText, newText); 
-            postTrace.matcherror = 'attribute';
+            postTrace.matchError = 'attribute';
             HDLmSendUpdates(localUpdates, 'href', '1.0', postTrace);
           }
           break;
@@ -332,7 +333,7 @@ function HDLmApplyMod(pathValueStr,
               curModExtra          != null        &&
               curModExtra          != '')
             localReason = curModExtra;
-          postTrace.matcherror = 'extract';
+          postTrace.matchError = 'extract';
           HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);     
           break;
         }
@@ -385,7 +386,7 @@ function HDLmApplyMod(pathValueStr,
               curModExtra          != null        &&
               curModExtra          != '')
             localReason = curModExtra;
-          postTrace.matcherror = 'modify';
+          postTrace.matchError = 'modify';
           HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace); 
           break;
         }
@@ -433,7 +434,7 @@ function HDLmApplyMod(pathValueStr,
               curModExtra          != null        &&
               curModExtra          != '')
             localReason = curModExtra;
-          postTrace.matcherror = 'notify';
+          postTrace.matchError = 'notify';
           HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);
         }
         /* Process all of the matching nodes */
@@ -494,7 +495,7 @@ function HDLmApplyMod(pathValueStr,
                   curModExtra          != null        &&
                   curModExtra          != '')
                 localReason = curModExtra;
-              postTrace.matcherror = 'click';
+              postTrace.matchError = 'click';
               HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);
             }
           })());          
@@ -513,7 +514,7 @@ function HDLmApplyMod(pathValueStr,
                                sessionIndexValue, parametersArray, sessionIdJS, 
                                parameterNumber, lookupValue,
                                hostNameValue, divisionNameValue, siteNameValue, curMod, 
-                               pathValueStr); 
+                               pathValueStr, handlingARealMod); 
         break;
       }
       case 'changeattrs':
@@ -534,6 +535,7 @@ function HDLmApplyMod(pathValueStr,
       case 'text':
       case 'textchecked':
       case 'title': 
+      case 'webpage':
       case 'width': { 
         /* console.log(finalLookupIndex); */
         let newTexts = curMod.values;
@@ -585,7 +587,7 @@ function HDLmApplyMod(pathValueStr,
                            hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                            curMod.path, curMod.type, pathValueStr, 
                            null, null); 
-            postTrace.matcherror = matchError;
+            postTrace.matchError = matchError;
             HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
           }
           break;
@@ -679,6 +681,9 @@ function HDLmApplyMod(pathValueStr,
                    curType == 'title') {
             oldText = curNode.textContent;  
           }
+          else if (curType == 'webpage') {
+            oldText = '';
+          }
           /* Check if the current node should be skipped */
           if (curType == 'textchecked') { 
             /* Check if the acutal text matches what we are looking for */
@@ -738,7 +743,7 @@ function HDLmApplyMod(pathValueStr,
              consequence, we need to check and set the attribute in the
              parent of the current node. */
           else if (curType == 'remove' ||
-              curType == 'replace') {
+                   curType == 'replace') {
             let parentNode = curNode.parentNode;
             if (parentNode != null) {
               if (HDLmGetUpdateCount(parentNode, matchModifiedName, readyState) > 0)
@@ -767,6 +772,12 @@ function HDLmApplyMod(pathValueStr,
             /* console.log('CurType is script', readyState, curType); */
             if (readyState == 'complete')
               HDLmIncrementUpdateCount(curNode, matchModifiedName);
+          }
+          else if (curType == 'webpage') {
+            /* console.log('CurType is webpage', curType); */
+            /* console.log('Match update count is', matchUpdateCount); */
+            /* console.log('ReadyState is', readyState); */
+            HDLmIncrementUpdateCount(curNode, matchModifiedName); 
           }
           else { 
             /* console.log('Increment curType is', curType); */
@@ -886,6 +897,12 @@ function HDLmApplyMod(pathValueStr,
                    curType == 'textchecked') {
             curNode.textContent = newText;
           }
+          else if (curType == 'webpage') {
+            /* console.log('curType implementation', curType, newText); */
+            const blob = new Blob([newText], { type: 'text/html' }); 
+            const blobUrl = URL.createObjectURL(blob);
+            window.location.href = blobUrl;
+          }
           let localUpdates = new Object(); 
           HDLmSaveChange(localUpdates, sessionIndexValueUsed, 
                          sessionIndexValue, parametersArray, sessionIdJS, 
@@ -893,7 +910,7 @@ function HDLmApplyMod(pathValueStr,
                          hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                          curMod.path, curMod.type, pathValueStr, 
                          oldText, newText);
-          postTrace.matcherror = matchError;
+          postTrace.matchError = matchError;
           HDLmSendUpdates(localUpdates, curType, '1.0', postTrace);  
           break;
         }
@@ -917,7 +934,7 @@ function HDLmApplyMod(pathValueStr,
                          hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                          curMod.path, curMod.type, pathValueStr, 
                          null, null); 
-          postTrace.matcherror = matchError;
+          postTrace.matchError = matchError;
           HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
         }
       }
@@ -1119,15 +1136,6 @@ function HDLmChangeNodes(curNode, jsonText, matchUpdateCount, testFlag, sessionI
     let changesValue = changesObj[keyValue];
     switch (keyValue) {
       case 'text':
-      case 'title': { 
-        if (matchUpdateCount > 0) {
-          forceBreak = true;
-          break;
-        }
-        if (testFlag == false)
-          curNode.textContent = changesValue;
-        break;
-      }
       case 'textchecked': { 
         let actualText = curNode.textContent;
         let requiredText = changesValue[0];
@@ -1145,12 +1153,21 @@ function HDLmChangeNodes(curNode, jsonText, matchUpdateCount, testFlag, sessionI
           curNode.textContent = changesValue[1];
         break;
       }
+      case 'title': { 
+        if (matchUpdateCount > 0) {
+          forceBreak = true;
+          break;
+        }
+        if (testFlag == false)
+          curNode.textContent = changesValue;
+        break;
+      }
       case 'visit': {   
         let countHigh = HDLmHandleVisitRequest(changesValue, postTrace, testFlag, sessionIndexValueUsed,
                                                sessionIndexValue, parametersArray, sessionIdJS,
                                                parameterNumber, lookupValue,
                                                hostNameValue, divisionNameValue, siteNameValue, curMod,
-                                               pathValueStr);
+                                               pathValueStr, handlingARealMod);
         if (countHigh == true)
           forceBreak = true;
         break;
@@ -1204,7 +1221,7 @@ function HDLmCheckTextMatches(actualText, requiredText,
                      parameterNumber, lookupValue, 
                      hostNameValue, divisionNameValue, siteNameValue, curMod.name,
                      curMod.path, curMod.type, pathValueStr, actualText, requiredText); 
-      postTrace.matcherror = matchError;
+      postTrace.matchError = matchError;
       HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);
     }
     rv = false;;
@@ -2572,7 +2589,7 @@ function HDLmHandleVisitRequest(visitText, postTrace, testFlag, sessionIndexValu
                                 sessionIndexValue, parametersArray, sessionIdJS, 
                                 parameterNumber, lookupValue,
                                 hostNameValue, divisionNameValue, siteNameValue, curMod, 
-                                pathValueStr) {
+                                pathValueStr, handlingARealMod) {
   /* Assume that the count is not too high. This assumption may 
      not be correct. */
   let countHigh = false;
@@ -2603,7 +2620,10 @@ function HDLmHandleVisitRequest(visitText, postTrace, testFlag, sessionIndexValu
                  oldText, newText);
   /* Set the local reason value to something appropriate */
   let localReason = curMod.type;
-  postTrace.matcherror = 'visit';
+  if (handlingARealMod)
+    postTrace.matchError = 'Fired';
+  else  
+    postTrace.matchError = 'visit';
   HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);
   return countHigh;
 }

@@ -18,7 +18,7 @@ import time
 
 glbDebug = True
 glbInfile = HDLmDefines.getString('HDLMBUILDJSNAME') + '.txt'
-glbJavaFilePath = '../../../../../HeadlampJetty/workspace-4.33.0/ProxyServerA/src/com/headlamp/' 
+glbJavaFilePath = '../../../../../HeadlampJetty/workspace-eclipse-2024-12/ProxyServerA/src/com/headlamp/' 
 glbOutFile = HDLmDefines.getString('HDLMBUILDJSNAME') 
 glbNoMatchFile = 'HDLmNoMatch.txt'
 glbPythonWorkPath = '../../PythonApps/PythonApps/'       
@@ -675,6 +675,7 @@ docJavaApplyMods = \
     builder.addLine("    for (let i=0; i < modsArrayLength; i++) {");
     builder.addLine("      let curMod = modsArray[i];");
     builder.addLine("      try {");
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("        HDLmApplyMod(pathValueStr,");
     builder.addLine("                     curMod,");
     builder.addLine("                     sessionIdJS,"); 
@@ -690,7 +691,8 @@ docJavaApplyMods = \
       builder.addLine("                     null,"); 
     builder.addLine("                     '" + forceSelectString + "',"); 
     builder.addLine("                     " + logRuleMatchingString + ",");
-    builder.addLine("                     readyState);");
+    builder.addLine("                     readyState,");
+    builder.addLine("                     handlingARealMod);");    
     builder.addLine("      }");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("        console.log(errorObj);");
@@ -1097,6 +1099,7 @@ docJavaLate = \
     builder.addLine("  const readyState = 'unknown';");
     /* Create an object. An object is required because only objects
        can be modified. */ 
+    builder.addLine("  let handlingARealMod = false;");
     builder.addLine("  HDLmApplyMod(pathValueStr,"); 
     builder.addLine("               curMod,");  
     builder.addLine("               sessionIdJS,");
@@ -1112,7 +1115,8 @@ docJavaLate = \
       builder.addLine("               null,");
     builder.addLine("               '" + forceSelectString + "',");
     builder.addLine("               '" + logRuleMatchingString + "',");
-    builder.addLine("               readyState);");
+    builder.addLine("               readyState,");
+    builder.addLine("               handlingARealMod);");
     /* Finish the entire set of JavaScript */
     builder.addLine("</script>");
     actualJS = builder.getLinesWithSuffix("\\r\\n");

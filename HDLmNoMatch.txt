@@ -83,6 +83,9 @@ Possible variable B
 Possible variable Banner
         "        \"Change Banner\"," +
         "        \"Change Banner\"," +
+Possible variable Blob
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
 Possible variable C
     builder.addLine("    inStr = inStr.replace(/C/g,'\u0e84');");
     builder.addLine("    inStr = inStr.replace(/C/g,'\u0e84');");
@@ -148,7 +151,9 @@ Possible variable Finds
     builder.addLine("        postTrace.findtype = 'Finds';");
 Possible variable Fired
     builder.addLine("            matchError = 'Fired';");
+    builder.addLine("      postTrace.matchError = 'Fired';");
     builder.addLine("            matchError = 'Fired';");
+    builder.addLine("      postTrace.matchError = 'Fired';");
 Possible variable G
     builder.addLine("    inStr = inStr.replace(/G/g,'\u0e8d');");
     builder.addLine("    inStr = inStr.replace(/G/g,'\u0e8d');");
@@ -844,9 +849,11 @@ Possible variable U
 Possible variable URL
     builder.addLine("              let nodeURL = new URL(attributeValue);");
     builder.addLine("            let nodeURL = new URL(nodeSrc);");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
     builder.addLine("    let urlObj = new URL(urlStr);");
     builder.addLine("              let nodeURL = new URL(attributeValue);");
     builder.addLine("            let nodeURL = new URL(nodeSrc);");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
     builder.addLine("    let urlObj = new URL(urlStr);");
 Possible variable USEPROXYHOST
     builder.addLine("            if (attributeRequest.toUpperCase() == 'USEPROXYHOST') {");
@@ -981,9 +988,9 @@ Possible variable arrayEntry
         newLine += arrayEntry;
 Possible variable attribute
     builder.addLine("        case 'attribute': {");
-    builder.addLine("              postTrace.matcherror = 'attribute';");
+    builder.addLine("              postTrace.matchError = 'attribute';");
     builder.addLine("        case 'attribute': {");
-    builder.addLine("              postTrace.matcherror = 'attribute';");
+    builder.addLine("              postTrace.matchError = 'attribute';");
 Possible variable attributes
     builder.addLine("        searchObj['attributes'] = searchAttrs;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
@@ -1024,6 +1031,16 @@ Possible variable bestclass
     builder.addLine("        if (nodeAttributes.hasOwnProperty('bestclass'))");
     builder.addLine("          nodeClass = nodeAttributes['bestclass'];");
     builder.addLine("      if (nodeAttributeKey == 'bestclass')");
+Possible variable blob
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+Possible variable blobUrl
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+    builder.addLine("              window.location.href = blobUrl;");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+    builder.addLine("              window.location.href = blobUrl;");
 Possible variable boolean
     boolean         useCreateFixedJS = false;
     	boolean   fileExists = HDLmUtility.fileExists(fixedJSName);
@@ -1211,7 +1228,8 @@ Possible variable builder
     builder.addLine("                        proxySecureDomain,");
     builder.addLine("                        forceSelectStringValue,");
     builder.addLine("                        logRuleMatching,");
-    builder.addLine("                        readyState) {");
+    builder.addLine("                        readyState,");
+    builder.addLine("                        handlingARealMod) {");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoHostName\", hostNameValue);");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoDivisionName\", divisionNameValue);");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoSiteName\", siteNameValue);");
@@ -1245,7 +1263,7 @@ Possible variable builder
     builder.addLine("                          null, null,");
     builder.addLine("                          hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                          curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("          break;");
@@ -1260,7 +1278,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -1296,7 +1314,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -1344,7 +1362,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -1376,7 +1394,7 @@ Possible variable builder
     builder.addLine("                             hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                             curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                             oldText, newText);");
-    builder.addLine("              postTrace.matcherror = 'attribute';");
+    builder.addLine("              postTrace.matchError = 'attribute';");
     builder.addLine("              HDLmSendUpdates(localUpdates, 'href', '1.0', postTrace);");
     builder.addLine("            }");
     builder.addLine("            break;");
@@ -1409,7 +1427,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'extract';");
+    builder.addLine("            postTrace.matchError = 'extract';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -1449,7 +1467,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'modify';");
+    builder.addLine("            postTrace.matchError = 'modify';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -1478,7 +1496,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'notify';");
+    builder.addLine("            postTrace.matchError = 'notify';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("          for (let i = 0; i < nodeListLength; i++) {");
@@ -1520,7 +1538,7 @@ Possible variable builder
     builder.addLine("                    curModExtra          != null        &&");
     builder.addLine("                    curModExtra          != '')");
     builder.addLine("                  localReason = curModExtra;");
-    builder.addLine("                postTrace.matcherror = 'click';");
+    builder.addLine("                postTrace.matchError = 'click';");
     builder.addLine("                HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("              }");
     builder.addLine("            })());");
@@ -1534,7 +1552,7 @@ Possible variable builder
     builder.addLine("                                 sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                 parameterNumber, lookupValue,");
     builder.addLine("                                 hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                 pathValueStr);");
+    builder.addLine("                                 pathValueStr, handlingARealMod);");
     builder.addLine("          break;");
     builder.addLine("        }");
     builder.addLine("        case 'changeattrs':");
@@ -1555,6 +1573,7 @@ Possible variable builder
     builder.addLine("        case 'text':");
     builder.addLine("        case 'textchecked':");
     builder.addLine("        case 'title':");
+    builder.addLine("        case 'webpage':");
     builder.addLine("        case 'width': {");
     builder.addLine("          let newTexts = curMod.values;");
     builder.addLine("          let newCount = curMod.valuesCount;");
@@ -1587,7 +1606,7 @@ Possible variable builder
     builder.addLine("                             hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                             curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                             null, null);");
-    builder.addLine("              postTrace.matcherror = matchError;");
+    builder.addLine("              postTrace.matchError = matchError;");
     builder.addLine("              HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("            }");
     builder.addLine("            break;");
@@ -1670,6 +1689,9 @@ Possible variable builder
     builder.addLine("                     curType == 'title') {");
     builder.addLine("              oldText = curNode.textContent;");
     builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              oldText = '';");
+    builder.addLine("            }");
     builder.addLine("            if (curType == 'textchecked') {");
     builder.addLine("              let textMatch = HDLmCheckTextMatches(oldText, curModExtra,");
     builder.addLine("                                                   matchError, postTrace, postRuleTracing,");
@@ -1704,7 +1726,7 @@ Possible variable builder
     builder.addLine("                  break;");
     builder.addLine("            }");
     builder.addLine("            else if (curType == 'remove' ||");
-    builder.addLine("                curType == 'replace') {");
+    builder.addLine("                     curType == 'replace') {");
     builder.addLine("              let parentNode = curNode.parentNode;");
     builder.addLine("              if (parentNode != null) {");
     builder.addLine("                if (HDLmGetUpdateCount(parentNode, matchModifiedName, readyState) > 0)");
@@ -1727,6 +1749,9 @@ Possible variable builder
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("              if (readyState == 'complete')");
     builder.addLine("                HDLmIncrementUpdateCount(curNode, matchModifiedName);");
+    builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              HDLmIncrementUpdateCount(curNode, matchModifiedName);");
     builder.addLine("            }");
     builder.addLine("            else {");
     builder.addLine("              HDLmIncrementUpdateCount(curNode, matchModifiedName);");
@@ -1837,6 +1862,11 @@ Possible variable builder
     builder.addLine("                     curType == 'textchecked') {");
     builder.addLine("              curNode.textContent = newText;");
     builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+    builder.addLine("              window.location.href = blobUrl;");
+    builder.addLine("            }");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("            HDLmSaveChange(localUpdates, sessionIndexValueUsed,");
     builder.addLine("                           sessionIndexValue, parametersArray, sessionIdJS,");
@@ -1844,7 +1874,7 @@ Possible variable builder
     builder.addLine("                           hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                           curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                           oldText, newText);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, curType, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -1867,7 +1897,7 @@ Possible variable builder
     builder.addLine("                           hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                           curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                           null, null);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("        }");
@@ -1998,15 +2028,6 @@ Possible variable builder
     builder.addLine("      let changesValue = changesObj[keyValue];");
     builder.addLine("      switch (keyValue) {");
     builder.addLine("        case 'text':");
-    builder.addLine("        case 'title': {");
-    builder.addLine("          if (matchUpdateCount > 0) {");
-    builder.addLine("            forceBreak = true;");
-    builder.addLine("            break;");
-    builder.addLine("          }");
-    builder.addLine("          if (testFlag == false)");
-    builder.addLine("            curNode.textContent = changesValue;");
-    builder.addLine("          break;");
-    builder.addLine("        }");
     builder.addLine("        case 'textchecked': {");
     builder.addLine("          let actualText = curNode.textContent;");
     builder.addLine("          let requiredText = changesValue[0];");
@@ -2024,12 +2045,21 @@ Possible variable builder
     builder.addLine("            curNode.textContent = changesValue[1];");
     builder.addLine("          break;");
     builder.addLine("        }");
+    builder.addLine("        case 'title': {");
+    builder.addLine("          if (matchUpdateCount > 0) {");
+    builder.addLine("            forceBreak = true;");
+    builder.addLine("            break;");
+    builder.addLine("          }");
+    builder.addLine("          if (testFlag == false)");
+    builder.addLine("            curNode.textContent = changesValue;");
+    builder.addLine("          break;");
+    builder.addLine("        }");
     builder.addLine("        case 'visit': {");
     builder.addLine("          let countHigh = HDLmHandleVisitRequest(changesValue, postTrace, testFlag, sessionIndexValueUsed,");
     builder.addLine("                                                 sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                                 parameterNumber, lookupValue,");
     builder.addLine("                                                 hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                                 pathValueStr);");
+    builder.addLine("                                                 pathValueStr, handlingARealMod);");
     builder.addLine("          if (countHigh == true)");
     builder.addLine("            forceBreak = true;");
     builder.addLine("          break;");
@@ -2076,7 +2106,7 @@ Possible variable builder
     builder.addLine("                       parameterNumber, lookupValue,");
     builder.addLine("                       hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                       curMod.path, curMod.type, pathValueStr, actualText, requiredText);");
-    builder.addLine("        postTrace.matcherror = matchError;");
+    builder.addLine("        postTrace.matchError = matchError;");
     builder.addLine("        HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("      }");
     builder.addLine("      rv = false;;");
@@ -3016,7 +3046,7 @@ Possible variable builder
     builder.addLine("                                  sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                  parameterNumber, lookupValue,");
     builder.addLine("                                  hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                  pathValueStr) {");
+    builder.addLine("                                  pathValueStr, handlingARealMod) {");
     builder.addLine("    let countHigh = false;");
     builder.addLine("    let updateName = 'HDLmUpdateCount' + curMod.name;");
     builder.addLine("    if (isNaN(window[updateName]))");
@@ -3041,7 +3071,10 @@ Possible variable builder
     builder.addLine("                   curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                   oldText, newText);");
     builder.addLine("    let localReason = curMod.type;");
-    builder.addLine("    postTrace.matcherror = 'visit';");
+    builder.addLine("    if (handlingARealMod)");
+    builder.addLine("      postTrace.matchError = 'Fired';");
+    builder.addLine("    else");
+    builder.addLine("      postTrace.matchError = 'visit';");
     builder.addLine("    HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("    return countHigh;");
     builder.addLine("  }");
@@ -3297,6 +3330,7 @@ Possible variable builder
     builder.addLine("    for (let i=0; i < modsArrayLength; i++) {");
     builder.addLine("      let curMod = modsArray[i];");
     builder.addLine("      try {");
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("        HDLmApplyMod(pathValueStr,");
     builder.addLine("                     curMod,");
     builder.addLine("                     sessionIdJS,"); 
@@ -3310,7 +3344,8 @@ Possible variable builder
       builder.addLine("                     null,"); 
     builder.addLine("                     '" + forceSelectString + "',"); 
     builder.addLine("                     " + logRuleMatchingString + ",");
-    builder.addLine("                     readyState);");
+    builder.addLine("                     readyState,");
+    builder.addLine("                     handlingARealMod);");    
     builder.addLine("      }");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("        console.log(errorObj);");
@@ -3469,6 +3504,7 @@ Possible variable builder
     builder.addLine("  const sessionIdJS = '" + sessionIdJava + "';");
     builder.addLine("  const parametersArray = HDLmGetParametersArray()");
     builder.addLine("  const readyState = 'unknown';");
+    builder.addLine("  let handlingARealMod = false;");
     builder.addLine("  HDLmApplyMod(pathValueStr,"); 
     builder.addLine("               curMod,");  
     builder.addLine("               sessionIdJS,");
@@ -3482,7 +3518,8 @@ Possible variable builder
       builder.addLine("               null,");
     builder.addLine("               '" + forceSelectString + "',");
     builder.addLine("               '" + logRuleMatchingString + "',");
-    builder.addLine("               readyState);");
+    builder.addLine("               readyState,");
+    builder.addLine("               handlingARealMod);");
     builder.addLine("</script>");
     actualJS = builder.getLinesWithSuffix("\r\n");
     HDLmBuildLines  builder;
@@ -3519,7 +3556,8 @@ Possible variable builder
     builder.addLine("                        proxySecureDomain,");
     builder.addLine("                        forceSelectStringValue,");
     builder.addLine("                        logRuleMatching,");
-    builder.addLine("                        readyState) {");
+    builder.addLine("                        readyState,");
+    builder.addLine("                        handlingARealMod) {");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoHostName\", hostNameValue);");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoDivisionName\", divisionNameValue);");
     builder.addLine("    sessionStorage.setItem(\"HDLmSessionRuleInfoSiteName\", siteNameValue);");
@@ -3553,7 +3591,7 @@ Possible variable builder
     builder.addLine("                          null, null,");
     builder.addLine("                          hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                          curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("          break;");
@@ -3568,7 +3606,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -3604,7 +3642,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -3652,7 +3690,7 @@ Possible variable builder
     builder.addLine("                         null, null,");
     builder.addLine("                         hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                         curMod.path, curMod.type, pathValueStr, null, null);");
-    builder.addLine("          postTrace.matcherror = matchError;");
+    builder.addLine("          postTrace.matchError = matchError;");
     builder.addLine("          HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("        }");
     builder.addLine("        break;");
@@ -3684,7 +3722,7 @@ Possible variable builder
     builder.addLine("                             hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                             curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                             oldText, newText);");
-    builder.addLine("              postTrace.matcherror = 'attribute';");
+    builder.addLine("              postTrace.matchError = 'attribute';");
     builder.addLine("              HDLmSendUpdates(localUpdates, 'href', '1.0', postTrace);");
     builder.addLine("            }");
     builder.addLine("            break;");
@@ -3717,7 +3755,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'extract';");
+    builder.addLine("            postTrace.matchError = 'extract';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -3757,7 +3795,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'modify';");
+    builder.addLine("            postTrace.matchError = 'modify';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -3786,7 +3824,7 @@ Possible variable builder
     builder.addLine("                curModExtra          != null        &&");
     builder.addLine("                curModExtra          != '')");
     builder.addLine("              localReason = curModExtra;");
-    builder.addLine("            postTrace.matcherror = 'notify';");
+    builder.addLine("            postTrace.matchError = 'notify';");
     builder.addLine("            HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("          for (let i = 0; i < nodeListLength; i++) {");
@@ -3828,7 +3866,7 @@ Possible variable builder
     builder.addLine("                    curModExtra          != null        &&");
     builder.addLine("                    curModExtra          != '')");
     builder.addLine("                  localReason = curModExtra;");
-    builder.addLine("                postTrace.matcherror = 'click';");
+    builder.addLine("                postTrace.matchError = 'click';");
     builder.addLine("                HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("              }");
     builder.addLine("            })());");
@@ -3842,7 +3880,7 @@ Possible variable builder
     builder.addLine("                                 sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                 parameterNumber, lookupValue,");
     builder.addLine("                                 hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                 pathValueStr);");
+    builder.addLine("                                 pathValueStr, handlingARealMod);");
     builder.addLine("          break;");
     builder.addLine("        }");
     builder.addLine("        case 'changeattrs':");
@@ -3863,6 +3901,7 @@ Possible variable builder
     builder.addLine("        case 'text':");
     builder.addLine("        case 'textchecked':");
     builder.addLine("        case 'title':");
+    builder.addLine("        case 'webpage':");
     builder.addLine("        case 'width': {");
     builder.addLine("          let newTexts = curMod.values;");
     builder.addLine("          let newCount = curMod.valuesCount;");
@@ -3895,7 +3934,7 @@ Possible variable builder
     builder.addLine("                             hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                             curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                             null, null);");
-    builder.addLine("              postTrace.matcherror = matchError;");
+    builder.addLine("              postTrace.matchError = matchError;");
     builder.addLine("              HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("            }");
     builder.addLine("            break;");
@@ -3978,6 +4017,9 @@ Possible variable builder
     builder.addLine("                     curType == 'title') {");
     builder.addLine("              oldText = curNode.textContent;");
     builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              oldText = '';");
+    builder.addLine("            }");
     builder.addLine("            if (curType == 'textchecked') {");
     builder.addLine("              let textMatch = HDLmCheckTextMatches(oldText, curModExtra,");
     builder.addLine("                                                   matchError, postTrace, postRuleTracing,");
@@ -4012,7 +4054,7 @@ Possible variable builder
     builder.addLine("                  break;");
     builder.addLine("            }");
     builder.addLine("            else if (curType == 'remove' ||");
-    builder.addLine("                curType == 'replace') {");
+    builder.addLine("                     curType == 'replace') {");
     builder.addLine("              let parentNode = curNode.parentNode;");
     builder.addLine("              if (parentNode != null) {");
     builder.addLine("                if (HDLmGetUpdateCount(parentNode, matchModifiedName, readyState) > 0)");
@@ -4035,6 +4077,9 @@ Possible variable builder
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("              if (readyState == 'complete')");
     builder.addLine("                HDLmIncrementUpdateCount(curNode, matchModifiedName);");
+    builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              HDLmIncrementUpdateCount(curNode, matchModifiedName);");
     builder.addLine("            }");
     builder.addLine("            else {");
     builder.addLine("              HDLmIncrementUpdateCount(curNode, matchModifiedName);");
@@ -4145,6 +4190,11 @@ Possible variable builder
     builder.addLine("                     curType == 'textchecked') {");
     builder.addLine("              curNode.textContent = newText;");
     builder.addLine("            }");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
+    builder.addLine("              window.location.href = blobUrl;");
+    builder.addLine("            }");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("            HDLmSaveChange(localUpdates, sessionIndexValueUsed,");
     builder.addLine("                           sessionIndexValue, parametersArray, sessionIdJS,");
@@ -4152,7 +4202,7 @@ Possible variable builder
     builder.addLine("                           hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                           curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                           oldText, newText);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, curType, '1.0', postTrace);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -4175,7 +4225,7 @@ Possible variable builder
     builder.addLine("                           hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                           curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                           null, null);");
-    builder.addLine("            postTrace.matcherror = matchError;");
+    builder.addLine("            postTrace.matchError = matchError;");
     builder.addLine("            HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("          }");
     builder.addLine("        }");
@@ -4306,15 +4356,6 @@ Possible variable builder
     builder.addLine("      let changesValue = changesObj[keyValue];");
     builder.addLine("      switch (keyValue) {");
     builder.addLine("        case 'text':");
-    builder.addLine("        case 'title': {");
-    builder.addLine("          if (matchUpdateCount > 0) {");
-    builder.addLine("            forceBreak = true;");
-    builder.addLine("            break;");
-    builder.addLine("          }");
-    builder.addLine("          if (testFlag == false)");
-    builder.addLine("            curNode.textContent = changesValue;");
-    builder.addLine("          break;");
-    builder.addLine("        }");
     builder.addLine("        case 'textchecked': {");
     builder.addLine("          let actualText = curNode.textContent;");
     builder.addLine("          let requiredText = changesValue[0];");
@@ -4332,12 +4373,21 @@ Possible variable builder
     builder.addLine("            curNode.textContent = changesValue[1];");
     builder.addLine("          break;");
     builder.addLine("        }");
+    builder.addLine("        case 'title': {");
+    builder.addLine("          if (matchUpdateCount > 0) {");
+    builder.addLine("            forceBreak = true;");
+    builder.addLine("            break;");
+    builder.addLine("          }");
+    builder.addLine("          if (testFlag == false)");
+    builder.addLine("            curNode.textContent = changesValue;");
+    builder.addLine("          break;");
+    builder.addLine("        }");
     builder.addLine("        case 'visit': {");
     builder.addLine("          let countHigh = HDLmHandleVisitRequest(changesValue, postTrace, testFlag, sessionIndexValueUsed,");
     builder.addLine("                                                 sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                                 parameterNumber, lookupValue,");
     builder.addLine("                                                 hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                                 pathValueStr);");
+    builder.addLine("                                                 pathValueStr, handlingARealMod);");
     builder.addLine("          if (countHigh == true)");
     builder.addLine("            forceBreak = true;");
     builder.addLine("          break;");
@@ -4384,7 +4434,7 @@ Possible variable builder
     builder.addLine("                       parameterNumber, lookupValue,");
     builder.addLine("                       hostNameValue, divisionNameValue, siteNameValue, curMod.name,");
     builder.addLine("                       curMod.path, curMod.type, pathValueStr, actualText, requiredText);");
-    builder.addLine("        postTrace.matcherror = matchError;");
+    builder.addLine("        postTrace.matchError = matchError;");
     builder.addLine("        HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
     builder.addLine("      }");
     builder.addLine("      rv = false;;");
@@ -5324,7 +5374,7 @@ Possible variable builder
     builder.addLine("                                  sessionIndexValue, parametersArray, sessionIdJS,");
     builder.addLine("                                  parameterNumber, lookupValue,");
     builder.addLine("                                  hostNameValue, divisionNameValue, siteNameValue, curMod,");
-    builder.addLine("                                  pathValueStr) {");
+    builder.addLine("                                  pathValueStr, handlingARealMod) {");
     builder.addLine("    let countHigh = false;");
     builder.addLine("    let updateName = 'HDLmUpdateCount' + curMod.name;");
     builder.addLine("    if (isNaN(window[updateName]))");
@@ -5349,7 +5399,10 @@ Possible variable builder
     builder.addLine("                   curMod.path, curMod.type, pathValueStr,");
     builder.addLine("                   oldText, newText);");
     builder.addLine("    let localReason = curMod.type;");
-    builder.addLine("    postTrace.matcherror = 'visit';");
+    builder.addLine("    if (handlingARealMod)");
+    builder.addLine("      postTrace.matchError = 'Fired';");
+    builder.addLine("    else");
+    builder.addLine("      postTrace.matchError = 'visit';");
     builder.addLine("    HDLmSendUpdates(localUpdates, localReason, '1.0', postTrace);");
     builder.addLine("    return countHigh;");
     builder.addLine("  }");
@@ -5605,6 +5658,7 @@ Possible variable builder
     builder.addLine("    for (let i=0; i < modsArrayLength; i++) {");
     builder.addLine("      let curMod = modsArray[i];");
     builder.addLine("      try {");
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("        HDLmApplyMod(pathValueStr,");
     builder.addLine("                     curMod,");
     builder.addLine("                     sessionIdJS,"); 
@@ -5618,7 +5672,8 @@ Possible variable builder
       builder.addLine("                     null,"); 
     builder.addLine("                     '" + forceSelectString + "',"); 
     builder.addLine("                     " + logRuleMatchingString + ",");
-    builder.addLine("                     readyState);");
+    builder.addLine("                     readyState,");
+    builder.addLine("                     handlingARealMod);");    
     builder.addLine("      }");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("        console.log(errorObj);");
@@ -5777,6 +5832,7 @@ Possible variable builder
     builder.addLine("  const sessionIdJS = '" + sessionIdJava + "';");
     builder.addLine("  const parametersArray = HDLmGetParametersArray()");
     builder.addLine("  const readyState = 'unknown';");
+    builder.addLine("  let handlingARealMod = false;");
     builder.addLine("  HDLmApplyMod(pathValueStr,"); 
     builder.addLine("               curMod,");  
     builder.addLine("               sessionIdJS,");
@@ -5790,7 +5846,8 @@ Possible variable builder
       builder.addLine("               null,");
     builder.addLine("               '" + forceSelectString + "',");
     builder.addLine("               '" + logRuleMatchingString + "',");
-    builder.addLine("               readyState);");
+    builder.addLine("               readyState,");
+    builder.addLine("               handlingARealMod);");
     builder.addLine("</script>");
     actualJS = builder.getLinesWithSuffix("\r\n");
 Possible variable case
@@ -5817,10 +5874,11 @@ Possible variable case
     builder.addLine("        case 'text':");
     builder.addLine("        case 'textchecked':");
     builder.addLine("        case 'title':");
+    builder.addLine("        case 'webpage':");
     builder.addLine("        case 'width': {");
     builder.addLine("        case 'text':");
-    builder.addLine("        case 'title': {");
     builder.addLine("        case 'textchecked': {");
+    builder.addLine("        case 'title': {");
     builder.addLine("        case 'visit': {");
     builder.addLine("      case 'tag': {");
     builder.addLine("      case 'id': {");
@@ -5851,10 +5909,11 @@ Possible variable case
     builder.addLine("        case 'text':");
     builder.addLine("        case 'textchecked':");
     builder.addLine("        case 'title':");
+    builder.addLine("        case 'webpage':");
     builder.addLine("        case 'width': {");
     builder.addLine("        case 'text':");
-    builder.addLine("        case 'title': {");
     builder.addLine("        case 'textchecked': {");
+    builder.addLine("        case 'title': {");
     builder.addLine("        case 'visit': {");
     builder.addLine("      case 'tag': {");
     builder.addLine("      case 'id': {");
@@ -5952,9 +6011,9 @@ Possible variable class
     class getIndexJsonArrayLocal {
 Possible variable click
     builder.addLine("            curNode.addEventListener('click', (function() {");
-    builder.addLine("                postTrace.matcherror = 'click';");
+    builder.addLine("                postTrace.matchError = 'click';");
     builder.addLine("            curNode.addEventListener('click', (function() {");
-    builder.addLine("                postTrace.matcherror = 'click';");
+    builder.addLine("                postTrace.matchError = 'click';");
 Possible variable color
     builder.addLine("                          'fontcolor':'color',");
                                       "'background-color: yellow');");
@@ -6014,6 +6073,8 @@ Possible variable console
     builder.addLine("    console.log(errorStr);");
 Possible variable const
     builder.addLine("      const fontNames = {");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
     builder.addLine("    for (const keyValue in changesObj) {");
     builder.addLine("    const elementClasses = elementNodeReference.classList;");
     builder.addLine("    const modsArray = [");
@@ -6026,6 +6087,8 @@ Possible variable const
     builder.addLine("  const parametersArray = HDLmGetParametersArray()");
     builder.addLine("  const readyState = 'unknown';");
     builder.addLine("      const fontNames = {");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blobUrl = URL.createObjectURL(blob);");
     builder.addLine("    for (const keyValue in changesObj) {");
     builder.addLine("    const elementClasses = elementNodeReference.classList;");
     builder.addLine("    const modsArray = [");
@@ -6383,11 +6446,13 @@ Possible variable else
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("            else if (curType == 'style') {");
     builder.addLine("            else if (curType == 'text'        ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            else if (curType == 'image') {");
     builder.addLine("            else if (curType == 'remove' ||");
     builder.addLine("            else if (curType == 'textchecked') {");
     builder.addLine("            else {");
     builder.addLine("            else if (curType == 'script') {");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            else {");
     builder.addLine("            else if (curType == 'changenodes') {");
     builder.addLine("            else if (curType == 'fontcolor'   ||");
@@ -6403,6 +6468,7 @@ Possible variable else
     builder.addLine("                else {");
     builder.addLine("              else {");
     builder.addLine("            else if (curType == 'title' ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("      else");
     builder.addLine("          else  {");
     builder.addLine("    else");
@@ -6426,6 +6492,7 @@ Possible variable else
     builder.addLine("          else");
     builder.addLine("        else {");
     builder.addLine("      else {");
+    builder.addLine("    else");
     builder.addLine("    else");
     builder.addLine("    else if (searchValue.length > 0 && searchValue.charAt(0) == '{') {");
     builder.addLine("    else {");
@@ -6512,11 +6579,13 @@ Possible variable else
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("            else if (curType == 'style') {");
     builder.addLine("            else if (curType == 'text'        ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            else if (curType == 'image') {");
     builder.addLine("            else if (curType == 'remove' ||");
     builder.addLine("            else if (curType == 'textchecked') {");
     builder.addLine("            else {");
     builder.addLine("            else if (curType == 'script') {");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            else {");
     builder.addLine("            else if (curType == 'changenodes') {");
     builder.addLine("            else if (curType == 'fontcolor'   ||");
@@ -6532,6 +6601,7 @@ Possible variable else
     builder.addLine("                else {");
     builder.addLine("              else {");
     builder.addLine("            else if (curType == 'title' ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("      else");
     builder.addLine("          else  {");
     builder.addLine("    else");
@@ -6555,6 +6625,7 @@ Possible variable else
     builder.addLine("          else");
     builder.addLine("        else {");
     builder.addLine("      else {");
+    builder.addLine("    else");
     builder.addLine("    else");
     builder.addLine("    else if (searchValue.length > 0 && searchValue.charAt(0) == '{') {");
     builder.addLine("    else {");
@@ -6687,11 +6758,11 @@ Possible variable expected
 Possible variable extract
     builder.addLine("        case 'extract': {");
     builder.addLine("            let localReason = 'extract';");
-    builder.addLine("            postTrace.matcherror = 'extract';");
+    builder.addLine("            postTrace.matchError = 'extract';");
     builder.addLine("          case 'extract': {");
     builder.addLine("        case 'extract': {");
     builder.addLine("            let localReason = 'extract';");
-    builder.addLine("            postTrace.matcherror = 'extract';");
+    builder.addLine("            postTrace.matchError = 'extract';");
     builder.addLine("          case 'extract': {");
 Possible variable failure
     builder.addLine("            HDLmSendUpdates(localUpdates, 'failure', '1.0', postTrace);");
@@ -6726,8 +6797,8 @@ Possible variable false
     builder.addLine("      if (matchFound === false) {");
     builder.addLine("      if (newIntArray.includes(i) == false)");
     builder.addLine("    let forceBreak = false;");
-    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (changesMatch && testFlag == false)");
+    builder.addLine("          if (testFlag == false)");
     builder.addLine("            if (testFlag == false)");
     builder.addLine("            if (testFlag == false)");
     builder.addLine("      rv = false;;");
@@ -6760,6 +6831,7 @@ Possible variable false
       			HDLmAssert.HDLmAssertAction(false, "JSON element is not a JSON primitive value");
         			HDLmAssert.HDLmAssertAction(false, "JSON element is not a JSON primitive value");
     builder.addLine("    let forceReadyState = false;");
+    builder.addLine("  let handlingARealMod = false;");
     boolean         useCreateFixedJS = false;
     builder.addLine("    let postRuleTracing = false;");
     builder.addLine("    let matchFound = false;");
@@ -6777,8 +6849,8 @@ Possible variable false
     builder.addLine("      if (matchFound === false) {");
     builder.addLine("      if (newIntArray.includes(i) == false)");
     builder.addLine("    let forceBreak = false;");
-    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (changesMatch && testFlag == false)");
+    builder.addLine("          if (testFlag == false)");
     builder.addLine("            if (testFlag == false)");
     builder.addLine("            if (testFlag == false)");
     builder.addLine("      rv = false;;");
@@ -6811,6 +6883,7 @@ Possible variable false
       			HDLmAssert.HDLmAssertAction(false, "JSON element is not a JSON primitive value");
         			HDLmAssert.HDLmAssertAction(false, "JSON element is not a JSON primitive value");
     builder.addLine("    let forceReadyState = false;");
+    builder.addLine("  let handlingARealMod = false;");
 Possible variable family
     builder.addLine("                          'fontfamily':'font-family',");
     builder.addLine("                          'fontfamily':'font-family',");
@@ -7297,6 +7370,25 @@ Possible variable grandparent
 Possible variable grayscale
                                       "'filter: grayscale(100%)');");  
                                       "'filter: grayscale(100%)');");  
+Possible variable handlingARealMod
+    builder.addLine("                        handlingARealMod) {");
+    builder.addLine("                                 pathValueStr, handlingARealMod);");
+    builder.addLine("                                                 pathValueStr, handlingARealMod);");
+    builder.addLine("                                  pathValueStr, handlingARealMod) {");
+    builder.addLine("    if (handlingARealMod)");
+    builder.addLine("        let handlingARealMod = true;");
+    builder.addLine("                     handlingARealMod);");    
+    builder.addLine("  let handlingARealMod = false;");
+    builder.addLine("               handlingARealMod);");
+    builder.addLine("                        handlingARealMod) {");
+    builder.addLine("                                 pathValueStr, handlingARealMod);");
+    builder.addLine("                                                 pathValueStr, handlingARealMod);");
+    builder.addLine("                                  pathValueStr, handlingARealMod) {");
+    builder.addLine("    if (handlingARealMod)");
+    builder.addLine("        let handlingARealMod = true;");
+    builder.addLine("                     handlingARealMod);");    
+    builder.addLine("  let handlingARealMod = false;");
+    builder.addLine("               handlingARealMod);");
 Possible variable hash
     builder.addLine("              errorText = `Node identifier - key (perceptual hash) actual (${nodeActualPHash}) expected (${nodeAttributesPHashValue})`;");
     builder.addLine("              errorText = `Node identifier - key (perceptual hash) comparison value (${nodeAttributesPHashSimilarity})`;");
@@ -7359,6 +7451,9 @@ Possible variable href
     builder.addLine("        if (nodeAttributeKey == 'href' &&");
     builder.addLine("              HDLmSendUpdates(localUpdates, 'href', '1.0', postTrace);");
     builder.addLine("        if (nodeAttributeKey == 'href' &&");
+Possible variable html
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
 Possible variable http
     builder.addLine("                if (oldText.startsWith('http'))");
     builder.addLine("                else if (newData.startsWith('http')) {");
@@ -7777,6 +7872,7 @@ Possible variable if
     builder.addLine("                if (curValue != '') {");
     builder.addLine("                  if (oldText != '')");
     builder.addLine("            else if (curType == 'text'        ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            if (curType == 'textchecked') {");
     builder.addLine("              if (!textMatch) {");
     builder.addLine("            if (curType == 'changenodes') {");
@@ -7794,6 +7890,7 @@ Possible variable if
     builder.addLine("            if (curType == 'remove' ||");
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("              if (readyState == 'complete')");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            if (curType == 'changeattrs') {");
     builder.addLine("              if (newText.trim() != '')");
     builder.addLine("            else if (curType == 'changenodes') {");
@@ -7821,6 +7918,7 @@ Possible variable if
     builder.addLine("                if (1 == 2) {");
     builder.addLine("                  if (newValue == 'none')");
     builder.addLine("            else if (curType == 'title' ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("      if (matchFound === false) {");
     builder.addLine("        if (matchError === '') {");
     builder.addLine("          if (postRuleTracing == true) {");
@@ -7842,10 +7940,10 @@ Possible variable if
     builder.addLine("      if (newIntArray.includes(i) == false)");
     builder.addLine("    if ((typeof(newValue) == 'number') &&");
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
-    builder.addLine("          if (matchUpdateCount > 0) {");
-    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (matchUpdateCount > 1) {");
     builder.addLine("          if (changesMatch && testFlag == false)");
+    builder.addLine("          if (matchUpdateCount > 0) {");
+    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (countHigh == true)");
     builder.addLine("          if (matchUpdateCount > 0) {");
     builder.addLine("          if (changesValue == null) {");
@@ -8021,6 +8119,7 @@ Possible variable if
     builder.addLine("      if (window[updateName] > 0)");
     builder.addLine("    if (countHigh || testFlag)");
     builder.addLine("    if ((typeof visitText) != 'undefined' &&");
+    builder.addLine("    if (handlingARealMod)");
     builder.addLine("    if (curNode.hasAttribute(attributeName) == false) {");
     builder.addLine("    if (searchAttrs.hasOwnProperty('innertext')) {");
     builder.addLine("      if (searchIndex >= 0) {");
@@ -8207,6 +8306,7 @@ Possible variable if
     builder.addLine("                if (curValue != '') {");
     builder.addLine("                  if (oldText != '')");
     builder.addLine("            else if (curType == 'text'        ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            if (curType == 'textchecked') {");
     builder.addLine("              if (!textMatch) {");
     builder.addLine("            if (curType == 'changenodes') {");
@@ -8224,6 +8324,7 @@ Possible variable if
     builder.addLine("            if (curType == 'remove' ||");
     builder.addLine("            else if (curType == 'script') {");
     builder.addLine("              if (readyState == 'complete')");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("            if (curType == 'changeattrs') {");
     builder.addLine("              if (newText.trim() != '')");
     builder.addLine("            else if (curType == 'changenodes') {");
@@ -8251,6 +8352,7 @@ Possible variable if
     builder.addLine("                if (1 == 2) {");
     builder.addLine("                  if (newValue == 'none')");
     builder.addLine("            else if (curType == 'title' ||");
+    builder.addLine("            else if (curType == 'webpage') {");
     builder.addLine("      if (matchFound === false) {");
     builder.addLine("        if (matchError === '') {");
     builder.addLine("          if (postRuleTracing == true) {");
@@ -8272,10 +8374,10 @@ Possible variable if
     builder.addLine("      if (newIntArray.includes(i) == false)");
     builder.addLine("    if ((typeof(newValue) == 'number') &&");
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
-    builder.addLine("          if (matchUpdateCount > 0) {");
-    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (matchUpdateCount > 1) {");
     builder.addLine("          if (changesMatch && testFlag == false)");
+    builder.addLine("          if (matchUpdateCount > 0) {");
+    builder.addLine("          if (testFlag == false)");
     builder.addLine("          if (countHigh == true)");
     builder.addLine("          if (matchUpdateCount > 0) {");
     builder.addLine("          if (changesValue == null) {");
@@ -8451,6 +8553,7 @@ Possible variable if
     builder.addLine("      if (window[updateName] > 0)");
     builder.addLine("    if (countHigh || testFlag)");
     builder.addLine("    if ((typeof visitText) != 'undefined' &&");
+    builder.addLine("    if (handlingARealMod)");
     builder.addLine("    if (curNode.hasAttribute(attributeName) == false) {");
     builder.addLine("    if (searchAttrs.hasOwnProperty('innertext')) {");
     builder.addLine("      if (searchIndex >= 0) {");
@@ -9186,6 +9289,7 @@ Possible variable let
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
     builder.addLine("    for (let i=0; i < modsArrayLength; i++) {");
     builder.addLine("      let curMod = modsArray[i];");
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("        let errorStr = HDLmErrorToString(errorObj);");
     builder.addLine("        let nameStr = curMod.name;");
     builder.addLine("        let siteNameStr = '" + siteName + "';");
@@ -9228,6 +9332,7 @@ Possible variable let
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
     builder.addLine("  let curMod = {};");
+    builder.addLine("  let handlingARealMod = false;");
     builder.addLine("  let HDLmNodeIdenTracing = {");
     builder.addLine("    let nodeIdenTracing = HDLmNodeIdenTracing.off;");
     builder.addLine("    let postRuleTracing = false;");
@@ -9573,6 +9678,7 @@ Possible variable let
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
     builder.addLine("    for (let i=0; i < modsArrayLength; i++) {");
     builder.addLine("      let curMod = modsArray[i];");
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("        let errorStr = HDLmErrorToString(errorObj);");
     builder.addLine("        let nameStr = curMod.name;");
     builder.addLine("        let siteNameStr = '" + siteName + "';");
@@ -9615,6 +9721,7 @@ Possible variable let
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
     builder.addLine("  let pathValueStr = document.location.pathname;");     
     builder.addLine("  let curMod = {};");
+    builder.addLine("  let handlingARealMod = false;");
 Possible variable link
     builder.addLine("  function HDLmGetJsonForLink(link, hostName, pathName, sessionId) {");
     builder.addLine("    let rv = '{\"link\":\"' + link + '\"' + ',\"hostName\":\"' + hostName + '\"' + ',\"pathName\":\"' + pathName + '\"';");
@@ -9695,10 +9802,10 @@ Possible variable modification
 Possible variable modify
     builder.addLine("        case 'modify': {");
     builder.addLine("            let localReason = 'modify';");
-    builder.addLine("            postTrace.matcherror = 'modify';");
+    builder.addLine("            postTrace.matchError = 'modify';");
     builder.addLine("        case 'modify': {");
     builder.addLine("            let localReason = 'modify';");
-    builder.addLine("            postTrace.matcherror = 'modify';");
+    builder.addLine("            postTrace.matchError = 'modify';");
 Possible variable mods
                                     final ArrayList<HDLmMod> mods, 
 		if (mods == null) {
@@ -9768,6 +9875,7 @@ Possible variable new
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("                let localUpdates = new Object();");
     builder.addLine("              let localUpdates = new Object();");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("        let localUpdates = new Object();");
@@ -9808,6 +9916,7 @@ Possible variable new
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("                let localUpdates = new Object();");
     builder.addLine("              let localUpdates = new Object();");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("            let localUpdates = new Object();");
     builder.addLine("        let localUpdates = new Object();");
@@ -9931,12 +10040,12 @@ Possible variable not
 Possible variable notify
     builder.addLine("        case 'notify': {");
     builder.addLine("            let localReason = 'notify';");
-    builder.addLine("            postTrace.matcherror = 'notify';");
+    builder.addLine("            postTrace.matchError = 'notify';");
     builder.addLine("                let localReason = 'notify';");
     builder.addLine("          case 'notify': {");
     builder.addLine("        case 'notify': {");
     builder.addLine("            let localReason = 'notify';");
-    builder.addLine("            postTrace.matcherror = 'notify';");
+    builder.addLine("            postTrace.matchError = 'notify';");
     builder.addLine("                let localReason = 'notify';");
     builder.addLine("          case 'notify': {");
 Possible variable novalue
@@ -10467,12 +10576,12 @@ Possible variable repeat
 Possible variable replace
     builder.addLine("        case 'replace':");
     builder.addLine("            else if (curType == 'replace') {");
-    builder.addLine("                curType == 'replace') {");
+    builder.addLine("                     curType == 'replace') {");
     builder.addLine("                curType == 'replace') {");
     builder.addLine("            else if (curType == 'replace') {");
     builder.addLine("        case 'replace':");
     builder.addLine("            else if (curType == 'replace') {");
-    builder.addLine("                curType == 'replace') {");
+    builder.addLine("                     curType == 'replace') {");
     builder.addLine("                curType == 'replace') {");
     builder.addLine("            else if (curType == 'replace') {");
 Possible variable return
@@ -11035,12 +11144,14 @@ Possible variable text
     builder.addLine("            else if (curType == 'text'        ||");
     builder.addLine("                curNode.style.setProperty('text-align', 'center');");
     builder.addLine("                     curType == 'text'  ||");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("        case 'text':");
     builder.addLine("    styleVar.type = 'text/css';");
     builder.addLine("        case 'text':");
     builder.addLine("            else if (curType == 'text'        ||");
     builder.addLine("                curNode.style.setProperty('text-align', 'center');");
     builder.addLine("                     curType == 'text'  ||");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("        case 'text':");
     builder.addLine("    styleVar.type = 'text/css';");
 Possible variable textchecked
@@ -11164,6 +11275,7 @@ Possible variable true
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "true";
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("  var HDLmCheckVariable = true;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
@@ -11230,6 +11342,7 @@ Possible variable true
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "true";
+    builder.addLine("        let handlingARealMod = true;");
     builder.addLine("  var HDLmCheckVariable = true;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
@@ -11245,9 +11358,11 @@ Possible variable try
     builder.addLine("      try {");
     builder.addLine("      try {");
 Possible variable type
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("          let errorText = \"Invalid modification type value - \" + curType;");
     builder.addLine("        let errorText = \"Invalid node identifier type value - \" + nodeType;");
     builder.addLine("    httpReq.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');");
+    builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("          let errorText = \"Invalid modification type value - \" + curType;");
     builder.addLine("        let errorText = \"Invalid node identifier type value - \" + nodeType;");
     builder.addLine("    httpReq.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');");
@@ -11816,11 +11931,20 @@ Possible variable visit
     builder.addLine("      if (nodeListLength == 0 && curType != 'visit') {");
     builder.addLine("        case 'visit': {");
     builder.addLine("        case 'visit': {");
-    builder.addLine("    postTrace.matcherror = 'visit';");
+    builder.addLine("      postTrace.matchError = 'visit';");
     builder.addLine("      if (nodeListLength == 0 && curType != 'visit') {");
     builder.addLine("        case 'visit': {");
     builder.addLine("        case 'visit': {");
-    builder.addLine("    postTrace.matcherror = 'visit';");
+    builder.addLine("      postTrace.matchError = 'visit';");
+Possible variable webpage
+    builder.addLine("        case 'webpage':");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("        case 'webpage':");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("            else if (curType == 'webpage') {");
+    builder.addLine("            else if (curType == 'webpage') {");
 Possible variable website
     	String  jsonHostName = HDLmJson.getJsonString(indexJsonElement, "website");
         "    \"website\":" +
@@ -11861,6 +11985,7 @@ Possible variable width
     builder.addLine("                     curType == 'width') {");
 Possible variable window
     builder.addLine("                window[functionStr]();");
+    builder.addLine("              window.location.href = blobUrl;");
     builder.addLine("      let computedStyle = window.getComputedStyle(domElement);");
     builder.addLine("    if (isNaN(window[updateName]))");
     builder.addLine("      window[updateName] = 0;");
@@ -11869,6 +11994,7 @@ Possible variable window
     builder.addLine("    Object.keys(window).forEach(key => {"); 
     builder.addLine("        window.addEventListener(key.slice(2), event => {");  
     builder.addLine("                window[functionStr]();");
+    builder.addLine("              window.location.href = blobUrl;");
     builder.addLine("      let computedStyle = window.getComputedStyle(domElement);");
     builder.addLine("    if (isNaN(window[updateName]))");
     builder.addLine("      window[updateName] = 0;");

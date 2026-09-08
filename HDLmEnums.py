@@ -76,16 +76,17 @@ class HDLmModTypes(enum.Enum):
   textchecked  = 21
   title        = 22
   visit        = 23
-  width        = 24
+  webpage      = 24
+  width        = 25
   # The entries below are not valid rule types. However, some instances 
   # of HDLmMod (actually the classes that extend HDLmMod) are not used 
   # for rules. These types are for the other uses of HDLmMod extensions.
   # The entries below were actually taken from the tree types.  
-  company      = 24
-  data         = 25
-  lists        = 26
-  reports      = 27
-  rules        = 28
+  company      = 26
+  data         = 27
+  lists        = 28
+  reports      = 29
+  rules        = 30
 # The enum below defines the values for node identifier tracing. 
 # We generally don't trace node identifier processing. However, 
 # we can trace node identifier processing. These values control 
