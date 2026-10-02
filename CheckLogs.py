@@ -1850,7 +1850,6 @@ def getLogFile(checkName, logType, fileRange):
   # Build the log file class instance
   logFile = LogFile(fileName, logEntries)
   return logFile
-
 # Get the file name for a log file. The type of the log
 # file is passed by the caller. The actual log file name
 # is returned to the caller. Note that the log file name
@@ -1869,7 +1868,8 @@ def getLogFileName(checkName):
     else:
       fileName = '/home/ubuntu/HeadlampJetty/workspace/ProxyServer/HDLmLog.log'
   elif checkName == 'javaproxyahigh':
-    fileName = '/server-status'
+    # Was '/server-status' 
+    fileName = '/'
   elif checkName == 'javaproxyainfo':
     if isWindows():
       fileName = 'C:\\Users\\pscha\\HeadlampJetty\\workspace-4.33.0\\ProxyServerA\\info.log'
@@ -1881,7 +1881,8 @@ def getLogFileName(checkName):
     else:
       fileName = '/home/ubuntu/HeadlampJetty/workspace/ProxyServer/HDLmLog.log'
   elif checkName == 'javaproxyastatus':
-    fileName = '/server-status'
+    # Was '/server-status' 
+    fileName = '/' 
   elif checkName == 'owotest2':
     fileName = '/'
   elif checkName == 'owotest3':

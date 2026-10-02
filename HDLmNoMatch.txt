@@ -54,6 +54,8 @@ Possible variable $
     builder.addLine("            errorText = `Node identifier - key (${nodeAttributeKey}) comparison value (${traceValue})`;");
     builder.addLine("      let searchIndex = searchInner.indexOf('$');");
     builder.addLine("    inStr = inStr.replace(/\\$/g,'\u0ed1');");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
 Possible variable A
     builder.addLine("    inStr = inStr.replace(/A/g,'\u0e81');");
     builder.addLine("    inStr = inStr.replace(/A/g,'\u0e81');");
@@ -135,17 +137,26 @@ Possible variable Error
     builder.addLine("        HDLmBuildError('Error', 'NodeIden', 40, errorText);");
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
     builder.addLine("            HDLmBuildError('Error', 'Mod', 16, errorText);");
     builder.addLine("          HDLmBuildError('Error', 'Mod', 31, errorText);");
     builder.addLine("        HDLmBuildError('Error', 'NodeIden', 40, errorText);");
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
 Possible variable F
     builder.addLine("    inStr = inStr.replace(/F/g,'\u0e8a');");
     builder.addLine("    inStr = inStr.replace(/F/g,'\u0e8a');");
 Possible variable FIXIFRAMESRC
     builder.addLine("            if (curModExtra.toUpperCase() !== 'FIXIFRAMESRC')");
     builder.addLine("            if (curModExtra.toUpperCase() !== 'FIXIFRAMESRC')");
+Possible variable Fetch
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
 Possible variable Finds
     builder.addLine("        postTrace.findtype = 'Finds';");
     builder.addLine("        postTrace.findtype = 'Finds';");
@@ -166,6 +177,9 @@ Possible variable HDLMFIXEDFILENAME
 Possible variable HDLMFORCEVALUE
     String   forceSelectString = HDLmDefines.getString("HDLMFORCEVALUE");
     String   forceSelectString = HDLmDefines.getString("HDLMFORCEVALUE");
+Possible variable HDLMGETPHVALUE
+    pathValue = HDLmDefines.getString("HDLMGETPHVALUE");
+    pathValue = HDLmDefines.getString("HDLMGETPHVALUE");
 Possible variable HDLMLOADPAGEMODNAME
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
@@ -212,18 +226,20 @@ Possible variable HDLmClassPrimary
     builder.addLine("    HDLmClassAddEntry(curNode, 'HDLmClassPrimary');");
     builder.addLine("    HDLmClassAddEntry(curNode, 'HDLmClassPrimary');");
 Possible variable HDLmConfigInfo
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
 Possible variable HDLmDefines
     	fixedJSName = HDLmDefines.getString("HDLMFIXEDFILENAME");
     String   forceSelectString = HDLmDefines.getString("HDLMFORCEVALUE");
     builder.addLine("    errorStr += '" + HDLmDefines.getString("HDLMPREFIX") + "' + ' ';");
+    pathValue = HDLmDefines.getString("HDLMGETPHVALUE");
     builder.addLine("    dataStr = '" + HDLmDefines.getString("HDLMPOSTDATA") + "=" + "' + dataStr;");
     builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
     	fixedJSName = HDLmDefines.getString("HDLMFIXEDFILENAME");
     String   forceSelectString = HDLmDefines.getString("HDLMFORCEVALUE");
     builder.addLine("    errorStr += '" + HDLmDefines.getString("HDLMPREFIX") + "' + ' ';");
+    pathValue = HDLmDefines.getString("HDLMGETPHVALUE");
     builder.addLine("    dataStr = '" + HDLmDefines.getString("HDLMPOSTDATA") + "=" + "' + dataStr;");
     builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
@@ -232,6 +248,16 @@ Possible variable HDLmExecute
           newLine = "  function HDLmExecute" + newName + i + "() {";
     builder.addLine("                let functionStr = 'HDLmExecute' + HDLmReplaceInString(curMod.name) + finalLookupIndex;");
           newLine = "  function HDLmExecute" + newName + i + "() {";
+Possible variable HDLmFixImageUrl
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
+    builder.addLine("    urlStr = HDLmFixImageUrl(urlStr);  ");
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
+    builder.addLine("    urlStr = HDLmFixImageUrl(urlStr);  ");
+Possible variable HDLmGetPHashLow
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
 Possible variable HDLmJson
     	String  jsonHostName = HDLmJson.getJsonString(indexJsonElement, "website");
     		JsonArray   rulesJsonArray = HDLmJson.getJsonArray(indexJsonElement, "rules");
@@ -321,6 +347,9 @@ Possible variable HDLmUtility
         actualJS = HDLmUtility.fileGetContents(fixedJSName);
 		  HDLmUtility.fileClearContents(fixedJSName);
 		  HDLmUtility.filePutAppend(fixedJSName, 
+Possible variable HTTP
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
 Possible variable Host
 		  String  errorText = "Host name string passed to getJsBuildJs is null";
     builder.addLine("        let builtStr = 'Modification (' + nameStr + ') Host (' + hostNameStr + ') Error (' + errorStr + ')';");
@@ -635,10 +664,10 @@ Possible variable P
     builder.addLine("    inStr = inStr.replace(/P/g,'\u0eaa');");
     builder.addLine("    inStr = inStr.replace(/P/g,'\u0eaa');");
 Possible variable POST
-    builder.addLine("    xHttpReq.open('POST', urlVal);");
     builder.addLine("    httpReq.open('POST', urlStr);");
     builder.addLine("    xHttpReq.open('POST', urlVal);");
     builder.addLine("    httpReq.open('POST', urlStr);");
+    builder.addLine("    xHttpReq.open('POST', urlVal);");
 Possible variable Path
     builder.addLine("        matchError = 'Path value mismatch';");
     builder.addLine("        matchError = 'Path value mismatch';");
@@ -657,6 +686,8 @@ Possible variable RegExp
 Possible variable S
     builder.addLine("    inStr = inStr.replace(/S/g,'\u0eb9');");
     builder.addLine("    inStr = inStr.replace(/S/g,'\u0eb9');");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
 Possible variable Selector
     builder.addLine("        postTrace.findtype = 'CSS Selector';");
     builder.addLine("        postTrace.findtype = 'CSS Selector';");
@@ -672,6 +703,9 @@ Possible variable Set
 Possible variable Site
 		  String  errorText = "Site name string passed to getJsBuildJs is null";
 		  String  errorText = "Site name string passed to getJsBuildJs is null";
+Possible variable Status
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
 Possible variable String
   public static String getJsBuildJs(final HDLmProtocolTypes protocol,
                                     final String secureHostName, 
@@ -711,7 +745,8 @@ Possible variable String
       	 	  String  errorText = "JSON array in getJSBuildJs is invalid";
         	String        ruleName = ruleJsonElement.getAsString();
             String  choiceJsonString = choiceJsonElement.getAsString();
-    String   protocolStringGetPHash;
+    String   protocolStringGetPHashLow;
+    String  pathValue;
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
 		for (Map.Entry<String, String> entry: mapObj.entrySet()) {
@@ -719,6 +754,7 @@ Possible variable String
 	    String  key = entry.getKey();
 	    String  value = entry.getValue();
     String   protocolStringLower;
+    String   protocolStringSendImage;
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
     String  modificationType = HDLmModTypes.VISIT.toString().toLowerCase();
 		  String  curStr;
@@ -762,7 +798,8 @@ Possible variable String
       	 	  String  errorText = "JSON array in getJSBuildJs is invalid";
         	String        ruleName = ruleJsonElement.getAsString();
             String  choiceJsonString = choiceJsonElement.getAsString();
-    String   protocolStringGetPHash;
+    String   protocolStringGetPHashLow;
+    String  pathValue;
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
     Map<String, String>  mapObj = HDLmPHashCache.getMap();
 		for (Map.Entry<String, String> entry: mapObj.entrySet()) {
@@ -770,6 +807,7 @@ Possible variable String
 	    String  key = entry.getKey();
 	    String  value = entry.getValue();
     String   protocolStringLower;
+    String   protocolStringSendImage;
     String  modificationName = HDLmDefines.getString("HDLMLOADPAGEMODNAME");
     String  modificationType = HDLmModTypes.VISIT.toString().toLowerCase();
 		  String  curStr;
@@ -789,6 +827,9 @@ Possible variable T
 Possible variable T01
         "      \"2024-06-13T01:51:52Z\"," +
         "      \"2024-06-13T01:51:52Z\"," +
+Possible variable TextDecoder
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
 Possible variable To
         "        \"Change Add To Cart\"" +
         "        \"Change Add To Cart\"" +
@@ -868,10 +909,10 @@ Possible variable X
     builder.addLine("    inStr = inStr.replace(/X/g,'\u0ec6');");
     builder.addLine("    inStr = inStr.replace(/X/g,'\u0ec6');");
 Possible variable XMLHttpRequest
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
     builder.addLine("    let httpReq = new XMLHttpRequest();");
     builder.addLine("    let xHttpReq = new XMLHttpRequest();");
     builder.addLine("    let httpReq = new XMLHttpRequest();");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
 Possible variable XPath
     builder.addLine("        postTrace.findtype = 'XPath';");
     builder.addLine("        postTrace.findtype = 'XPath';");
@@ -986,6 +1027,11 @@ Possible variable arrayEntry
       arrayEntry = sessionParametersArray.get(i);
       if (arrayEntry == null)
         newLine += arrayEntry;
+Possible variable async
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
 Possible variable attribute
     builder.addLine("        case 'attribute': {");
     builder.addLine("              postTrace.matchError = 'attribute';");
@@ -996,6 +1042,13 @@ Possible variable attributes
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("        searchObj['attributes'] = searchAttrs;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
+Possible variable await
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
 Possible variable b
     builder.addLine("    if (event.key == 'b' && event.ctrlKey == true)");
     builder.addLine("    let tempIntArray = (function(a, b) {while(a--) b[a] = a; return b})(totalLength, []);");
@@ -2644,7 +2697,9 @@ Possible variable builder
     builder.addLine("            break;");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
+    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
+    builder.addLine("            HDLmSendImage(nodeActualUrl);");
     builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -2733,7 +2788,9 @@ Possible variable builder
     builder.addLine("          nodeActualUrl = nodeActualUrl.substring(0, nodeActualIndex);");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
+    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
+    builder.addLine("            HDLmSendImage(nodeActualUrl);");
     builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -3392,6 +3449,21 @@ Possible variable builder
     builder.addLine("      }");
     builder.addLine("    }");
     builder.addLine("  }");
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('//')) {");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("      urlStr = '/' + urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
+    builder.addLine("      urlStr = '//' + window.location.host + urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    return urlStr;");
+    builder.addLine("  }");
           builder.addLine(newLine);
             builder.addLine("    " + curLine);
           builder.addLine(newLine);
@@ -3422,13 +3494,37 @@ Possible variable builder
     builder.addLine("                            ];");
     builder.addLine("    return parametersArray;");
     builder.addLine("  }");
-    builder.addLine("  function HDLmGetPHash(urlStr) {");
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
-    builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
-    builder.addLine("    xHttpReq.open('POST', urlVal);");
-    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
-    builder.addLine("    xHttpReq.send(urlStr);");
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    urlStr = HDLmFixImageUrl(urlStr);  ");
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("  }");   
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    try {");
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("      if (response.ok != true) {");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("      }  ");    
+    builder.addLine("      else {  ");    
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("          outputText += text;  ");
+    builder.addLine("        }  ");
+    builder.addLine("      }  ");    
+    builder.addLine("    } catch (errorObj) {");
+    builder.addLine("      console.log(errorObj);");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      outputText = null;  ");
+    builder.addLine("    }  ");
+    builder.addLine("    return outputText;  ");
     builder.addLine("  }");
     builder.addLine("  {");    
     builder.addLine("    let hostNameStr = location.hostname;");
@@ -3465,6 +3561,14 @@ Possible variable builder
     builder.addLine("    httpReq.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');");
     builder.addLine("    dataStr = encodeURIComponent(dataStr);");
     builder.addLine("    httpReq.send(dataStr);");
+    builder.addLine("  }");
+    builder.addLine("  function HDLmSendImage(urlStr) {");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("    let serverNameValue = '" + serverName + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    xHttpReq.open('POST', urlVal);");
+    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
+    builder.addLine("    xHttpReq.send(urlStr);");
     builder.addLine("  }");
     builder.addLine("  function HDLmSendUpdates(savedUpdates, reasonStr, weightStr, errorStr) {");
     builder.addLine("    savedUpdates.reason = reasonStr;");
@@ -4972,7 +5076,9 @@ Possible variable builder
     builder.addLine("            break;");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
+    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
+    builder.addLine("            HDLmSendImage(nodeActualUrl);");
     builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -5061,7 +5167,9 @@ Possible variable builder
     builder.addLine("          nodeActualUrl = nodeActualUrl.substring(0, nodeActualIndex);");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
+    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
+    builder.addLine("            HDLmSendImage(nodeActualUrl);");
     builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
@@ -5720,6 +5828,21 @@ Possible variable builder
     builder.addLine("      }");
     builder.addLine("    }");
     builder.addLine("  }");
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('//')) {");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("      urlStr = '/' + urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
+    builder.addLine("      urlStr = '//' + window.location.host + urlStr;");
+    builder.addLine("    }");
+    builder.addLine("    return urlStr;");
+    builder.addLine("  }");
           builder.addLine(newLine);
             builder.addLine("    " + curLine);
           builder.addLine(newLine);
@@ -5750,13 +5873,37 @@ Possible variable builder
     builder.addLine("                            ];");
     builder.addLine("    return parametersArray;");
     builder.addLine("  }");
-    builder.addLine("  function HDLmGetPHash(urlStr) {");
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
-    builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
-    builder.addLine("    xHttpReq.open('POST', urlVal);");
-    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
-    builder.addLine("    xHttpReq.send(urlStr);");
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    urlStr = HDLmFixImageUrl(urlStr);  ");
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("  }");   
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    try {");
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("      if (response.ok != true) {");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("        HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("      }  ");    
+    builder.addLine("      else {  ");    
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("          outputText += text;  ");
+    builder.addLine("        }  ");
+    builder.addLine("      }  ");    
+    builder.addLine("    } catch (errorObj) {");
+    builder.addLine("      console.log(errorObj);");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
+    builder.addLine("      HDLmBuildError('Error', 'Fetch', 91, errorText);");
+    builder.addLine("      outputText = null;  ");
+    builder.addLine("    }  ");
+    builder.addLine("    return outputText;  ");
     builder.addLine("  }");
     builder.addLine("  {");    
     builder.addLine("    let hostNameStr = location.hostname;");
@@ -5793,6 +5940,14 @@ Possible variable builder
     builder.addLine("    httpReq.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');");
     builder.addLine("    dataStr = encodeURIComponent(dataStr);");
     builder.addLine("    httpReq.send(dataStr);");
+    builder.addLine("  }");
+    builder.addLine("  function HDLmSendImage(urlStr) {");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("    let serverNameValue = '" + serverName + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    xHttpReq.open('POST', urlVal);");
+    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
+    builder.addLine("    xHttpReq.send(urlStr);");
     builder.addLine("  }");
     builder.addLine("  function HDLmSendUpdates(savedUpdates, reasonStr, weightStr, errorStr) {");
     builder.addLine("    savedUpdates.reason = reasonStr;");
@@ -5925,9 +6080,11 @@ Possible variable catch
     builder.addLine("      catch (errorObj) {");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("      catch (errorObj) {");
+    builder.addLine("    } catch (errorObj) {");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("      catch (errorObj) {");
     builder.addLine("      catch (errorObj) {");
+    builder.addLine("    } catch (errorObj) {");
 Possible variable center
     builder.addLine("                curNode.style.setProperty('text-align', 'center');");
     builder.addLine("                curNode.style.setProperty('text-align', 'center');");
@@ -5993,6 +6150,11 @@ Possible variable choicesJsonArraySize
          	double      indexValue = sessionIndexValue * choicesJsonArraySize;
     		int         choicesJsonArraySize = choicesJsonArray.size();
          	double      indexValue = sessionIndexValue * choicesJsonArraySize;
+Possible variable chunk
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
 Possible variable class
     builder.addLine("      case 'class': {");
     builder.addLine("          postTrace.nodegetby = 'class';");
@@ -6066,11 +6228,13 @@ Possible variable console
     builder.addLine("        console.log(errorObj);");
     builder.addLine("        console.log(builtStr);");
     builder.addLine("    console.log(errorStr);");
+    builder.addLine("      console.log(errorObj);");
     builder.addLine("        console.log(errorObj);");
     builder.addLine("        console.log(builtStr);");
     builder.addLine("        console.log(errorObj);");
     builder.addLine("        console.log(builtStr);");
     builder.addLine("    console.log(errorStr);");
+    builder.addLine("      console.log(errorObj);");
 Possible variable const
     builder.addLine("      const fontNames = {");
     builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
@@ -6082,6 +6246,9 @@ Possible variable const
     builder.addLine("    const parametersArray = HDLmGetParametersArray();"); 
     builder.addLine("    for (const keyValue in changesObj) {");
     builder.addLine("    const parametersArray = [");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
     builder.addLine("  const HDLmPHashObject = {");
     builder.addLine("  const sessionIdJS = '" + sessionIdJava + "';");
     builder.addLine("  const parametersArray = HDLmGetParametersArray()");
@@ -6096,6 +6263,9 @@ Possible variable const
     builder.addLine("    const parametersArray = HDLmGetParametersArray();"); 
     builder.addLine("    for (const keyValue in changesObj) {");
     builder.addLine("    const parametersArray = [");
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
     builder.addLine("  const HDLmPHashObject = {");
     builder.addLine("  const sessionIdJS = '" + sessionIdJava + "';");
     builder.addLine("  const parametersArray = HDLmGetParametersArray()");
@@ -6335,9 +6505,11 @@ Possible variable data
     builder.addLine("                    oldText.startsWith('data:'))");
     builder.addLine("              if (newText.startsWith('data:'))");
     builder.addLine("                else if (newData.startsWith('data:')) {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
     builder.addLine("                    oldText.startsWith('data:'))");
     builder.addLine("              if (newText.startsWith('data:'))");
     builder.addLine("                else if (newData.startsWith('data:')) {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
 Possible variable default
     builder.addLine("        default: {");
     builder.addLine("        default: {");
@@ -6503,6 +6675,7 @@ Possible variable else
     builder.addLine("        else {");
           else {
       else
+    builder.addLine("      else {  ");    
     else
     else
 		  	else if (curChar == '\u1001')  
@@ -6636,6 +6809,7 @@ Possible variable else
     builder.addLine("        else {");
           else {
       else
+    builder.addLine("      else {  ");    
     else
     else
 		  	else if (curChar == '\u1001')  
@@ -6697,10 +6871,12 @@ Possible variable else
         else if (curChar == '\u1039')  
 		  	else {
 Possible variable encodeURIComponent
-    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
     builder.addLine("    dataStr = encodeURIComponent(dataStr);");
     builder.addLine("    urlStr = encodeURIComponent(urlStr);");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
     builder.addLine("    dataStr = encodeURIComponent(dataStr);");
+    builder.addLine("    urlStr = encodeURIComponent(urlStr);");
 Possible variable entry
 		for (Map.Entry<String, String> entry: mapObj.entrySet()) {
 	    String  key = entry.getKey();
@@ -6711,6 +6887,8 @@ Possible variable entry
 Possible variable error
     builder.addLine("    \"error\": 2,");
     builder.addLine("    \"error\": 2,");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
 Possible variable event
     builder.addLine("  document.addEventListener(\"keydown\", event => {");
     builder.addLine("    if (event.key == 'b' && event.ctrlKey == true)");
@@ -6824,6 +7002,8 @@ Possible variable false
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "false";
     builder.addLine("            let nodeList = HDLmFind(curMod, false);");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
 	 	  HDLmAssert.HDLmAssertAction(false, errorText);
     	 	  HDLmAssert.HDLmAssertAction(false, errorText);
     	 	  HDLmAssert.HDLmAssertAction(false, errorText);
@@ -6876,6 +7056,8 @@ Possible variable false
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "false";
     builder.addLine("            let nodeList = HDLmFind(curMod, false);");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
 	 	  HDLmAssert.HDLmAssertAction(false, errorText);
     	 	  HDLmAssert.HDLmAssertAction(false, errorText);
     	 	  HDLmAssert.HDLmAssertAction(false, errorText);
@@ -6887,6 +7069,9 @@ Possible variable false
 Possible variable family
     builder.addLine("                          'fontfamily':'font-family',");
     builder.addLine("                          'fontfamily':'font-family',");
+Possible variable fetch
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("      const response = await fetch(urlVal);  ");
 Possible variable fileExists
     	boolean   fileExists = HDLmUtility.fileExists(fixedJSName);
     	if (fileExists) {
@@ -7062,6 +7247,7 @@ Possible variable for
     for (int i=0; i < indexJsonArraySize; i++) {
         for (int j=0; j < rulesJsonArraySize; j++) {
     for (int i = 0; i < sessionParametersArrayLength; i++) {
+    builder.addLine("        for await (const chunk of response.body) {  "); 
 		for (Map.Entry<String, String> entry: mapObj.entrySet()) {
 		  for (i = 0; i < actualJSLen; i++) {
     builder.addLine("          for (let i = 0; i < nodeListLength; i++) {");
@@ -7113,6 +7299,7 @@ Possible variable for
     for (int i=0; i < indexJsonArraySize; i++) {
         for (int j=0; j < rulesJsonArraySize; j++) {
     for (int i = 0; i < sessionParametersArrayLength; i++) {
+    builder.addLine("        for await (const chunk of response.body) {  "); 
 		for (Map.Entry<String, String> entry: mapObj.entrySet()) {
 		  for (i = 0; i < actualJSLen; i++) {
 Possible variable form
@@ -7174,12 +7361,15 @@ Possible variable function
     builder.addLine("  function HDLmApplyMods(readyState, HDLmIndexValue) {");
     builder.addLine("  function HDLmBuildError(errSeverity, curType, errNumber, errText) {");
     builder.addLine("  function HDLmChangeAttributes(curNode, jsonText) {");
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
           newLine = "  function HDLmExecute" + newName + i + "() {";
     builder.addLine("  function HDLmGetAttributesString(curNode) {");
     builder.addLine("  function HDLmGetLookupIndex(ruleName) {");
     builder.addLine("  function HDLmGetParametersArray() {");
-    builder.addLine("  function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
     builder.addLine("  function HDLmSendData(dataStr) {");
+    builder.addLine("  function HDLmSendImage(urlStr) {");
     builder.addLine("  function HDLmSendUpdates(savedUpdates, reasonStr, weightStr, errorStr) {");
     builder.addLine("  let HDLmObsCallback = function (mutationsList, HDLmObsObserver) {");
     builder.addLine("  function HDLmApplyMod(pathValueStr,");
@@ -7234,12 +7424,15 @@ Possible variable function
     builder.addLine("  function HDLmApplyMods(readyState, HDLmIndexValue) {");
     builder.addLine("  function HDLmBuildError(errSeverity, curType, errNumber, errText) {");
     builder.addLine("  function HDLmChangeAttributes(curNode, jsonText) {");
+    builder.addLine("  function HDLmFixImageUrl(urlStr) {");
           newLine = "  function HDLmExecute" + newName + i + "() {";
     builder.addLine("  function HDLmGetAttributesString(curNode) {");
     builder.addLine("  function HDLmGetLookupIndex(ruleName) {");
     builder.addLine("  function HDLmGetParametersArray() {");
-    builder.addLine("  function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHash(urlStr) {");
+    builder.addLine("  async function HDLmGetPHashLow(urlStr) {");
     builder.addLine("  function HDLmSendData(dataStr) {");
+    builder.addLine("  function HDLmSendImage(urlStr) {");
     builder.addLine("  function HDLmSendUpdates(savedUpdates, reasonStr, weightStr, errorStr) {");
     builder.addLine("  let HDLmObsCallback = function (mutationsList, HDLmObsObserver) {");
 Possible variable functionStr
@@ -8143,6 +8336,10 @@ Possible variable if
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
     builder.addLine("      if (changesValue == null)");
     builder.addLine("        if (keyValue == 'class') {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('//')) {");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
     	if (mod.getType() != HDLmModTypes.SCRIPT)
     builder.addLine("    if (!curNode.hasAttributes())");
     builder.addLine("      if (outputStr != '')");
@@ -8160,6 +8357,7 @@ Possible variable if
           if (counter < rulesJsonArraySize)  
       if (arrayEntry == null)
       if (counter < sessionParametersArrayLength)
+    builder.addLine("      if (response.ok != true) {");
     builder.addLine("      if (key.startsWith('onmouse'))");
     builder.addLine("      if (key.startsWith('onpointer'))");
     builder.addLine("      if (/^on/.test(key)) {");
@@ -8577,6 +8775,10 @@ Possible variable if
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
     builder.addLine("      if (changesValue == null)");
     builder.addLine("        if (keyValue == 'class') {");
+    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('//')) {");
+    builder.addLine("    if (urlStr.startsWith('/') == false) {");
+    builder.addLine("    if (urlStr.startsWith('//') == false) {");
     	if (mod.getType() != HDLmModTypes.SCRIPT)
     builder.addLine("    if (!curNode.hasAttributes())");
     builder.addLine("      if (outputStr != '')");
@@ -8594,6 +8796,7 @@ Possible variable if
           if (counter < rulesJsonArraySize)  
       if (arrayEntry == null)
       if (counter < sessionParametersArrayLength)
+    builder.addLine("      if (response.ok != true) {");
     builder.addLine("      if (key.startsWith('onmouse'))");
     builder.addLine("      if (key.startsWith('onpointer'))");
     builder.addLine("      if (/^on/.test(key)) {");
@@ -8679,6 +8882,7 @@ Possible variable image
     builder.addLine("    if (curType == 'style' && extraStr == 'background-image') {");
     builder.addLine("          nodeActualIndex = nodeActualValue.indexOf('background-image');");
     builder.addLine("      let backStr = computedStyle['background-image'];");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
     builder.addLine("        case 'image':");
     builder.addLine("            else if (curType == 'image') {");
     builder.addLine("            else if (curType == 'image') {");
@@ -8687,6 +8891,7 @@ Possible variable image
     builder.addLine("    if (curType == 'style' && extraStr == 'background-image') {");
     builder.addLine("          nodeActualIndex = nodeActualValue.indexOf('background-image');");
     builder.addLine("      let backStr = computedStyle['background-image'];");
+    builder.addLine("      urlVal += '?image=' + encodeURIComponent(urlStr);  ");
 Possible variable in
     builder.addLine("                for (let i in curModSplit) {");
     builder.addLine("      for (let attrObjName in attrObj) {");
@@ -9306,9 +9511,12 @@ Possible variable let
     builder.addLine("    let lookupData = {");
     builder.addLine("    let lookupIndex = lookupData[ruleName];");
     builder.addLine("    let outputStr = '';");
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
-    builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
     builder.addLine("    let hostNameStr = location.hostname;");
     builder.addLine("    let linkStr = location.href;");
     builder.addLine("    let pathNameStr = document.location.pathname;");
@@ -9322,6 +9530,9 @@ Possible variable let
     builder.addLine("    let httpReq = new XMLHttpRequest();");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("    let serverNameValue = '" + serverName + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
     builder.addLine("    let updateStr = JSON.stringify(savedUpdates);");
       builder.addLine("  let HDLmIndexValue = null;");
     	builder.addLine("  let HDLmIndexValue = " + sessionIndexStr + ";");
@@ -9695,9 +9906,12 @@ Possible variable let
     builder.addLine("    let lookupData = {");
     builder.addLine("    let lookupIndex = lookupData[ruleName];");
     builder.addLine("    let outputStr = '';");
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
-    builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("      let errorText = `HTTP(S) error - Status: ${errorObj.message}`; ");
     builder.addLine("    let hostNameStr = location.hostname;");
     builder.addLine("    let linkStr = location.href;");
     builder.addLine("    let pathNameStr = document.location.pathname;");
@@ -9711,6 +9925,9 @@ Possible variable let
     builder.addLine("    let httpReq = new XMLHttpRequest();");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("    let serverNameValue = '" + serverName + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
     builder.addLine("    let updateStr = JSON.stringify(savedUpdates);");
       builder.addLine("  let HDLmIndexValue = null;");
     	builder.addLine("  let HDLmIndexValue = " + sessionIndexStr + ";");
@@ -9885,11 +10102,12 @@ Possible variable new
     builder.addLine("    let localUpdates = new Object();");
     builder.addLine("    let urlObj = new URL(urlStr);");
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
     builder.addLine("  let HDLmSavedUpdates = new Object();");
     builder.addLine("  let HDLmSavedExtracts = new Object();");
     builder.addLine("  let HDLmSavedNotifies = new Object();");
     builder.addLine("    let httpReq = new XMLHttpRequest();");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
 		  StringBuilder   actualJSAdjustedBuilder = new StringBuilder();
 	    static JsonParser  parser = new JsonParser();  
@@ -9926,11 +10144,12 @@ Possible variable new
     builder.addLine("    let localUpdates = new Object();");
     builder.addLine("    let urlObj = new URL(urlStr);");
           ArrayList<String>   curValues = new ArrayList<String>(Arrays.asList(curValue.split("/n")));
-    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
     builder.addLine("  let HDLmSavedUpdates = new Object();");
     builder.addLine("  let HDLmSavedExtracts = new Object();");
     builder.addLine("  let HDLmSavedNotifies = new Object();");
     builder.addLine("    let httpReq = new XMLHttpRequest();");
+    builder.addLine("    let xHttpReq = new XMLHttpRequest();");
     builder.addLine("  let HDLmObsObserver = new MutationObserver(HDLmObsCallback);");
 		  StringBuilder   actualJSAdjustedBuilder = new StringBuilder();
 	    static JsonParser  parser = new JsonParser();  
@@ -10222,6 +10441,8 @@ Possible variable null
           	newLine += "null";
       if (arrayEntry == null)
         newLine += "null";
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("      outputText = null;  ");
     if (sessionIndexStr == null ||
         sessionIndexStr.equals("null"))
       builder.addLine("  let HDLmIndexValue = null;");
@@ -10397,6 +10618,8 @@ Possible variable null
           	newLine += "null";
       if (arrayEntry == null)
         newLine += "null";
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("      outputText = null;  ");
     if (sessionIndexStr == null ||
         sessionIndexStr.equals("null"))
       builder.addLine("  let HDLmIndexValue = null;");
@@ -10405,6 +10628,9 @@ Possible variable null
 Possible variable object
 		  String  errorText = "Session object passed to getJsBuildJs is null";
 		  String  errorText = "Session object passed to getJsBuildJs is null";
+Possible variable of
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("        for await (const chunk of response.body) {  "); 
 Possible variable off
     builder.addLine("    \"off\":   1,");
     builder.addLine("    \"off\":   1,");
@@ -10431,6 +10657,23 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+Possible variable outputText
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("          outputText += text;  ");
+    builder.addLine("      outputText = null;  ");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("    outputText = await HDLmGetPHashLow(urlStr);  ");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("    let outputText = '';  ");
+    builder.addLine("        outputText = null;  ");
+    builder.addLine("          outputText += text;  ");
+    builder.addLine("      outputText = null;  ");
+    builder.addLine("    return outputText;  ");
 Possible variable p
     builder.addLine("      Object.getOwnPropertyNames(obj).forEach(p => result.add(p));");
     builder.addLine("      Object.getOwnPropertyNames(obj).forEach(p => result.add(p));");
@@ -10524,12 +10767,21 @@ Possible variable prop
 Possible variable protocol
   public static String getJsBuildJs(final HDLmProtocolTypes protocol,
     if (protocol == null) {
-    protocolStringGetPHash = protocol.toString().toLowerCase();
+    protocolStringGetPHashLow = protocol.toString().toLowerCase();
     protocolStringLower = protocol.toString().toLowerCase();
+    protocolStringSendImage = protocol.toString().toLowerCase();
   public static String getJsBuildJs(final HDLmProtocolTypes protocol,
     if (protocol == null) {
-    protocolStringGetPHash = protocol.toString().toLowerCase();
+    protocolStringGetPHashLow = protocol.toString().toLowerCase();
     protocolStringLower = protocol.toString().toLowerCase();
+    protocolStringSendImage = protocol.toString().toLowerCase();
+Possible variable protocolStringGetPHashLow
+    String   protocolStringGetPHashLow;
+    protocolStringGetPHashLow = protocol.toString().toLowerCase();
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
+    String   protocolStringGetPHashLow;
+    protocolStringGetPHashLow = protocol.toString().toLowerCase();
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
 Possible variable public
   public static String getJsBuildJs(final HDLmProtocolTypes protocol,
   public static JsonArray  getIndexJsonArray() {
@@ -10584,6 +10836,14 @@ Possible variable replace
     builder.addLine("                     curType == 'replace') {");
     builder.addLine("                curType == 'replace') {");
     builder.addLine("            else if (curType == 'replace') {");
+Possible variable response
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("      if (response.ok != true) {");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
+    builder.addLine("      const response = await fetch(urlVal);  ");
+    builder.addLine("      if (response.ok != true) {");
+    builder.addLine("        let errorText = `HTTP(S) error - Status: ${response.status}`; ");
+    builder.addLine("        for await (const chunk of response.body) {  "); 
 Possible variable return
       return actualJS;
         return actualJS;
@@ -10639,10 +10899,15 @@ Possible variable return
     builder.addLine("    return inputSplit;");
     builder.addLine("    return inputSplit;");
     builder.addLine("    return jsonStr;");
+    builder.addLine("      return urlStr;");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    return urlStr;");
     builder.addLine("      return outputStr;");
     builder.addLine("    return outputStr;");
     builder.addLine("    return lookupIndex;");
     builder.addLine("    return parametersArray;");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("    return outputText;  ");
     builder.addLine("        return;");
     builder.addLine("        return;"); 
     return actualJS;
@@ -10701,10 +10966,15 @@ Possible variable return
     builder.addLine("    return inputSplit;");
     builder.addLine("    return inputSplit;");
     builder.addLine("    return jsonStr;");
+    builder.addLine("      return urlStr;");
+    builder.addLine("      return urlStr;");
+    builder.addLine("    return urlStr;");
     builder.addLine("      return outputStr;");
     builder.addLine("    return outputStr;");
     builder.addLine("    return lookupIndex;");
     builder.addLine("    return parametersArray;");
+    builder.addLine("    return outputText;  ");
+    builder.addLine("    return outputText;  ");
     builder.addLine("        return;");
     builder.addLine("        return;"); 
     return actualJS;
@@ -10836,21 +11106,27 @@ Possible variable sensitivity
 Possible variable serverName
                                     final String serverName) {
     if (serverName == null) {
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
                                     final String serverName) {
     if (serverName == null) {
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
 Possible variable serverNameValue
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
+    builder.addLine("    let serverNameValue = '" + serverName + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
+    builder.addLine("      let serverNameValue = '" + serverName + "';");
+    builder.addLine("      let urlVal = '" + protocolStringGetPHashLow + "' + '://' + serverNameValue + '/' + '" + pathValue + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
     builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
     builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlVal = '" + protocolStringGetPHash + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
-    builder.addLine("    let serverNameValue = '" + serverName + "';");
-    builder.addLine("    let urlStr = '" + protocolStringLower + "://' + serverNameValue + '/" + HDLmDefines.getString("HDLMPOSTDATA") + "';");
+    builder.addLine("    let urlVal = '" + protocolStringSendImage + "://' + serverNameValue + '/" + HDLmConfigInfo.getPHashName() + "';");
 Possible variable sessionId
     builder.addLine("  function HDLmGetJsonForEventObject(obj, objName, hostName, pathName, sessionId) {");
     builder.addLine("    rv += ',\"sessionId\":\"' + sessionId + '\"';");
@@ -11147,6 +11423,8 @@ Possible variable text
     builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("        case 'text':");
     builder.addLine("    styleVar.type = 'text/css';");
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("          outputText += text;  ");
     builder.addLine("        case 'text':");
     builder.addLine("            else if (curType == 'text'        ||");
     builder.addLine("                curNode.style.setProperty('text-align', 'center');");
@@ -11154,6 +11432,8 @@ Possible variable text
     builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("        case 'text':");
     builder.addLine("    styleVar.type = 'text/css';");
+    builder.addLine("          const text = new TextDecoder().decode(chunk);  ");
+    builder.addLine("          outputText += text;  ");
 Possible variable textchecked
     builder.addLine("        case 'textchecked':");
     builder.addLine("                     curType == 'textchecked' ||");
@@ -11276,6 +11556,7 @@ Possible variable true
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "true";
     builder.addLine("        let handlingARealMod = true;");
+    builder.addLine("      if (response.ok != true) {");
     builder.addLine("  var HDLmCheckVariable = true;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
@@ -11343,6 +11624,7 @@ Possible variable true
     builder.addLine("    disabledStatus = (disabledStatus == 'true') ? false : true;");
       logRuleMatchingString = "true";
     builder.addLine("        let handlingARealMod = true;");
+    builder.addLine("      if (response.ok != true) {");
     builder.addLine("  var HDLmCheckVariable = true;");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
     builder.addLine("  let HDLmObsConfig = {attributes: true, childList: true, subtree: true};");
@@ -11354,9 +11636,11 @@ Possible variable try
     builder.addLine("      try {");
     builder.addLine("      try {");
     builder.addLine("      try {");
+    builder.addLine("    try {");
     builder.addLine("      try {");
     builder.addLine("      try {");
     builder.addLine("      try {");
+    builder.addLine("    try {");
 Possible variable type
     builder.addLine("              const blob = new Blob([newText], { type: 'text/html' });");
     builder.addLine("          let errorText = \"Invalid modification type value - \" + curType;");
@@ -11991,6 +12275,7 @@ Possible variable window
     builder.addLine("      window[updateName] = 0;");
     builder.addLine("      if (window[updateName] > 0)");
     builder.addLine("    window[updateName] += 1;");
+    builder.addLine("      urlStr = '//' + window.location.host + urlStr;");
     builder.addLine("    Object.keys(window).forEach(key => {"); 
     builder.addLine("        window.addEventListener(key.slice(2), event => {");  
     builder.addLine("                window[functionStr]();");
@@ -12000,6 +12285,7 @@ Possible variable window
     builder.addLine("      window[updateName] = 0;");
     builder.addLine("      if (window[updateName] > 0)");
     builder.addLine("    window[updateName] += 1;");
+    builder.addLine("      urlStr = '//' + window.location.host + urlStr;");
     builder.addLine("    Object.keys(window).forEach(key => {"); 
     builder.addLine("        window.addEventListener(key.slice(2), event => {");  
 Possible variable www

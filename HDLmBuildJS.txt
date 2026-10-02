@@ -901,7 +901,7 @@ function HDLmApplyMod(pathValueStr,
             /* console.log('curType implementation', curType, newText); */
             const blob = new Blob([newText], { type: 'text/html' }); 
             const blobUrl = URL.createObjectURL(blob);
-            window.location.href = blobUrl;
+            window.location.href = blobUrl; 
           }
           let localUpdates = new Object(); 
           HDLmSaveChange(localUpdates, sessionIndexValueUsed, 
@@ -1991,7 +1991,9 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);  
         /* Try to get the perceptual hash value for the current URL */
         nodeActualPHash = HDLmFindPHash(nodeActualUrl);
+        HDLmGetPHash(nodeActualUrl);
         if (nodeActualPHash == null) {
+          HDLmSendImage(nodeActualUrl);
           HDLmGetPHash(nodeActualUrl);
           break;
         }
@@ -2115,7 +2117,9 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);  
         /* Try to get the perceptual hash value for the current URL */
         nodeActualPHash = HDLmFindPHash(nodeActualUrl);
+        HDLmGetPHash(nodeActualUrl);
         if (nodeActualPHash == null) {
+          HDLmSendImage(nodeActualUrl);
           HDLmGetPHash(nodeActualUrl);
           break;
         }
