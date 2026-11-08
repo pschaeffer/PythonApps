@@ -1991,10 +1991,8 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);  
         /* Try to get the perceptual hash value for the current URL */
         nodeActualPHash = HDLmFindPHash(nodeActualUrl);
-        HDLmGetPHash(nodeActualUrl);
         if (nodeActualPHash == null) {
           HDLmSendImage(nodeActualUrl);
-          HDLmGetPHash(nodeActualUrl);
           break;
         }
         /* Get the current node attributes perceptual hash expected value
@@ -2117,10 +2115,8 @@ function HDLmFindNodeIdenMatch(nodeElement,
         nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);  
         /* Try to get the perceptual hash value for the current URL */
         nodeActualPHash = HDLmFindPHash(nodeActualUrl);
-        HDLmGetPHash(nodeActualUrl);
         if (nodeActualPHash == null) {
           HDLmSendImage(nodeActualUrl);
-          HDLmGetPHash(nodeActualUrl);
           break;
         }
         /* Get the current node attributes perceptual hash expected value

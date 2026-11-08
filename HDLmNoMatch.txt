@@ -2697,10 +2697,8 @@ Possible variable builder
     builder.addLine("            break;");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
-    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
     builder.addLine("            HDLmSendImage(nodeActualUrl);");
-    builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
@@ -2788,10 +2786,8 @@ Possible variable builder
     builder.addLine("          nodeActualUrl = nodeActualUrl.substring(0, nodeActualIndex);");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
-    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
     builder.addLine("            HDLmSendImage(nodeActualUrl);");
-    builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
@@ -3450,7 +3446,7 @@ Possible variable builder
     builder.addLine("    }");
     builder.addLine("  }");
     builder.addLine("  function HDLmFixImageUrl(urlStr) {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("      return urlStr;");
     builder.addLine("    }");
     builder.addLine("    if (urlStr.startsWith('//')) {");
@@ -5076,10 +5072,8 @@ Possible variable builder
     builder.addLine("            break;");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualValue);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
-    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
     builder.addLine("            HDLmSendImage(nodeActualUrl);");
-    builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
@@ -5167,10 +5161,8 @@ Possible variable builder
     builder.addLine("          nodeActualUrl = nodeActualUrl.substring(0, nodeActualIndex);");
     builder.addLine("          nodeActualUrl = HDLmRemoveProtocol(nodeActualUrl);");
     builder.addLine("          nodeActualPHash = HDLmFindPHash(nodeActualUrl);");
-    builder.addLine("          HDLmGetPHash(nodeActualUrl);");
     builder.addLine("          if (nodeActualPHash == null) {");
     builder.addLine("            HDLmSendImage(nodeActualUrl);");
-    builder.addLine("            HDLmGetPHash(nodeActualUrl);");
     builder.addLine("            break;");
     builder.addLine("          }");
     builder.addLine("          if (nodeAttributes.hasOwnProperty('phash') == false)");
@@ -5829,7 +5821,7 @@ Possible variable builder
     builder.addLine("    }");
     builder.addLine("  }");
     builder.addLine("  function HDLmFixImageUrl(urlStr) {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("      return urlStr;");
     builder.addLine("    }");
     builder.addLine("    if (urlStr.startsWith('//')) {");
@@ -6505,11 +6497,11 @@ Possible variable data
     builder.addLine("                    oldText.startsWith('data:'))");
     builder.addLine("              if (newText.startsWith('data:'))");
     builder.addLine("                else if (newData.startsWith('data:')) {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("                    oldText.startsWith('data:'))");
     builder.addLine("              if (newText.startsWith('data:'))");
     builder.addLine("                else if (newData.startsWith('data:')) {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
 Possible variable default
     builder.addLine("        default: {");
     builder.addLine("        default: {");
@@ -8336,7 +8328,7 @@ Possible variable if
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
     builder.addLine("      if (changesValue == null)");
     builder.addLine("        if (keyValue == 'class') {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("    if (urlStr.startsWith('//')) {");
     builder.addLine("    if (urlStr.startsWith('/') == false) {");
     builder.addLine("    if (urlStr.startsWith('//') == false) {");
@@ -8775,7 +8767,7 @@ Possible variable if
     builder.addLine("      if (!changesObj.hasOwnProperty(keyValue))");
     builder.addLine("      if (changesValue == null)");
     builder.addLine("        if (keyValue == 'class') {");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("    if (urlStr.startsWith('//')) {");
     builder.addLine("    if (urlStr.startsWith('/') == false) {");
     builder.addLine("    if (urlStr.startsWith('//') == false) {");

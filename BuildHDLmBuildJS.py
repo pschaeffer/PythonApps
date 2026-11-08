@@ -764,7 +764,7 @@ docJavaFixImageUrl = \
     /* Start the JavaScript function that fixes an image URL */
     builder.addLine("  function HDLmFixImageUrl(urlStr) {");
     builder.addLine("    /* Check for a data URL and return it as-is if found */");
-    builder.addLine("    if (urlStr.startsWith('data')) {");
+    builder.addLine("    if (urlStr.startsWith('data:')) {");
     builder.addLine("      return urlStr;");
     builder.addLine("    }");
     builder.addLine("    /* Check if the URL starts with double slashes */");
