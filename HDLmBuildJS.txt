@@ -2105,7 +2105,7 @@ function HDLmFindNodeIdenMatch(nodeElement,
         /* Try to find the URL in the actual style */
         nodeActualIndex = nodeActualValue.indexOf('url("http');
         if (nodeActualIndex < 0)
-          break;
+          break;          
         nodeActualUrl = nodeActualValue.substr(nodeActualIndex+5);
         /* Get rid of the trailing part of the URL */
         nodeActualIndex = nodeActualUrl.indexOf('")');
